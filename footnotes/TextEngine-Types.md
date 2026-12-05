@@ -261,15 +261,18 @@ built at invalidates its own layout.
 
 ## ParagraphLook
 
-**How a paragraph is laid out, as far as it states**: an alignment, an indent, a line spacing.
-What it leaves out comes from the TextFormat, and then from left, no indent and single spacing.
+**A paragraph can set its alignment, indent, line spacing and space before and after.**
+Omitted fields come from the TextFormat. The default is left aligned, single spaced, with zero
+indent and zero space before and after.
 
-**A TextAlign, a TextIndent or a TextLineSpacing written into a text states that field**, for the
-whole paragraph being written and for every paragraph started after it, until one written later
-states it again:
+TextAlign, TextIndent, TextLineSpacing, TextSpaceBefore and TextSpaceAfter apply to the current
+paragraph and to subsequent paragraphs until another tag changes the field.
 
     caption << TextAlign::Center << title << k_endLine
         << TextAlign::Left << body;
+
+The space after one visible paragraph adds to the space before the next, in design units.
+The gap adds no characters to a selection. Folding a paragraph also hides its spacing.
 
 A tag written in the middle of a paragraph states it for the whole of that paragraph, and a field
 written there before gives way to it. Going back to the format's value is stating the value -
@@ -395,8 +398,8 @@ leave unstated.
 
 ## TextFormat
 
-**The style and the paragraph look a text is laid out over**: a style name, an ink, an alignment,
-an indent, a line spacing.
+**TextFormat supplies defaults for character and paragraph formatting.** It can set the style
+name, ink, alignment, indent, line spacing and space before and after paragraphs.
 
 **The name is found where the text's are**, among its own styles and in its sheet, each time the
 text is laid out. A name found nowhere is reported as a wrapper's is - see StyledText.

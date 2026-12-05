@@ -74,7 +74,7 @@ Style, Link and Anchor. Style names one of the text's own styles, or else one in
 or up its parents - see StyleSheet ReadingScope; any other name reads as words in no style and
 raises UnknownStyleEvent, as a name written in code does.
 
-**A P states the paragraph's Align, Indent and LineSpacing** and stands where the paragraph starts,
+**A P states the paragraph's Align, Indent, LineSpacing, SpaceBefore and SpaceAfter** at the position
 where the look changes. The paragraphs after it take the same look up to the next P, and a P stating
 nothing ends the look in effect.
 
@@ -135,7 +135,7 @@ stands, and the parent it is over - see StyleSheet.
     ]
 
 Style is a name, found where the text is laid out - see TextFormat. Ink is spelled as a style's is,
-and Align, Indent and LineSpacing as a P's.
+and the paragraph fields use the same names and values as a P's.
 
 ## Dt::Section
 
