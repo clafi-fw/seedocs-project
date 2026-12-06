@@ -27,8 +27,7 @@ keeps it through a theme switch, as it keeps any size it was given.
 ## MetricsField
 
 One size of ControlMetrics, named so that a set of them can say which sizes a control was given
-outright. `Depth` is `zDepthFactor`, `GrowIn` is `surfaceGrowInScale`, and the four `Shadow`
-fields are the shadow's.
+outright. `GrowIn` is `surfaceGrowInScale`, and the four `Shadow` fields are the shadow's.
 
 ## MetricsFields
 
@@ -53,6 +52,18 @@ tab is selected and as the control is in edit mode, and a block's in its element
 **The Tab, Text Box and Slider styles state twice the border's width**, Any Callout 4, and every
 other style none.
 
+## ControlMetrics restInset
+
+**The resting inset pulls the fill and frame in from each edge.** The x value applies to the left
+and right, and y to the top and bottom, in design units. Hover or keyboard focus brings both to
+zero as the element becomes hot. The caption, icon, children and hit area keep their layout.
+
+## ControlMetrics pressInset
+
+**A press blends the current inset toward this pair.** Selection and hover indicators use their
+own style's pair and follow their button's state. Each pair inherits independently through the
+style chain and defaults to zero.
+
 ## ControlMetrics shadow
 
 The shadow the control's window casts, read by FormBase for a form's root and left alone on every
@@ -71,8 +82,8 @@ states 4 resolves to 0; a radius left out resolves to the base's 4.
 ## ThemeMetrics
 
 **The sizes every style shares**, which no theme states: the border a control draws, the width a
-focus ring thickens it to, the depths of the press animation, and the room a tooltip keeps around
-its words where its style states none.
+focus ring thickens it to, and the room a tooltip keeps around its words where its style states
+none.
 
 ## ControlStyle
 

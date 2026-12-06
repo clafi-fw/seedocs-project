@@ -79,7 +79,8 @@ menu stays closed, unless setPlaceHolderText gave it a placeholder to show.
 **The menu measures its columns across visible items.** Standard rows share indicator, icon, and
 caption columns. The indicator column takes space when a row shows a checkbox or radio indicator.
 Shortcuts align to the right edge of the trailing column, which also holds end icons. Captions
-stay within their column on rows without shortcuts too.
+stay within their column on rows without shortcuts too. A page stands its lines in columns beside
+one another with addColumn - see Menu addColumn.
 
 **A command holding commands is a line with its list beside it** - a MenuGroupItem, which addActions
 adds for an Action whose items are set. The list opens when the pointer rests on the line, on its
@@ -102,6 +103,27 @@ the strip's first command where it has one - and the page keys page through the 
 **A control of the caller's own stands in the menu as a line does**: under a separator waiting for
 it, and closing the list up beside another line when the pointer rests on it. Its click is its
 own. One that runs a command closes the menu with closeOnCommand, as a line's click does.
+
+## Menu addColumn
+
+**A column of lines stands beside the ones added before it**, and the columns share one row. The
+builder is handed the menu and fills its column with the same calls the menu takes: add, addGroup
+and addControl put their lines in the column being built. The row stands as a line does - a
+separator waiting lands above it, and it counts towards the menu having something to show.
+
+**A column is as wide as its longest line**, and its lines share the menu's indicator, icon and
+caption columns, each measured from the column's own leading edge. A page of many short commands
+is therefore as wide as its columns together and as tall as its longest one.
+
+**A pick that keeps the menu up must tell the lines** - see Menu invalidateLineStates. The body's
+children are the row of columns, so invalidating the body alone leaves every line in a column
+reading the state it had.
+
+## Menu invalidateLineStates
+
+**Every line reads its state again**, the lines standing in the menu's columns included. A pick
+that keeps a menu up calls it once the answer has changed, so the line picked and the line it left
+both redraw.
 
 ## Menu closeOnCommand
 
@@ -356,8 +378,9 @@ as in any TextBox - see LinkClickEvent.
 A band across the top of what it is about. **The page goes on while it shows** - an answer runs its
 handler, and the page hides the band once the question is settled.
 
-The icon sits in its own column, and the message wraps beside it. The answers sit at the right
-end, each as wide as the widest, and only they take input.
+The icon sits in its own column, and the message wraps beside it. A link opens when clicked.
+Give the bar `ClickTarget::Self` if it sits inside another control that takes clicks. The answers
+sit at the right end, each as wide as the widest.
 
 **The bar is a callout to the theme**: it wears the Callout size set and the callout element of
 its icon - see calloutElementOf - so its surface, its band down the left edge and its padding are

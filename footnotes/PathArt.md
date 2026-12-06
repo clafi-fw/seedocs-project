@@ -74,6 +74,18 @@ keeps its theme's crossfade between frames - see ThemeBlend.
 SceneFrame, so it keeps its proportions at any size; a narrow frame draws the figures closer
 together, or smaller, rather than cutting them.
 
+## Scene benchmark
+
+Each scene supplies the start times of its demanding sequences in seconds from the beginning of
+its story. Times beyond the first cycle can select a later event. A scene whose live playback
+depends on gestures or a running clock can supply a separate player with the same appearance.
+An empty list means the scene offers no graphics benchmark.
+
+Each renderer and scale warms up for five frames before each start, then draws 40 measured frames
+at the same 1/60-second scene-time intervals. The slowest sequence sets the result, using its
+95th-percentile frame time. A scene that builds resources in the background signals when they
+are ready, so a partially drawn scene cannot stand in for the finished one.
+
 ## Scene prepare
 
 Readies what the scene keeps between frames - its layers, see SceneLayer - for the params it will
@@ -106,16 +118,19 @@ section of `SceneViews` keeps the choice under `GlobeLook`. The default is `Real
 one setTheme() last named - see ThemeBlend. MillScene and ChaseScene offer them. A scene that offers
 none ignores the call.
 
-**One pick for every scene that offers themes.** The MillScene showcase shows the theme picker in
-the options each such scene's tile opens, every picker showing the one pick, and a pick or a hover
-crossfades them all. It keeps the pick under SceneTheme, by the theme's name. With no pick kept,
-they open in the first theme of the list, Clear Day.
-
-**The scene's context menu picks it too**, from the picker its Theme line opens - see Scene
-offersView.
+Mill and Chase share the theme chosen in **Scene options** or from either scene's tile dropdown.
+Hover or use the arrow keys to preview a theme. Choosing one saves its name under SceneTheme.
+The initial theme is Fresh Morning.
 
 **Between the timer's ticks**, the showcase moves the shown scene's crossfade on at every move of
 the pointer over it, through animationTick().
+
+## Scene wearLocalTheme
+
+A scene can offer a theme of its own by name. wearLocalTheme() applies it immediately and returns
+true when the name is recognized. For High Wire, the tile dropdown and **Scene options** both
+offer Sunset and Night. Hover over either theme to preview it on both cameras. Click to save
+it. Passing its name with --theme applies it for that launch.
 
 ## WeatherEffect
 
@@ -275,14 +290,14 @@ they are drawn from treeLeavesBase, crownLight and crownMiddle.
   butterfly white with an icy blue edge, and the trail an icy gray.
 - The toxic and neon themes and Underwater Realm give the toadstool caps and the apples toxic reds:
   a lava red in Toxic Waste, a hot crimson in Cyberpunk Night and Underwater Realm, a neon red in
-  Neon City Night. Vintage Noir's apples, its toadstool's cap and its wolves' tongues share the one
+  Neon Metropolis. Vintage Noir's apples, its toadstool's cap and its wolves' tongues share the one
   deep red in its gray.
 - One green, grassBlade's light, serves the flowers' stems, the big daisy's leaves, the tufts on
   the lawn and the grass blades; every third blade, and every third tuft in the Mill's meadow,
-  wears its dark, a shade darker. Midnight's, Toxic Waste's and Neon
-  City Night's are lighter, to show against their dark meadows; Toxic Waste's is a dim toxic green,
-  and Neon City Night's the green of its trees, muted. Cherry Blossom's plants are a dark sage, on a
-  gray-green meadow by a rose-gray trail. Vintage Noir's plants are gray, as the rest of it is.
+  wears its dark, a shade darker. Midnight, Toxic Waste and Neon Metropolis use lighter greens
+  against their dark meadows. Toxic Waste uses a dim toxic green. Neon Metropolis uses the muted
+  green of its trees. Cherry Blossom's plants are a dark sage, on a gray-green meadow by a
+  rose-gray trail. Vintage Noir's plants are gray, as the rest of it is.
 
 **The themes not of this world dress the plain things in their own colors** instead of daylight's:
 the stump, the signpost, the crow, the butterfly, the bird, the frog, the snail, the boulder, the
@@ -290,7 +305,7 @@ reeds, the boot, the hedgehog, the rake and the leaves. Each keeps the steps of 
 has by day.
 
 - Cyberpunk Night: violet chrome, with magenta, cyan, neon green and acid yellow.
-- Neon City Night: asphalt, with cyan, hot pink, magenta and yellow. Its signpost is a neon sign,
+- Neon Metropolis: asphalt, with cyan, hot pink, magenta and yellow. Its signpost is a neon sign,
   dark with a bright outline and writing, and its rake's handle is light.
 - Toxic Waste: rotten olive and slime, with lime, a hazard yellow sign and a hazmat yellow boot.
 - Underwater Realm: driftwood and deep blue, with coral, gold and cyan; the hedgehog is a sea
@@ -326,6 +341,12 @@ scrollView(), counted as MouseWheelEvent counts them, away from the user above 0
 and how it moves is the scene's own: the Earth scene turns its globe and climbs above it - see
 EarthScene. A scene that offers none leaves both as they are.
 
+**Each interactive pane has a stable index.** viewIndexAt() picks the pane at a point in the
+scene's drawing bounds. MillScene sends dragViewIn() to the pane where the press began and keeps
+that index through the glide. Each wheel event picks a pane for scrollViewAt(), which receives the
+wheel position in scene coordinates. The remaining notches use the latest wheel position in that
+pane. The default wheel handler calls scrollViewIn(), which forwards to scrollView().
+
 **The MillScene showcase hands them on from the panel the scene covers.** A press on the scene where
 a drag moves the view - see Scene dragMovesViewFrom - stops a glide and holds the view until it is
 let go - see Scene holdView and Scene letGoView. Let go before the pointer leaves the slack a click
@@ -340,17 +361,24 @@ fullscreen or leaves it.
 
 **The scene's context menu opens at the pointer** on a right click in the scene or its readings.
 Tab or a click focuses the scene. Its keyboard context menu opens at the padded top-left corner.
-The Scene line wears the picked scene's icon and opens the scene picker beside it. On
-a scene that offers themes, the Theme line under it wears the picked theme's swatch and opens a
-theme picker. The pointer resting on a scene or a theme crossfades to it, and leaving the picker or
-closing the menu brings back the pick. A click on a scene picks it and leaves the menu up; a click
-on a theme picks it and closes the menu. Full screen follows, the F11 toggle, its line selected
-while fullscreen, and the menu ends on the application's Exit.
+The **Scene** line opens the scene picker. Choosing a scene keeps the root menu in place.
+**Scene options** offers the same controls as the selected scene's tile dropdown and is disabled
+for scenes without options. For Mill and Chase, the theme swatches sit above a row of two combo
+boxes, **Particles** and **Lightning**. Open either list and use the arrow keys to preview an
+effect. Enter saves the choice. Escape returns to the saved value. Closing the menu restores the saved choices. The F11 command reads
+**Enter full screen** in a window and **Exit fullscreen** in fullscreen. Exit closes the application.
 
-**A drag let go glides on** at the speed of its last 80 milliseconds and slows to about a third of
-it every 0.35 seconds, and the wheel's notches come in over about a tenth of a second. Another
-scene shown stops both, and lets go of the view it leaves. Each scene keeps its view while the
-showcase runs.
+## Scene usesViewInertia
+
+**By default, the host continues a released drag.** The glide starts at the
+speed of the last 80 milliseconds and slows to about a third of that speed every 0.35 seconds.
+High Wire returns false so a turn stops when the pointer is released.
+
+## Scene usesWheelEasing
+
+**Wheel easing follows usesViewInertia() by default.** High Wire enables it independently.
+MillScene applies each notch over successive frames to the pane under the pointer when the
+wheel turned. Switching scenes releases the previous view and ends any pending motion.
 
 ## Scene dragMovesViewFrom
 
@@ -360,18 +388,18 @@ The Earth scene names its globe, and leaves the space round it - see EarthScene.
 
 ## Scene holdView
 
-**A press holds the view until it is let go.** The host calls holdView(true) as a press comes down
-where a drag moves the view - see Scene dragMovesViewFrom - and letGoView() or clickView() as it is
-let go, so a scene can keep its own motion still while the viewer has the view - the Earth scene
-holds its globe, see EarthScene. A drag and the wheel reach the scene as dragView() and
-scrollView(); a press held still reaches it only here. A scene that offers no view is never told.
+**A press holds the view until it is let go.** MillScene calls holdViewIn() with the index of the
+pane where the press began. Its default implementation forwards to holdView(). On release,
+MillScene calls letGoView() or clickView(). Earth holds its globe during a press. High Wire
+pauses sway in the held camera while the city and the other camera keep moving. On release,
+the camera resumes swaying from the pose it held.
 
 ## Scene letGoView
 
 **The let-go carries the pointer's speed**, in pixels a second across the bounds the scene draws
-into, and 0 where the pointer stood still or moved too slowly for a glide. The host then glides on
-at that speed through dragView(), so whatever the scene does with the speed comes on top of the
-glide. The Earth scene takes it to choose how the satellite flies on - see EarthScene.
+into, and 0 where the pointer stood still or moved too slowly for a glide. When usesViewInertia()
+is true, the host then glides on at that speed. The Earth scene also uses the release speed to
+choose how the satellite flies on - see EarthScene.
 
 ## Scene clickView
 
@@ -394,9 +422,23 @@ is what a scene that overrides nothing answers, hands it to the host - see Scene
 ## SceneChoice
 
 **A scene states what else it lets the viewer pick, beside its look**: each choice has a name and
-its options' names, and the host shows it as a caption over a radio line for every option, in the
-options the scene's tile opens. The names are shown as they are written, and they are also what the
-scene keeps its pick under.
+its options' names. MillScene groups the buttons under that name in the menu the scene's tile
+opens. Choices with optionIcons show the icons above the captions. Text choices have a row below
+the divider. The names are shown as they are written, and they are also what the
+scene keeps its pick under. Set isLocalTheme on the choice whose options name the themes
+accepted by wearLocalTheme(). MillScene includes it in the scene's options submenu.
+The tooltip applies to all options. An entry in optionTooltips can
+give one option its own hint. Set showOnCanvas to offer the same options in the upper left of the
+canvas. A choice with two options can give each a drawing in optionIcons, in the same order as
+the names. MillScene then draws the other option on a single button with its name below the
+icon in the current scene's readout color. A press goes to the view in the tooltip. The button
+consumes a double click after the first press switches views. Other canvas choices use radio buttons.
+A scene can override drawCanvasChoiceIcon() to draw the button from its state and the scene time.
+For two stacked views, canvasChoicePanes() returns their readout colors in option order, top first.
+MillScene then puts each option's button in the upper-left corner of its own view.
+Set combinedViewSwitch to the index in switches() that shows both views. MillScene adds its name
+as the last tool button in the group. While that switch is on, only its button is highlighted.
+Selecting a single view in chooseOption() must turn the switch off.
 
 ## Scene choices
 
@@ -411,6 +453,14 @@ refuse.
 with that name in the options the scene's tile opens. The host reads isSwitchOn() to show the line
 and calls setSwitch() on a click. The scene keeps its switches with its view - see Scene storeView
 - and an index past the switches it states is a mistake it may refuse.
+
+When showsSwitchOnCanvas() is true for a switch, MillScene also shows it as a checkbox beneath
+the camera button. High Wire also offers **Both** alongside **She** and **They** in the Camera
+menu. The street view slides up from below the rooftops. **Both** stops the slide halfway,
+with the walker on top and the crosswalk below. Each camera keeps its vertical view and shows
+more of the city on either side. As a pane expands, it zooms into the center of the wide image.
+Both cameras follow the same scene clock. The upper button shows **She** with the tightrope walker.
+The lower button shows **They** with the pedestrians on the crosswalk. Each opens its view full size.
 
 ## SceneGesture
 
@@ -488,7 +538,7 @@ lower kind everywhere and call its draw() before the upper kind's first next().
 
 A part of a scene that does not move, drawn once into pixels and copied into every frame.
 
-- **prepare** draws the part on a canvas of its own and keeps the pixels it covers for the params,
+- On the CPU, **prepare** draws the part on a canvas of its own and keeps the pixels it covers for the params,
   a band of 32 rows at a time, each band cut to the columns drawn in it. It does nothing when they
   are kept for those params already.
 - **draw** copies the kept pixels in, at the part's own place in the paint order, so a layer over
@@ -504,23 +554,32 @@ covers are read, each from its first drawn column to its last. A part spread thi
 along two edges - keeps little more than its own pixels. A plain gradient costs about the same
 either way.
 
-**Only the CPU backend keeps pixels.** Direct2D copies a bitmap up to the GPU on every draw, so
-there a layer draws its part live.
+**Direct2D caches bilinear layers on the device.** After prepare, the first draw captures the
+whole layer, including scenery outside the window's dirty rectangle. Later frames sample the
+bitmap under the layer's transform. The layer rebuilds for a new device, size or prepared pixel
+mapping. Nearest sampling on Direct2D draws the shapes live.
 
-**A path clip does not reach the kept pixels.** They are laid in as drawPixelViews lays its views,
-which on the CPU backend stops at the clip's rectangle only.
+**CPU bands use the path clip's bounding rectangle.** Direct2D clips the cached bitmap to the path.
 
 **The bands are laid in on all the cores at once** - see Canvas drawPixelViews.
 
 ## SceneLayer draw
 
-**`shift` moves the layer**, in the frame's units. The kept pixels move by the nearest whole number
-of pixels, so they lay in as sharp as they were kept; drawn live, the part moves by `shift`
-exactly.
+**`shift` moves the layer** in the frame's units. The default, `Sampling::Nearest`, rounds the
+shift to whole device pixels. Pass `SceneLayer::Sampling::Bilinear` to the constructor for smooth
+panning. It blends the neighboring pixels and their alpha before laying the layer over the scene.
+The live drawing uses the exact shift.
 
-**A frame fits the kept pixels** where it maps to pixels as the params do, or differs from that only
-by a whole number of pixels across and down - on the same CPU canvas or another, as
-WaterReflection's own. Where it does not, the part is drawn live.
+**A CPU frame fits the kept pixels** where it maps to pixels as the params do, or differs from that only
+by a whole number of pixels across and down. Bilinear sampling also handles fractional offsets
+and small rotations at the prepared scale. Successive rows can also shift sideways or change
+their spacing slightly, as the avenue does during camera sway. The frame can be on the same CPU
+canvas or another, as WaterReflection's own. Other transforms draw the part live.
+
+Pass `SceneLayer::ZoomDetail::Prepared` as the third argument to `draw()` to scale the
+prepared image of a bilinear layer during a zoom. The CPU samples the cached bands down to half size
+when the transform permits. Direct2D scales the device bitmap. The default,
+`ZoomDetail::Automatic`, draws more detail at larger scales.
 
 **A shifted layer uncovers a strip** at each edge it moves away from. The caller fills the strip,
 as Bot Talent fills it in the wall's and the floor's colors when the stage shakes.
@@ -800,8 +859,16 @@ nothing on screen.
 Each firefly has a place in the area, wanders up to 50 units across and 30 up and down from it, and
 glows 15 units round - all scaled by `size`.
 
-**A firefly strays past the area** by up to 65 units times `size`. An area drawn in tiles along a
-moving layer reaches past the frame by that much, or a firefly pops in at the edge.
+Fireflies blink twice a cycle by default. Set `blink` to false for a steady glow.
+Set `driftSteps` to carry the lights in a current. The lights are spaced across the area,
+and each step carries a light to the next one's place over one cycle. Positive steps move
+right and negative steps move left. The stream repeats even when it travels a fraction of
+the area's width.
+
+**Allow room at the sides of the frame.** With `driftSteps` at zero, a wandering firefly
+and its glow can reach 65 units times `size` past either side of the area. In a current, the
+center wraps at the edge of the area. Extend the area past the frame by the glow's radius
+and any camera sway so the light crosses out of view before it wraps.
 
 **Swarms drawn together take different seeds.** With one seed, the k-th firefly of each stands at
 the same share across its area and wanders and blinks in step with the others' k-th; seeds 10 apart
@@ -1196,8 +1263,13 @@ steam pipe, a valve and a pressure gauge.
 turn one tooth. Each gear's teeth and spokes are counted so that it turns a whole number of teeth
 and of spoke spacings in a cycle, and the train stands where it started when the cycle ends.
 
-The valve lets off steam four times a cycle. The gauge's needle wanders three times a cycle and
-trembles as it goes.
+The lower valve lets off steam four times a cycle. The safety valve gives off small puffs at
+irregular intervals. A stronger burst blows the spider off when it reaches the valve.
+A third of the way down, the silk breaks loose from the valve and trails behind the spider as it
+tumbles onto the pipe to the right of the junction. It rights itself and walks back to the
+upright. It turns to face up and pauses at the joint before climbing again. The gauge shows
+pressure building between releases and falling as either valve vents. The largest drop comes
+when the spider is blown off.
 
 ## MillScene
 

@@ -96,14 +96,6 @@ Raised on `AppContext::events()`. `AppContext::scalePercent` returns the percent
 FormBase::followScale, as ScaleSlider does for the length of a drag. On a form with no parent
 form, both calls do nothing.
 
-## ZAnimationSwitchEvent
-
-Raised on `AppContext::events()`. `AppContext::zAnimationAmount` returns the amount. Compiled only
-where CLAFI_TEXT_MOVING is 1.
-
-**Every visible window repaints whole**, since every control that takes the Z animation rests at a
-new size. The layout stays: the press scale is a paint transform.
-
 ## SystemColorModeEvent
 
 Raised on `Platform::events()`. It carries nothing - ask `Platform::systemColorMode` again.
@@ -251,22 +243,38 @@ by default. **Writing it rescales every window** - the context raises ScaleSwitc
 because the config is text the user may edit. It is read as the context is built, so the first
 window opens at the stored size.
 
+## AppContext renderScale
+
+The `RenderScale` node of the `Performance` section: the share of the window's pixels the scene is
+drawn at, as a percent, 100 by default. **The application draws its scene at that share and scales
+it to the window.** The framework holds the answer and the Settings row; the application's draw
+path does the rest.
+
+The node is present when the application sets `ApplicationProperties::offersRenderScale`, and the
+Settings row is hidden where the application offers none. The GPU backend draws at the window's
+pixels, so the row is hidden while it is the one drawing.
+
+## AppContext renderScalePercent
+
+The share taken, as a percent. It is 100 where the application offers no render scale. A config
+naming a value between two offered shares is brought to the nearer one, and the node is written
+back.
+
+## AppContext k_renderScalePercents
+
+The shares the Settings row offers, growing from the smallest to the whole window's pixels: 25, 33,
+50, 75 and 100. A share below 100 draws the scene into a canvas at that fraction of the panel's
+pixels, then scales that canvas up to the panel.
+
+## AppContext k_defaultRenderScalePercent
+
+The share a scene is drawn at until the user picks one: 100, the panel's own pixels.
+
 ## AppContext alwaysShowFocus
 
 The `AlwaysShowFocus` node of the `Interface` section, off by default: whether the focused control
 wears its ring whichever device put the focus there, where by default the keys alone do.
 **Writing it re-reads the focused control** - the context raises FocusVisibilitySwitchEvent.
-
-## AppContext::zAnimation
-
-The `ZAnimation` node of the `Interface` section: how much of the theme's Z animation every control
-takes, from 0 to 1, 0.5 by default. **Writing it repaints every window** - the context raises
-ZAnimationSwitchEvent.
-
-The amount scales `ControlMetrics::zDepthFactor` at paint, the resting and the held depth together.
-
-**It exists only where CLAFI_TEXT_MOVING is 1.** Where the switch is 0, every control takes the
-theme's full depth, and a `ZAnimation` key in a config is discarded as unrecognized.
 
 ## AppContext::configFolderExists
 
@@ -415,6 +423,9 @@ WhatsClip's prefix is `WhatsClip-v`.
 **Both parts go into addresses as written**, so neither may hold a character an address would
 escape. An application naming no repository has no update check.
 
+`historyFile` names the update history in the application's config folder. Its default is
+`UpdateCheck.cfg`.
+
 ## UpdateCheckEvent
 
 Raised on the UI thread each time the state moves:
@@ -472,7 +483,11 @@ raising that handler.
 
 ## UpdateCheck startIfDue
 
-**ApplicationBase::initialize calls it once**, after the config is read. It asks where automatic is
-on and no answer arrived in the last 24 hours, whichever way that answer was asked for.
+**The user must enable automatic checks.** Window applications call startIfDue after loading
+their settings unless ApplicationProperties::checkForUpdatesAtStartup is false. An application
+that defers the check calls startIfDue when its chosen mode starts.
 
-**A failure stores no answer**, so the next start asks again.
+**The application records an automatic attempt before sending the request.** Another launch
+within 24 hours skips the request even if the first launch failed or closed during the check.
+A recent successful manual check also postpones the next automatic check. A manual retry is
+available immediately.

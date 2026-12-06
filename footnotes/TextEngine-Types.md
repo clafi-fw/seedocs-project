@@ -60,19 +60,6 @@ lineFadeSpan turns `overrun` into the width of the fade.
 **The fade takes the line's color to nothing at the edge.** It covers as much of the line as runs
 past the edge, up to `fadeWidth` - the draw passes k_lineFadeWidth, scaled.
 
-## TextRenderMode
-
-The engine turns the case into raster settings - the case is all a control decides.
-
-- **Static** - text that cannot move. It gets every setting that makes a glyph crisp.
-- **Movable** - text that can move, at rest. It gives up those settings for its whole life, since
-  switching them around a movement would visibly change the text as it starts and stops.
-- **Moving** - text whose position is changing. As Movable, with outlines filled as geometry
-  instead of cached glyphs. Outlines bypass the glyph cache, so only text in motion pays for them.
-
-**Compiled in while CLAFI_TEXT_MOVING is 1**, in Switches.h. At 0 every run is drawn the way Static
-asks.
-
 ## ControlText
 
 **A Text with a stamp** - see TextStamp. A reader tells an unchanged text from a changed one

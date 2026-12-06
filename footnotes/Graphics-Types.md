@@ -2,14 +2,6 @@
 
 The words that do not fit above a declaration.
 
-## TextRasterizationMode
-
-- **Cached** reuses one texture per glyph - what every still run wants.
-- **Outline** fills the glyph's curves as geometry and bypasses the glyph cache. Its plain
-  antialiasing varies smoothly with position.
-
-Compiled in while CLAFI_TEXT_MOVING is 1 - see TextRenderMode.
-
 ## PathRenderMode::OuterGlow
 
 The shape drawn over the glow covers its inward half.
@@ -27,13 +19,6 @@ as a lit region with an edge.
 
 **What a shadow wants.** An occluder takes most of the light close in and little further out.
 The far end must be too faint to find, or the shadow reads as a border drawn round the shape.
-
-## ScopedTextRaster
-
-**Every run states its own params**, even those the target already carries. The backend alone
-knows what is installed, so it decides when a change costs nothing.
-
-Compiled in while CLAFI_TEXT_MOVING is 1 - see TextRenderMode.
 
 ## ScanLines
 
@@ -146,22 +131,6 @@ stand still, then jump a whole pixel.
 
 A glyph placed on whole pixels takes an exact path that adds its coverage as it is.
 
-## TextRasterizationParams
-
-A control states what its text needs as a TextRenderMode. These params are the answer a backend
-is given.
-
-**Three of them tie the raster to where the run sits:**
-
-- snapOrigins puts the origin on a whole pixel.
-- gridFit pulls the glyph's stems and baseline onto pixel edges.
-- Subpixel antialias colors an edge by the third of a pixel it covers.
-
-**A run that can move turns all three off** for as long as it can move. Changing any of them
-between two draws of an unmoved run changes how it looks.
-
-Compiled in while CLAFI_TEXT_MOVING is 1 - see TextRenderMode.
-
 ## PathRenderMode::Shadow
 
 What an opaque shape casts. The shape's own area is solid, so the shadow is whole wherever the
@@ -233,6 +202,17 @@ same bounds meet exactly.
 **The backend insets, the caller does not.** Direct2D and any stroked path center the stroke on
 the geometry, so a backend built on one insets by half the stroke width. A caller that insets as
 well leaves half a pixel of surface outside the border.
+
+## IBackend cacheDrawing
+
+Call during a paint with the pixel dimensions and a callback for the stationary vector artwork.
+Wrap the supplied target in a Canvas and finish drawing before the callback returns. It starts
+with an identity transform and transparent pixels, independent of the destination's clip.
+
+A CachedDrawing takes a destination backend and a matrix that places its pixels in canvas
+coordinates. Direct2D keeps the pixels on the recording device. Replay honors the destination's
+current transform, clip and opacity. An empty handle means capture was unavailable. A false
+replay means the destination cannot use the drawing. Rebuild on that device or draw live.
 
 ## IBackend drawPixelViews
 

@@ -45,7 +45,7 @@ A popup holding a TabbedBox, under every AppButton. Its strip, top down:
 - the application's pages - see connectAppPage;
 - the application's commands - see connectAppCommand - then Show diagnostic, where
   Diagnostic::Options::enabled, and Exit;
-- Information above Settings, at the foot.
+- a rule, then Information above Settings, at the foot.
 
 **Exit asks the window to close**, as its close button does, so a page holding unsaved work can
 refuse.
@@ -61,14 +61,6 @@ under the pointer. Its floor fits the Settings page with every section open.
 WindowApplicationBase calls it during initialization. It connects the menu action and registers
 the app's declared link scheme. Keep the returned connection for the lifetime of the menu action
 binding.
-
-## ApplicationProperties
-
-**The app may declare a link scheme.** Set `linkScheme` to a scheme name without its colon.
-The framework opens Settings for `scheme://settings`. A fragment names the control to focus,
-for example `scheme://settings#graphics-backend`. Settings opens the control's containing
-sections and scrolls it into view. An unavailable target leaves Settings at its usual starting
-position. The optional `linkHandler` answers other destinations on that scheme.
 
 ## AppMenuPage
 
@@ -97,20 +89,26 @@ menu opens, so every option is read where it lives.
 - **Theme** - a ThemePick and a button for each color mode setting. A theme
   tried on goes when the menu closes.
 - **Scale** - a ScaleSlider, a percent per unit, writing AppContext::scale, and every window takes
-  it. The readout shows the percent that was taken.
-- **Z-Hover** - how far controls move in depth, writing AppContext::zAnimation. 100% is the depth
-  the theme states. The row is there where CLAFI_TEXT_MOVING is 1, and at 0 every control takes
-  that depth.
+  it. The readout after the slot shows the percent that was taken.
 - **Always on top** - for the application's window. It is hidden where the platform has no
   keep-above - see IPlatformWindow::canSetAlwaysOnTop.
 - **Always show focus** - writes AppContext::alwaysShowFocus: the focused control wears its ring
   under the mouse too, where by default only the keys put one on.
-- **Backend** - writes AppContext::backendChoice, and every window switches backend.
-  Its section is hidden where the application named no GPU backend.
+- **Backend** - a button per backend, writing AppContext::backendChoice, and every window
+  switches backend. The row is hidden where the application named no GPU backend.
+- **Render scale** - a button per share, where ApplicationProperties::offersRenderScale states
+  them. The row is hidden while the GPU backend draws, since that backend draws at the window's
+  pixels. The Graphics section is visible when either setting is available.
 
 **Keep settings on this PC is the config folder** - see AppContext::configFolderExists. Ticking
 asks, then makes the folder and writes the config at once. Clearing asks, then deletes the folder
 with everything in it. In each question, a part of the path whose folder exists is a link to it.
+
+## GraphicsSettings
+
+**Settings and the scene menu share the same two rows of tool buttons.** The active backend and
+render scale are highlighted. Clicking either active button keeps the menu open. Pass the Settings
+page to the constructor to register links to the available controls.
 
 ## ThemePick
 
@@ -138,8 +136,8 @@ The Information page of the application menu, top down:
 - the publisher, AppParams::site, AppParams::description, the paragraphs from
   AppContext::addInformation, the application's required theme elements, and the framework.
 
-**Required theme elements** lists the names from `ApplicationProperties::elements`, one per line.
-An application that declares none shows "Standard ClaFi elements only".
+**Theme Compatibility** lists the names from `ApplicationProperties::elements`, one per line.
+An application that declares none shows "Uses standard ClaFi elements only."
 
 **The name is a Text**, and its inks show wherever the name does. The plain text is the identity -
 the config folder, the application id and the native window title are made from it.
@@ -151,19 +149,20 @@ from https:// to the next blank in one becomes a link.
 
 **The first update row shows the status on the left** and the check button on the right.
 
-- Unchecked - "Updates haven't been checked".
+- Unchecked - "No update check yet".
 - Checking - "Checking for updates…", the button dimmed.
 - Latest - "You're up to date".
 - Newer - "Version 0.2.0 is available", a link to the release page.
 - Failed - "Could not check for updates", and the button reads Try again.
 
 **The second row shows the last-check age on the left** and Check automatically on the right.
-It reads "last check: never" until a check returns a result. The age is worked out when the page
-is built and when the check moves.
+It reads "Last checked: Never" until a check returns a result, then "Last checked: Just now".
+The age is worked out when the page is built and when the check moves.
 The answer is kept in the config, so a new run shows an earlier run's - see UpdateCheck::keepIn.
 
-**Check automatically asks at the application's start**, at most once in 24 hours - see
-UpdateCheck::startIfDue. The value is kept in the config, so ticking it where no settings folder
+**Check automatically allows a check at startup**, at most once in 24 hours. An application can
+defer that check with ApplicationProperties::checkForUpdatesAtStartup - see UpdateCheck::startIfDue.
+The value is kept in the config, so ticking it where no settings folder
 exists asks for one first - see allowSettingsStorage. The box stays clear where the answer is no.
 
 **A newer release is told at start as a notice**, where Check automatically is on - found by the
@@ -328,6 +327,12 @@ Every name a baked set has an entry for, in the order the entries stand.
 
 ## ApplicationProperties
 
+**The app may declare a link scheme.** Set `linkScheme` to a scheme name without its colon.
+The framework opens Settings for `scheme://settings`. A fragment names the control to focus,
+for example `scheme://settings#graphics-backend`. Settings opens the control's containing
+sections and scrolls it into view. An unavailable target leaves Settings at its usual starting
+position. The optional `linkHandler` answers other destinations on that scheme.
+
 - `elements` names the application's own elements. Use `appElement(i)` for the i-th name.
 - `defaultTheme` holds the caption and theme that the windowed application starts with.
 - `additionalThemes` lists the application's other in-memory themes in Settings order.
@@ -337,6 +342,22 @@ Every name a baked set has an entry for, in the order the entries stand.
   to false.
 - `themesOffered` controls whether Settings limits publisher themes to those that state a style
   for every element the application names.
+- `offersRenderScale` makes Settings show the render scale row for the scene's share of the
+  window's pixels. It defaults to false.
+- `defaults` states the answers a new config starts on - see AppDefaults.
+
+## AppDefaults
+
+**The answers a new config starts on**, for the nodes the framework's config holds until the user
+names another. What is not stated keeps the framework's own: Auto for the color mode, GPU for the
+backend where the application named one, and 100 percent for the render scale where it offers one.
+
+- `colorMode` - the side of the theme a window opens on, until the user picks one in Settings.
+- `backend` - which backend a window opens on. It is read only where the application named a GPU
+  backend.
+- `renderScalePercent` - the share of the window a scene draws at. It is read only where the
+  application offers a render scale, and a share the row does not offer is brought to the nearest
+  one and written back.
 
 ## NamedTheme
 
