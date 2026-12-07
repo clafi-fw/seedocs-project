@@ -179,10 +179,9 @@ gray foot, Magic Forest's over a dark gray-violet one, Vintage Noir's near black
 Toxic Waste's a dark yellow-green top over a near black foot. Where the two ranges meet, rock darker
 than the air leaves the near range the darker one. The haze gives them the theme's air.
 
-**Every trunk is the stumps' bark.** The branch run's tree is drawn in bark over barkShade, with its
-branch in barkShade. The far hills' trees take bark, hazed with them, and the Mill's pines take it
-too. Each is drawn as a stump without its slice - see drawTrunk. The Mill's
-footbridge is bough, as the Chase's signpost is; the mill's own timber is in MillTheme.
+**Tree trunks and stumps use timber.** The branch tree shades from timber to darkTimber(timber).
+Its branch uses the same dark shade. Distant trees take their colors through the haze at their own
+distance. The Mill's footbridge and the Chase signpost also use timber.
 
 **petal1 to petal3 are the flowers' petals**, shared by every flower the Chase draws - each wears
 one, by turns - and by the falling petals, which wear the first two in place of the effect colors.
@@ -239,13 +238,11 @@ the clouds. A crossfade blends the strength with the other effects.
 
 ## MillTheme
 
-**The colors only the mill wears**: its walls, its roof, its timber, the lamp behind its windows,
-its wings' cloth and the water wheel. Its plinth, its chimney and its door take SceneTheme's stone
-and bark, which the Chase's boulder and trunks wear too. Every theme fills every field but
-windowLight.
-
-**timber is the mill's wood**: the window and door frames, the wings' stocks and hub, the wheel's
-axle and the trough.
+**MillTheme supplies the wall, roof, lamp and sailcloth colors.** The plinth and chimney use the
+shared stone colors. SceneTheme's timber colors the door, wing stocks and hub, trough and water
+wheel. The wheel's buckets and far rim are shaded, and its spokes mix timber with sunlight. The
+window and door frames, lines between door planks, wheel hub and shaded edges of the stocks and
+trough use darkTimber(timber).
 
 **windowLight is the lamp behind the mill's windows**, as strong as its opacity. A theme with no
 lamp lit leaves it out, so it stays transparent and the windows show their dark glass; a crossfade
@@ -298,6 +295,9 @@ they are drawn from treeLeavesBase, crownLight and crownMiddle.
   against their dark meadows. Toxic Waste uses a dim toxic green. Neon Metropolis uses the muted
   green of its trees. Cherry Blossom's plants are a dark sage, on a gray-green meadow by a
   rose-gray trail. Vintage Noir's plants are gray, as the rest of it is.
+- The cow's tuft in Mill and the grass patch on the Chase trail use grassBlade's dark shade at the
+  back, its light shade at the front and an equal mix in the middle. The cow's tuft takes the haze
+  of its meadow row.
 
 **The themes not of this world dress the plain things in their own colors** instead of daylight's:
 the stump, the signpost, the crow, the butterfly, the bird, the frog, the snail, the boulder, the
@@ -1557,12 +1557,17 @@ about their booms once a round of `orbitTime`, so past edge-on they show their r
 the craft rocks once a round. The navigation lights blink 16 times a unit of `blinkTime`, the
 strobe 20 times, and the panels' glints sweep twice.
 
+## darkTimber
+
+**The shadow color for timber.** It mixes the timber color 35% toward black and keeps its opacity.
+Apply any distance haze after calculating the shade.
+
 ## drawTrunk
 
 **A trunk is a stump without its slice.** It is drawn to the stump's measures, 11 units either side
 of its middle, and scaled from them by `halfWidth`: its roots flare out over the ground, and its
-bark shades from `bark` on the left to `barkShade` on the right. Faint grooves run up it to `height`
-in three lanes, each lane a run of short wavy segments nudged off its line. A trunk's grooves are
+bark shades from `trunkColor` on the left to `trunkShade` on the right. Faint grooves run to
+`height` in three lanes, each lane a run of short wavy segments nudged off its line. A trunk's grooves are
 the same every time it is drawn, so they hold still as it scrolls. The Chase's stumps, its trees
 near and far, and the Mill's pines are all drawn with it.
 
@@ -1800,14 +1805,14 @@ at 0.2, so it reads as land farther off than the meadow and not as sky. Its cres
 over a 1400-unit period, and it is filled down to the ground line behind the meadow's hills.
 
 **Its crest carries hedges and trees.** Sixteen trees stand along a 5200-unit strip, each a trunk in
-the theme's bark under one to three crowns of the layer's foliage; the crowns of a tree overlap and
-run the same way round, so one path fills them as one - see ScatteredShapes. Five more trees to a
-4900-unit strip stand taller, the same bark and crowns. Fourteen short hedges to a 5800-unit strip
-lie on the slope below the crest, each 42 to 78 units long, each wearing the theme's hedge color,
-hazed at this layer's distance - the air alone parts a piece from the band, which is why a far hedge
-is a veiled thing and never a dark band laid on it. A piece lies level, or at a slight tilt of its
-own, so it does not follow the crest's line: its height below the crest changes from piece to piece
-and along each one.
+the theme's timber under one to three crowns of the layer's foliage; the crowns of a tree overlap
+and run the same way round, so one path fills them as one - see ScatteredShapes. Five more trees to
+a 4900-unit strip stand taller, with the same trunk and crown colors. Fourteen short hedges to a
+5800-unit strip lie on the slope below the crest, each 42 to 78 units long, each wearing the theme's
+hedge color, hazed at this layer's distance - the air alone parts a piece from the band, which is
+why a far hedge is a veiled thing and never a dark band laid on it. A piece lies level, or at a
+slight tilt of its own, so it does not follow the crest's line: its height below the crest changes
+from piece to piece and along each one.
 
 **The layer's foliage is mixed in clear air and then hazed.** The crowns take the theme's
 treeLeavesBase shaded 0.3 of the way to hillBottom, the hedges the theme's hedge color, already
