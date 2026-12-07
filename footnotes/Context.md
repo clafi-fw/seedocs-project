@@ -20,6 +20,11 @@ false.
 form passes a null pointer. The result is true when the registered handler accepts the URL.
 A path registered by `fileLink` opens through the desktop. Other scheme-less targets return false.
 
+## PlaybackDisplayRateChangeEvent
+
+**The playback display has a new refresh rate.** Read it with `AppContext::playbackDisplayRate`.
+When the frame limit is automatic, `AppContext::playbackFrameRate` follows that rate.
+
 ## FrameMargins
 
 WindowFrame holds two: the `margins` around the window, where the border and the shadow are drawn

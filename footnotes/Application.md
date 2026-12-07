@@ -110,6 +110,9 @@ with everything in it. In each question, a part of the path whose folder exists 
 render scale are highlighted. Clicking either active button keeps the menu open. Pass the Settings
 page to the constructor to register links to the available controls.
 
+**Clearing Max frame rate selects Auto.** The field shows the playback display's refresh rate.
+Enter a rate from 1 to 2000 FPS to keep a fixed cap when the playback display changes.
+
 ## ThemePick
 
 A ComboBox of the themes an application can wear, each item a picture of its theme beside the
