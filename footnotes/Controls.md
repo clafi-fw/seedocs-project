@@ -322,6 +322,13 @@ A line picked with these modifiers held raises Pick as any pick does, and the li
 that line for the next one. Set to Alt, it lets Alt+Enter open line after line in tabs behind the
 one shown.
 
+## SearchBox listDismissal
+
+`DropListDismissal::OnPick` closes the list on Previous or Next and before an ordinary pick.
+Use `ByOwner` for search results that stay open as the user types or steps through hits.
+Read the highlighted row with currentListLine and move it with selectListLine. The owner calls
+hideList when the user opens a hit.
+
 ## SearchBox setResult
 
 What the count reads:
@@ -339,7 +346,7 @@ The list is a DropList, and the caret stays in the box. While the list is up:
 - Up, Down and the page keys walk it. Down enters at the first line; Up on the first line leaves
   no line current and hands the keys back to the text.
 - Enter on the current line, or a mouse click on any line, raises Pick with the modifiers held.
-- Enter with no line current hides the list and raises Next.
+- Enter with no line current raises Next. The default listDismissal also hides the list.
 - Escape, Tab and the focus leaving the box hide it.
 
 An empty set of lines hides the list. Once it is hidden, Down raises Search, so that the owner can
@@ -471,8 +478,9 @@ narrowed by a count coming up would pull the list's right edge in.
 
 ## DropList pick
 
-**A pick holding every modifier in DropListOptions::keptBy leaves the list up**, on the same line.
-Any other pick hides the list before the owner is told, so whatever the owner opens is clear of it.
+With the default dismissal, a pick hides the list before the owner hears it. Holding every
+modifier in DropListOptions::keptBy keeps the current line visible for another pick.
+With `DropListDismissal::ByOwner`, every pick goes to the owner with the list still open.
 
 ## DropListLine
 
