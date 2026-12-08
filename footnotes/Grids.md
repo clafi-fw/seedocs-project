@@ -2,6 +2,16 @@
 
 The words that do not fit above a declaration.
 
+## ViewMode
+
+**Sheet is the default.** Pass ViewMode::Tree to the grid or choose it with setViewMode().
+Each expander header spans all columns. Its chevron and caption move in one TreeView step for
+each enclosing expander. Groups keep the depth of the rows around them.
+
+**The leading cell of a data row reserves a chevron's space.** Its text or hosted control
+follows the indentation. Other columns keep their positions even if the leading cell is empty.
+Switching views preserves the selected cell and each expander's open state.
+
 ## Dt::Grid
 
 **The design is the grid's argument list:**
@@ -243,8 +253,9 @@ moves the selection as anywhere in the grid. A double click on the mark toggles 
 
 ## RowBase cellLead
 
-The measure, the paint, the tooltip, the in-place editor and a hosted control all leave this room at
-the cell's start. A group's span keeps its mark there.
+Measurement, painting, link hit testing, tooltips, the in-place editor and a hosted control all
+use the same inset. A group's span keeps its mark there. Tree view uses it to indent the leading
+cell of a data row.
 
 ## RowBase hasBlank
 
