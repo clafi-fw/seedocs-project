@@ -68,9 +68,20 @@ selection on the page rather than a move goes through BrowserPage setAnchor.
 
 ## Visit
 
-What a tab's history holds per step: the url, and where the page stood in view as the tab left
-it, read through BrowserPage viewPosition. The tab's entry in the settings holds the same of where
-the tab stands.
+Each visit keeps the URL, the page's logical position, its current control and the offsets of
+its scroll boxes. BrowserControl shows the next page while the outgoing page can still pass on
+focus. On Back and Forward, it restores the saved control and places the scroll bars directly
+after layout. A focus in the search box or elsewhere outside the page stays there.
+
+The browser identifies fixed controls by their place in the page. A page calls
+`identifyHistoryControl` for items that can change order, using a name that will identify the
+same item when the page is built again. A page that builds its controls asynchronously overrides
+`contentReady` and requests layout when its items are ready.
+
+Offsets use design units. When layout moves the current item within its scroll box, the browser
+accounts for that movement to keep the item at the same place in the viewport. A page can name
+a `scrollAnchor` for a viewport whose position follows a URL anchor. SeeDocs uses the selected
+document item for this purpose. If the item is gone, the saved offset is used.
 
 ## BrowserPage setAnchor
 
@@ -88,16 +99,10 @@ show - see ShowAnchorEvent.
 
 ## BrowserPage viewPosition
 
-**The measure is the page's own.** The browser keeps the number and hands it back; what it
-measures is for the page to decide, and the page reads it back as it was given. How far the page
-is scrolled is one measure. SeeDocs measures from the item the url's anchor names - its top below
-the viewport's top - so a page laid out at another width or height puts that item back where it
-stood, and falls back to the scroll where the url names nothing.
-
-Answered unscaled, so a value written by one run reads the same at another scale. Asked as the tab
-leaves the page, as the tab's entry is stored, and for every page when the browser's form closes -
-a move in view after the last move between pages reaches the settings that way. A page that
-scrolls nothing leaves the default.
+A page can supply a logical position to reconstruct its content when a visit returns.
+PascalScripts gives the index of the current search match, which selects the results page that
+contains it. BrowserControl then restores the control and the viewport from the visit. Pages
+that need no logical position keep the default.
 
 ## BrowserControl rebuildPage
 
