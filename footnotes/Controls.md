@@ -771,9 +771,11 @@ zoom readout hears of it then.
 **Zoom is in device pixels**, so 1 draws the picture one for one at any form scale. A new picture
 opens in the middle, at the zoom that shows all of it, never above one for one.
 
-**The picture stays where it is put.** The zooms and the drags move it, and a margin of it always
-stays in the window. A picture larger than the window is not pulled in to cover it, nor a small one
-held to the middle. The bare part of the view shows gray squares at half brightness, lined up with
+**Resizing keeps the crosshair at the same fraction of the preview's width and height.** The zoom
+stays fixed. With no pixel selected, the center of the preview serves as the anchor.
+
+Pictures of any size can be panned away from the center. Panning and zooming keep a margin of the
+picture in view. The bare part of the view shows gray squares at half brightness, lined up with
 those under the picture.
 
 - **A mouse press** selects the pixel under it. A press that goes on to travel pans, and that pixel
