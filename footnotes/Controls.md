@@ -843,6 +843,15 @@ again. A release past the reach keeps the position the drag began on, and raises
 **The user's choice**, made in a presenter. A readout offers every spelling and writes the one
 picked, and a copy takes the one in use. spell, nameOf and appendSpelling write it.
 
+**The format fixes the channel order.** HexRgba and HexBgra put alpha last. HexArgb puts it first.
+DecimalRgba writes four bytes separated by spaces. CssHexRgba writes #RRGGBBAA, including the
+alpha digits for fully transparent and fully opaque colors.
+
+**C++ literals start with 0x.** CppRgb writes 0xRRGGBB and CppArgb writes 0xAARRGGBB.
+
+**Delphi literals start with $.** DelphiTColor writes $BBGGRR and DelphiTAlphaColor writes
+$AARRGGBB.
+
 **It is for people.** A color passed from one ClaFi consumer to another is written by its
 serializer - see ScalarSerializer<Color>.
 
@@ -852,9 +861,12 @@ serializer - see ScalarSerializer<Color>.
 
 ## ColorEditDialog
 
-- **The sliders edit one color.** The three ColorSliders share one Hsl through a
+- **Drag the title to move the dialog.** It opens under its owner and stays where the user moves it.
+- **The HSL sliders edit the RGB channels.** The three ColorSliders share one Hsl through a
   ColorSlidersLinker, so a move on any of them redraws the others' ramps. A notch above each slot
   marks the value it was given.
+- **Opacity edits the alpha byte.** Its percentage starts at the supplied pixel's opacity.
+  The RGB channels keep their values as opacity changes, including at zero.
 - **The preview** shows the color as a ring and as a bar over a run from black to white, so it
   reads against both ends.
 - **Original** and a swatch of the given color appear on the bar once the color has moved, and
