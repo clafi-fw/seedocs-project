@@ -190,7 +190,7 @@ A window's only state is its focus, so a rule reading only other inputs never ap
 **The rules start from black in the hue of the window's stroke.** A rule raising saturation tints
 the shadow toward that hue, and a rule naming a hue tints it toward its own.
 
-**A shadow is read at the dark end, whatever the lightness.** Elevation here is luminosity: `{}` is
+**A shadow is read at the dark end, whatever the lightness.** Elevation here is lightness: `{}` is
 plain black, and one rule gives one shadow in both modes.
 
 **A shadow has no floor.** The floor lifts the theme's own surfaces, and a shadow falls on what is
@@ -222,19 +222,20 @@ at both ends. The config keeps the mode beside the theme's path - see applyColor
 
 ## Lightness
 
-`lightnessOf` and `colorModeOf` convert to and from a ColorMode. `elevationOf` and `luminosityOf`
-take a lightness in place of a mode.
+`lightnessOf(mode)` gives the mode's position between dark and light. `colorModeOf` gives the
+nearest mode. `lightnessOf(elevation, mode)` gives the HSL lightness at an elevation, and
+`elevationOf` maps that channel back to elevation.
 
 A control's lightness is PaintEvent::lightness, inherited from the control above. A control that
 knows better states its own through AdjustPaintEvent::setLightness.
 
-**Contrast closes as lightness nears 0.5.** At 0.5 every elevation lands on one luminosity, so a
-crossing between the modes washes through a flat mid-tone.
+**Contrast closes as the mode crosses 0.5.** At that point every elevation maps to the same HSL
+lightness.
 
-## k_luminosityShareAtHalfElevation
+## k_lightnessShareAtHalfElevation
 
 **The elevation axis bends toward white between its ends.** Elevation 0 and 1 land where they would
-on a straight axis, and elevation 0.5 lands this share of the way up the luminosity range - from
+on a straight axis, and elevation 0.5 lands this share of the way up the lightness range - from
 the floor in dark mode, from black in light mode. The middle of the axis is lighter in both modes.
 
 With `m` this share and `e` the elevation turned toward the mode - 0 at the darker end of the
@@ -244,7 +245,7 @@ range - the share of the range an elevation lands on is
 
 `elevationOf` is the same weighting with `m` and `1 - m` swapped, so the two stay exact inverses.
 
-**A step near the darker end grows and one near white shrinks.** An offset moves the luminosity
+**A step near the darker end grows and one near white shrinks.** An offset moves the lightness
 `m / (1 - m)` times its size at the darker end and `(1 - m) / m` times at white. On a dark page the
 first steps above it spread apart; on a light page they draw together.
 
@@ -253,9 +254,9 @@ alike, so an accent set to an elevation is lighter in both modes. Saturations ke
 
 ## ThemeColors darkModeFloor
 
-**At the dark end the elevation axis runs from the floor to white.** An elevation's luminosity
+**At the dark end the elevation axis runs from the floor to white.** An elevation's lightness
 becomes `floor + (1 - floor) * share`, the share being the one the bent axis gives - see
-k_luminosityShareAtHalfElevation. `elevationOf` stays the inverse, and each step a theme states
+k_lightnessShareAtHalfElevation. `elevationOf` stays the inverse, and each step a theme states
 shrinks by `1 - floor`.
 
 **The floor is taken by `1 - lightness`.** Light mode keeps its axis, and a crossing between the
@@ -288,7 +289,7 @@ per channel. A baked channel holds all three at once:
 BakedHue is the same pair for a hue: `hue` with `setPull`. A pigment resolves to its hue as the
 theme is baked.
 
-**`movedOnAxis` runs Scale, then Offset, then Set.** `applyToLuminosity` crosses to the elevation
+**`movedOnAxis` runs Scale, then Offset, then Set.** `applyToLightness` crosses to the elevation
 axis once and back around it, and `applyToSaturation` runs it on the saturation itself.
 
 ## blend

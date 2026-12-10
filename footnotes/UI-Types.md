@@ -283,8 +283,8 @@ from `InkWell::pigmentTones` for an ink, or from the painter for a pigment it dr
 
 ## InkTone
 
-**Saturation and luminosity travel together.** A hue needs a different amount of color to read at
-each luminosity, so either alone is half a color.
+**Saturation and lightness travel together.** A hue needs a different amount of color to read at
+each lightness, so either alone is half a color.
 
 ## PigmentTones
 
@@ -409,7 +409,7 @@ the same ground in fewer, longer moves.
 
 ## InkGrade
 
-0 is flush with the surface, and 1 is the ink. **A grade is a share, not a luminosity**, so the
+0 is flush with the surface, and 1 is the ink. **A grade is a share, not a lightness**, so the
 steps scale with the contrast the theme declared readable.
 
 The framework draws in the five steps. A caller can state any share, and nothing rounds it to a
@@ -424,7 +424,7 @@ through lightGradeOf, and between the two sides it reads a share between the two
 its mirror is from the ink - Faint mirrors Strong, Subtle mirrors Muted:
 
 - Faint at 0.20, Subtle at 0.40, Muted at 0.73, Strong at 0.88, each times
-  `1 - luminosityFloor`;
+  `1 - lightnessFloor`;
 - Strongest at 1, the ink itself;
 - a share between two steps lands between theirs.
 
@@ -453,14 +453,14 @@ draws the hue at that tone, and a lower grade fades it toward the surface.
 
 ## InkColor::Black, White
 
-Saturation 0, at luminosity 0 and 1. A lower grade fades it toward the surface.
+Saturation 0, at lightness 0 and 1. A lower grade fades it toward the surface.
 
 ## Hsl
 
 **Each channel means one thing wherever it is read:**
 
-- luminosity is perceptual, so one offset is the same visible step from any start;
-- saturation is a share of the most chroma sRGB holds at that hue and luminosity, so every triple
+- lightness is perceptual, so one offset is the same visible step from any start;
+- saturation is a share of the most chroma sRGB holds at that hue and lightness, so every triple
   in the unit cube can be drawn;
 - hue is a fraction of a turn, and equal steps around it look equal.
 
