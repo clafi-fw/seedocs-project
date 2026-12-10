@@ -871,8 +871,26 @@ serializer - see ScalarSerializer<Color>.
   reads against both ends.
 - **Original** and a swatch of the given color appear on the bar once the color has moved, and
   go when it is back.
-- **Copy** puts the color on the clipboard as plain text, in the ColorSpelling the dialog was
-  handed.
+- **Copy** supplies ClaFiHsl, the text in the selected ColorSpelling and a 32 by 32 pixel PNG
+  of the displayed color.
+- **Close** dismisses the dialog.
+
+## ColorEditor
+
+**Set the original color with setColor.** A Color preserves its RGB and alpha bytes. An Hsl
+preserves the original slider values, including the hue of a gray. The embedded editor shares the
+sliders and Copy button with ColorEditDialog. Its swatch and sliders scroll together. Copy and the
+format selector occupy equal widths in the scroll box's lower-right corner.
+
+**The combo box to the right of Copy shows a swatch and the text Copy writes.** Click anywhere on
+it to open the list of formats for the current color. Choosing a spelling updates the string and
+raises ColorSpellingChangeEvent. Moving a slider updates the swatch and string together.
+
+## ColorSpellingPicker
+
+The control shows a swatch and the supplied color in the selected format. Click it to choose a
+format. Its callback receives the new spelling. Call setReadout to update the sample or format.
+WhatsClip uses this control beside Copy in Color preview and with a fixed sample in Settings.
 
 ## FlexSpacer
 

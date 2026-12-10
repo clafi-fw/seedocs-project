@@ -464,6 +464,9 @@ Saturation 0, at luminosity 0 and 1. A lower grade fades it toward the surface.
   in the unit cube can be drawn;
 - hue is a fraction of a turn, and equal steps around it look equal.
 
+Opacity ranges from 0 (transparent) to 1 (opaque) and defaults to 1. Converting a Color to Hsl
+and back preserves its alpha byte. Mixing two Hsl values interpolates their opacity.
+
 ## ColorCodes
 
 **A key's color is the one it was first given.** The first key takes the color the codes were
