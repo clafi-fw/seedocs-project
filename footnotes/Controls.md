@@ -778,9 +778,10 @@ Pictures of any size can be panned away from the center. Panning and zooming kee
 picture in view. The bare part of the view shows gray squares at half brightness, lined up with
 those under the picture.
 
-- **A mouse press** selects the pixel under it. A press that goes on to travel pans, and that pixel
-  stays selected. The pointer passing over the picture selects nothing.
-- **A wheel notch** selects the pixel under the pointer, then zooms keeping it still.
+- **A mouse press** sets the crosshair position to the exact point in the picture. Dragging pans
+  the picture with that point selected. Moving the pointer alone leaves the selection in place.
+- **The wheel** zooms about the exact crosshair position. Over the picture it first sets that
+  position from the pointer. Outside the picture it keeps the previous position.
 - **A context menu** raised by a mouse press is about the pixel under it, which the press selects
   first. One raised from the keyboard drops at the crosshair. The view fills no menu - the
   application builds its own from ContextPopupEvent.
@@ -788,9 +789,10 @@ those under the picture.
 Below 400% a device pixel blends the four picture pixels around it; from 400% each picture pixel is
 drawn as a block. A translucent pixel is laid over gray squares.
 
-**The crosshair** is one row and one column of device pixels through the selected pixel, reaching
-24 design units each way. Each of its pixels is the contrast of what it crosses, so it reads on any
-picture.
+**The crosshair is drawn through the center of the picture pixel containing its position.** Its
+arms are one device pixel wide and reach 24 design units each way. Each device pixel contrasts with
+the color beneath it. PictureView::selection and selectedColor report the containing pixel and its
+color. Calling setSelection places the zoom anchor at the center of the specified pixel.
 
 ## SliderButtonMark
 
