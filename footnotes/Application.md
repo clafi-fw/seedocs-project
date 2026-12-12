@@ -293,24 +293,15 @@ at once.
 **The notice is down before the answer runs**, so the answer may post a notice in its place, run a
 loop of its own, or close the window. An answer to a notice already down does nothing.
 
-## UiElementDescriptor
-
-- `name` - the label an editor shows.
-- `codeName` - the member generated C++ assigns an effect to.
-- `token` - the name the theme states the element's set under, and the key for its effect.
-
 ## bake
 
-**Laid out by the application's elements**: the framework's tokens in UiElement order, then the
-names the application states - see elementNamesOf. Each name is answered by the style of that
-name in the theme, resolved and baked, or by nothing where the theme states none.
+**The baked rules follow the application's element table.** Each entry holds the resolved rules
+and seed for the matching style. An absent style leaves the entry empty.
 
 ## resolveStyleMetrics
 
-**Every element's sizes, laid out as bake lays the rules out**: the framework's tokens in
-UiElement order, then the application's own. Each name is answered by ThemeStyles
-resolvedMetrics, settled - see settle - and an element whose style the theme lacks holds the
-defaults. ThemesManager resolves both when it applies the theme. AppContext takes them together.
+**The sizes use the same indices as the baked rules.** The manager resolves each style's sizes
+and applies the constraints described under settle. A missing style gets the default sizes.
 
 ## settle
 
@@ -324,10 +315,6 @@ has resolved:
 
 The Themes app leaves the rows these would write out of the pages they follow on.
 
-## elementNamesOf
-
-Every name a baked set has an entry for, in the order the entries stand.
-
 ## ApplicationProperties
 
 **The app may declare a link scheme.** Set `linkScheme` to a scheme name without its colon.
@@ -336,7 +323,7 @@ for example `scheme://settings#graphics-backend`. Settings opens the control's c
 sections and scrolls it into view. An unavailable target leaves Settings at its usual starting
 position. The optional `linkHandler` answers other destinations on that scheme.
 
-- `elements` names the application's own elements. Use `appElement(i)` for the i-th name.
+- `elements` lists the elements each owner provides and requires. See ElementDeclarations.
 - `defaultTheme` holds the caption and theme that the windowed application starts with.
 - `additionalThemes` lists the application's other in-memory themes in Settings order.
 - `legacyThemeFileDefaults` supplies fields omitted from older theme files. The manager copies

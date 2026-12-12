@@ -284,10 +284,10 @@ control that works a size of its own out of a style states it again here.
 
 ## RichControl style
 
-**One style, worn by a UiElement property or setStyle.** Its rules are what the control paints
-from, and its sizes - see StyleMetrics - are the floor every size the control's properties and
-setters state lands on. A theme switch hands the control the style's new sizes and keeps the
-stated ones.
+**The control stores one style index.** Supply an ElementId or a UiElement to the constructor
+or to setStyle. The identifier takes precedence if the constructor receives both. The control
+uses the style's rules for painting and its sizes for layout. Sizes set on the control override
+the style and persist across theme changes.
 
 **A ControlMetrics given whole states every size**, so a switch leaves the control as it is.
 

@@ -317,23 +317,43 @@ none, whatever width its style states - see ControlMetrics band.
 
 ## UiElement
 
-**The handle a control wears its style by.** The framework's elements are the enumerators, and an
-application's own come after them - see appElement. A control wearing none takes no rules at
-all - no surface, no stroke, no ring - and the default sizes. The order is free: what is indexed
-by an element - the baked effects, the baked rules, the resolved sizes - follows it.
+**The index belongs to the application.** Framework elements occupy the first entries in enum
+order. Use the same index to read the element's baked rules and resolved sizes.
 
-## appElement
+## ElementId
 
-**An application's own elements stand past the framework's**, one per name the application
-states in AppParams, in that order. `appElement(i)` is the handle for the i-th name, held as a
-constexpr constant by the application that stated it, and a theme reaches it through a style of
-that name. See AppElementNames.
+**The token identifies the element.** Use the style name from the theme file. Pass the identifier
+to a RichControl at construction or to its setStyle method. The control stores the index from its
+application's table.
+
+## ElementDeclarations
+
+**Each element has one owner.** The application checks all declarations before it resolves
+requirements. A group can require an element declared by a later group.
+
+- `provided` declares elements whose styles come from the theme.
+- `required` names elements the owner uses. Several owners can require the same element.
+- `local` reserves indices for styles supplied by the application, such as a preview.
+
+Keep the owner and token strings alive until the application constructs its table.
+
+## ElementTable
+
+**Indices stay fixed across theme changes.** Use `appContext().elements().indexOf(id)` to
+resolve an identifier. A different application can assign the same token a different index.
+
+The table owns its tokens. In `styleNames()`, an empty name marks a local binding.
+The list from `themeRequirements()` contains each provided or required theme style once.
 
 ## AppElementNames
 
-The names an application states for its own elements, as AppParams carries them. They are what
-the theme is laid out by, and what a theme is asked for before it is offered: one lacking a name
-is not listed for that application.
+A view of style names. A view returned by an ElementTable lasts as long as that table.
+
+## UiElementDescriptor
+
+- `name` is the label an editor shows.
+- `codeName` is the member generated C++ assigns an effect to.
+- `token` is the style name or effect key in the theme file.
 
 ## BakedColors pigmentHsl
 
