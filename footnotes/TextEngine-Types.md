@@ -48,10 +48,14 @@ the words where the cell has them. Measured at no stated width, the gap is its m
 
 ## LineFade
 
-lineFadeSpan turns `overrun` into the width of the fade.
+**Joined text keeps 60% of its original opacity**, even when it fits before the right edge.
+LineFade::at finds the fade for a baseline. It sets `joined` for text from a later paragraph
+or a wrapped line lifted onto that baseline. LineFade::brush reduces the opacity once, then
+applies the edge fade over the width that lineFadeSpan gives for `overrun`.
 
 - **The collapse line** - the last line that fits the box's height - carries the lines below it
-  along itself. Its overrun counts all of them, drawn or not.
+  along itself. A gap of a quarter of the next line's height separates paragraphs. All
+  following lines count toward the overrun, including those beyond the right edge.
 - **A line its native layout trimmed** fades over the whole fade width, since the part it left out
   was never measured.
 
@@ -454,9 +458,9 @@ writeUndoStep and writeRedoStep write a step's name:
   Indent [3 lines].
 - An unnamed step is Type or Delete, then what went in or came out, quoted in the accent ink.
 
-The quote is the first line of that text, cut at 24 characters, with an ellipsis where more
-follows. A step of blanks alone is counted, since blanks draw nothing - space, 4 spaces, line
-break, 2 tabs.
+The quote combines the lines with spaces. The step menu shows it on one line and fades
+text at the right edge when it runs out of room. For a step of blanks alone, the name
+gives the count and kind, such as 4 spaces or 2 tabs.
 
 ## ColorOverlay
 

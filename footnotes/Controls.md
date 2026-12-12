@@ -258,9 +258,9 @@ Tooltip::hoveredZoneChanged() to refresh the answer.
 **A TextBox supplies a tooltip over the hovered line.** In the absence of a handler's body, the
 box supplies one of the following:
 
-- `#name` the box's text holds - the anchor's paragraph, formatted, cut after six lines by
-  AdjustTooltipEvent::writePreview;
-- any other target - the target as the text states it.
+- For a local anchor, AdjustTooltipEvent::writePreview shows the formatted paragraph in
+  a six-line area.
+- For any other link, the tooltip shows the target.
 
 In a box the user types into, the tooltip ends with a muted line, whoever wrote the words:
 Ctrl+click to follow.
@@ -524,8 +524,16 @@ to add a vertical rule, or GutterStyle::None to omit the gutter.
 
 **Override foldBlocks to return the blocks in opening order.** Each FoldBlock names a visible
 opening paragraph and the last paragraph to hide. Both indices start at zero. Put the outer
-block first when two open on the same paragraph. Call collapseBlocks after setting the text
-and blocks to start with the blocks folded.
+block first when two open on the same paragraph. Set `closingTag` to draw text after the
+ellipsis. Leave it empty for a heading with no closing text. Call collapseBlocks after
+setting the text and blocks to start with the blocks folded.
+
+**Hover over the ellipsis to preview the hidden paragraphs.** The preview has room for six
+lines. Further lines continue on the last visible line at reduced opacity. Text running
+past the right edge fades.
+The closing tag shows the same preview. Set `openingTag` to the tag's range within the
+opening paragraph. The tag is part of the hover area when it stands immediately before
+the ellipsis.
 
 ## CodeBox
 
@@ -554,9 +562,11 @@ ScrollMetrics.
 ### Folding
 
 The gutter shows a chevron at the first line of each multi-line block. Click the chevron to
-hide the lines through the block's closing line. An ellipsis marks the collapsed block
-when space permits. Click the chevron again to show the hidden lines. The gutter stays
-at the left edge when the source scrolls sideways.
+hide the lines through the block's closing line. The opening line shows an ellipsis
+followed by the closing text, such as `}` or `};`, when space permits. Hover anywhere
+from the opening bracket through the closing punctuation to preview the hidden text.
+Click the chevron again to show the hidden lines. The gutter stays at the left edge
+when the source scrolls sideways.
 
 The gutter's context menu offers **Expand all**, **Collapse all**, and **Collapse others**.
 **Collapse others** keeps open the blocks containing the line where the menu was raised,

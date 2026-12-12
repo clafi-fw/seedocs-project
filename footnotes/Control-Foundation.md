@@ -620,7 +620,8 @@ again, as a popup does. A control scrolled out of view leaves the tooltip where 
 - Lines break at k_lineWidth, 480 design units, and the window is as wide as the widest line.
 - A caption and a body stand k_partSpacing apart, 6 design units.
 - A tooltip over text repeats the lines the control broke, at the width the control broke them.
-- At most k_maxLines lines show, 20, and the last fades when the text runs on.
+- AdjustTooltipEvent::maxLines limits the height to 20 lines by default (Tooltip::k_maxLines).
+  A preview uses six (Tooltip::k_previewLines).
 
 ## OverTextAnswer
 
@@ -654,8 +655,9 @@ control stays as it is.
 **For a tooltip previewing a longer text**, such as the paragraph an anchor link leads to. The
 preview goes after what the tooltip holds.
 
-**A preview stops after six lines** at Tooltip::k_lineWidth, ended by an ellipsis in the styles
-still open there. A word the ellipsis would push onto a seventh line goes too.
+**The preview sets maxLines to six.** The text stays whole. The tooltip measures the height
+of the first six lines after wrapping at the available width. Following lines and paragraphs
+continue on the last visible line at reduced opacity. Text running past the right edge fades.
 
 An indent or alignment the preview states holds after it, so a line added after a preview states
 its own.

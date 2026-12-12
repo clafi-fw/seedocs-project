@@ -177,8 +177,7 @@ A box lists these ahead of the host's names - a script's variables, constants an
 before the library it is written against.
 
 - `entry.type` is set where one name spells the type, and empty for `array of Integer`.
-- `entry.signature` is the declaration as spelled for the tooltip, its blanks collapsed and cut past
-  a hundred characters.
+- `entry.signature` is the full declaration for the tooltip, with whitespace collapsed.
 - A global's `scope` is the whole text, and its `depth` is zero.
 
 ## DeclarationReader
@@ -344,7 +343,11 @@ each answer a single replacement. What each key does in a box is under CodeBox.
 ## BlockReader
 
 A box draws its indent guides down the blocks a reader answers - see IndentGuides. **A reader
-covers the whole text**, and answers only blocks that span lines.
+covers the whole text**, and answers only blocks that span lines. Set
+`SourceBlock::openingTag` to the range of the opening bracket or keyword within its line.
+CodeBox includes that range in the hover area when it ends at the ellipsis.
+Set `SourceBlock::closingTag` to the text CodeBox draws after the ellipsis when folded.
+Include any closing punctuation that belongs with the bracket or keyword, as in `};` or `end;`.
 
 **The Pascal reader** walks the text forward over the words the indent rule reads.
 
