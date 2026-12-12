@@ -139,8 +139,9 @@ The Information page of the application menu, top down:
 - the publisher, AppParams::site, AppParams::description, the paragraphs from
   AppContext::addInformation, the application's required theme elements, and the framework.
 
-**Theme compatibility lists each required style once.** The list includes the application's
-declarations and those of its selected bricks, including the common control groups.
+**Theme compatibility starts folded.** Click the chevron beside the heading to show or hide
+the list. It includes each style required by the application and its selected bricks once.
+Set InformationPageOptions::showThemeCompatibility to false to omit the heading and list.
 
 **The name is a Text**, and its inks show wherever the name does. The plain text is the identity -
 the config folder, the application id and the native window title are made from it.

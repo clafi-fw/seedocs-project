@@ -516,6 +516,17 @@ Each line holds sixteen bytes.
 **The bytes are borrowed.** Whoever calls setBytes owns them, and they must outlive the view, or be
 taken back with setBytes of an empty span.
 
+## FoldingTextBox
+
+**Import ClaFi.Controls.FoldingTextBox and ClaFi.Core.System.UiTypes.** The common library
+provides the base class. Pass GutterStyle::Chevrons for fold controls, GutterStyle::Divided
+to add a vertical rule, or GutterStyle::None to omit the gutter.
+
+**Override foldBlocks to return the blocks in opening order.** Each FoldBlock names a visible
+opening paragraph and the last paragraph to hide. Both indices start at zero. Put the outer
+block first when two open on the same paragraph. Call collapseBlocks after setting the text
+and blocks to start with the blocks folded.
+
 ## CodeBox
 
 **Select CodeEditor in the application build.** List `CodeEditor` in `<target>.bricks.txt` and
@@ -543,8 +554,8 @@ ScrollMetrics.
 ### Folding
 
 The gutter shows a chevron at the first line of each multi-line block. Click the chevron to
-hide the lines through the block's closing line. An ellipsis marks the opening line while
-the block is collapsed. Click the chevron again to show the hidden lines. The gutter stays
+hide the lines through the block's closing line. An ellipsis marks the collapsed block
+when space permits. Click the chevron again to show the hidden lines. The gutter stays
 at the left edge when the source scrolls sideways.
 
 The gutter's context menu offers **Expand all**, **Collapse all**, and **Collapse others**.
