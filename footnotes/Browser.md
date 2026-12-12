@@ -158,6 +158,9 @@ Closing a tab changes nothing on disk until that save.
 
 ## BrowserControl
 
+**Select Browser for an application with its own pages.** List `Browser` in
+`<target>.bricks.txt` and import `ClaFi.Browser`. The DocumentPages brick includes Browser.
+
 **Closing the window asks about unsaved work when it would be lost.** A page's work waits in its
 tab's view state for the next run, and that reaches the disk only where the config folder exists.
 Where the folder is missing, the browser asks canLeavePage of every tab with a page, under that tab.

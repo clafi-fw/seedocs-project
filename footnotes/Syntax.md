@@ -37,6 +37,10 @@ grade behind the text.
 
 ## Language
 
+**Select Syntax to use the lexer on its own.** List `Syntax` in `<target>.bricks.txt`. Import
+`ClaFi.Core.Syntax.Lexer` for Language and lexLine, and `ClaFi.Core.Syntax.Languages` for the
+language definitions. The CodeEditor brick includes Syntax.
+
 **A Language is a few views over constants**, so it is passed by value and stays valid while the
 constants do. Syntax::Languages holds the framework's own.
 

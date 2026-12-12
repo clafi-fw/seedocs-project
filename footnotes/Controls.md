@@ -508,12 +508,18 @@ from its first words, and user input hides it.
 
 ## HexView
 
+**Select HexView in the application build.** List `HexView` in `<target>.bricks.txt` and import
+`ClaFi.Controls.HexView`.
+
 Each line holds sixteen bytes.
 
 **The bytes are borrowed.** Whoever calls setBytes owns them, and they must outlive the view, or be
 taken back with setBytes of an empty span.
 
 ## CodeBox
+
+**Select CodeEditor in the application build.** List `CodeEditor` in `<target>.bricks.txt` and
+import `ClaFi.Controls.CodeBox`. The build includes Syntax.
 
 **The text stays what was typed.** The colors are an overlay drawn paragraph by paragraph, so a key
 press re-shapes one paragraph, and a copy carries the user's own formatting.
@@ -966,6 +972,9 @@ spacing across stands between the mark and the blocks.
 callouts, and a theme the colors and sizes every shape is drawn in.
 
 ## CodeBlock
+
+**Select CodeEditor in the application build.** List `CodeEditor` in `<target>.bricks.txt` and
+import `ClaFi.Controls.CodeBlock`.
 
 **The block is the theme's and the box is the code's.** The block wears UiElement::CodeBlock and
 the Code Block size set - its tint, frame and band down the left edge - and holds a CodeBox,
