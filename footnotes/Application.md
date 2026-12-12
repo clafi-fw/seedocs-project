@@ -139,8 +139,9 @@ The Information page of the application menu, top down:
 - the publisher, AppParams::site, AppParams::description, the paragraphs from
   AppContext::addInformation, the application's required theme elements, and the framework.
 
-**Theme Compatibility** lists the names from `ApplicationProperties::elements`, one per line.
-An application that declares none shows "Uses standard ClaFi elements only."
+**Theme compatibility lists each required style once.** The list includes the application's
+declarations and those of its selected bricks. An empty list shows "Uses standard ClaFi elements
+only."
 
 **The name is a Text**, and its inks show wherever the name does. The plain text is the identity -
 the config folder, the application id and the native window title are made from it.
@@ -325,14 +326,12 @@ position. The optional `linkHandler` answers other destinations on that scheme.
 
 - `elements` lists the application's declarations. The build supplies the declarations of
   selected bricks. An application can require an element a brick provides. See ElementDeclarations.
-- `defaultTheme` holds the caption and theme that the windowed application starts with.
+- `defaultTheme` supplies the Settings caption and the theme used at startup and as a fallback.
+  Include each style the application and its selected bricks provide or require.
 - `additionalThemes` lists the application's other in-memory themes in Settings order.
-- `legacyThemeFileDefaults` supplies fields omitted from older theme files. The manager copies
-  the pointed-to theme at construction.
 - `usePublisherThemes` connects the publisher's shared theme folder to the manager. It defaults
   to false.
-- `themesOffered` controls whether Settings limits publisher themes to those that state a style
-  for every element the application names.
+- `themesOffered` sets the filter for publisher themes. See ThemesOffered.
 - `offersRenderScale` makes Settings show the render scale row for the scene's share of the
   window's pixels. It defaults to false.
 - `defaults` states the answers a new config starts on - see AppDefaults.
@@ -358,14 +357,24 @@ Settings identifier. Keep it unique, free of slashes, and stable across releases
 
 ## ThemesOffered
 
-StatingEveryElement filters publisher themes by the application's own elements. Every offers all
-readable publisher themes. Both settings offer the application's declared themes and readable
-themes from its two `Themes` folders.
+**StatingEveryElement is the default.** Each publisher file must state every style the
+application and its selected bricks require. Every offers all readable publisher files.
+Both settings offer the application's declared themes and readable files from its two
+`Themes` folders. Both check the default theme.
 
 ## WindowApplication
 
-Supply a named default theme in ApplicationProperties. The constructor copies the default
-and additional themes into its ThemesManager before reading the saved selection.
+**Supply a named default theme in ApplicationProperties.** The constructor copies the default
+and additional themes into its ThemesManager before reading the saved selection. A missing
+required style in the default raises `std::logic_error`. The message names the theme, style,
+declaring owner and any other groups that require the style.
+
+## themeSubset
+
+**The copy keeps the palette and the selected styles in document order.** Pass
+`elements.themeRequirements()` to select the required styles or `elements.styleNames()` for
+all bound styles. The copy includes each style reached through `base` or `standsOn` once.
+Empty names, missing references and repeated visits add nothing.
 
 ## ControlStyle in a file
 
@@ -391,8 +400,8 @@ Call it when a preview ends.
 
 ## ThemesManager selectedTheme
 
-**A missing saved theme falls back to the application's declared default.** The config keeps the
-path, so a theme that becomes available again can be restored.
+**An unavailable or filtered theme falls back to the application's declared default.** The config
+keeps the path, so a theme that becomes available again can be restored.
 
 ## ThemesManager selectTheme
 
@@ -430,7 +439,21 @@ ThemePick and themeByPath use these Settings paths.
 - `User/<stem>` selects a file in the publisher's shared `Themes` folder.
 
 The folder identifies a file independently of other themes with the same name. The Themes editor
-lists theme documents from the selected document storage.
+lists documents from the selected storage. It writes its default theme to each new file. A file
+without a `Styles` list supplies no styles.
+
+## ThemesManager acceptsTheme
+
+Checks a theme against the publisher filter. See ThemesOffered.
+
+## ThemesManager offersTheme
+
+Checks that the file is readable and applies the publisher filter for the `User` root.
+ThemePick and themeByPath use this check.
+
+## ThemesManager statedTheme
+
+Returns the fields that differ from the application's default theme.
 
 ## ThemesList
 

@@ -341,6 +341,12 @@ requirements. A group can require an element declared by a later group.
 
 Keep the owner and token strings alive until the application constructs its table.
 
+## ElementRegistration
+
+**The table owns the registration.** `owner` names the group that declares the element.
+`index` locates it in this application. `requiredBy` lists each group that needs the theme
+style once, including a group that provides it. A local binding has an empty list.
+
 ## ElementTable
 
 **Indices stay fixed across theme changes.** Use `appContext().elements().indexOf(id)` to
@@ -349,7 +355,10 @@ resolve an identifier. A different application can assign the same token a diffe
 The table owns its tokens. Use `styleName(index)` for one entry or `styleNames()` for all
 entries in index order. An empty name marks a local binding. `findStyle(name)` returns an
 empty optional for a local binding or a name outside the table.
-The list from `themeRequirements()` contains each provided or required theme style once.
+
+Use `registrationOf(id)` for the owner, index and groups that require the style.
+`themeRequirements()` lists each style provided or required by the application and its
+selected bricks once. Local bindings add no requirement. See themeSubset.
 
 ## AppElementNames
 
