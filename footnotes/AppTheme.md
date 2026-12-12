@@ -320,8 +320,9 @@ none, whatever width its style states - see ControlMetrics band.
 
 ## UiElement
 
-**The index belongs to the application.** Framework elements occupy the first entries in enum
-order. Use the same index to read the element's baked rules and resolved sizes.
+**The index belongs to the application.** The common elements occupy the first entries in
+enum order. Applications and selected bricks supply the remaining elements. Use the same
+index to read an element's baked rules and resolved sizes.
 
 ## ElementId
 

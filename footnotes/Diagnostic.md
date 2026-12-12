@@ -4,15 +4,16 @@ The words that do not fit above a declaration.
 
 ## Options
 
-`enabled` is the global switch. Every other option is set in `Options::Stated` and read through
-its function - `logThemeCrossing()`, `apiErrors()` and the rest - which answers off, or
-`ApiErrors::Ignore`, while `enabled` is off.
+**The build controls `enabled`.** Diagnostics are off by default. Enable them with
+`-p:ClaFiDiagnostic=true` in MSBuild or `-DCLAFI_DIAGNOSTIC=ON` in CMake. The diagnostic window
+includes the FPS page, which selects FpsChart and Grids. An application can select FpsChart
+alone to use the chart and benchmark.
 
-**Off means not built**: code behind an option sits in an `if constexpr`. Turning one on is a
-rebuild.
+**Release settings take precedence.** Use `-p:ClaFiNoDiagnostic=true` in MSBuild or
+`-DCLAFI_NO_DIAGNOSTIC=ON` in CMake to force diagnostics off.
 
-**A release defines `CLAFI_NO_DIAGNOSTIC`**, which holds `enabled` off whatever the source says -
-`-p:ClaFiNoDiagnostic=true` for Visual Studio, `-DCLAFI_NO_DIAGNOSTIC=ON` for CMake.
+Set individual options in `Options::Stated`. When diagnostics are off, the option functions
+return false or `ApiErrors::Ignore`.
 
 ## diagnosticLog
 

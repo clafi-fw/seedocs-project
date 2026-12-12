@@ -14,10 +14,9 @@ Switching views preserves the selected cell and each expander's open state.
 
 ## Dt::Grid
 
-**The design is the grid's argument list:**
+**Pass the design to the grid constructor.**
 
     Dt::Grid& m_grid{ parent.add<Dt::Grid>(
-        UiElement::Grid,
         Columns{ ... },
         Header{},
         Rows{ ... }) };
@@ -30,6 +29,11 @@ order.
 forEachRow.
 
 ## Grid
+
+**Select Grids in the application build.** Put `Grids` on its own line in
+`<target>.bricks.txt` beside the application project. Import `ClaFi.Controls.Grids`.
+The grid uses the Grid style by default. Its header, rows and cell sizes use GridHeader,
+GridRow and GridCell. The identifiers are in `ClaFi::Controls::Grids::Elements`.
 
 **A grid follows the user as a container of its own**, keeping the selected cell and answering the
 keys inside it: the arrows, Home, End, PageUp and PageDown. Built with FocusScope::No,
@@ -278,7 +282,7 @@ expander's header stacks above the body. A group's span lies over it, on differe
 span's cells run down the whole group.
 
 **It paints nothing.** Its color shows through the cells of the rows inside it, so a group is
-selected whenever one of them holds the selected cell - see UiElement::GridRow.
+selected whenever one of them holds the selected cell - see GridRow.
 
 ## RowExpander
 

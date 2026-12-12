@@ -323,7 +323,8 @@ for example `scheme://settings#graphics-backend`. Settings opens the control's c
 sections and scrolls it into view. An unavailable target leaves Settings at its usual starting
 position. The optional `linkHandler` answers other destinations on that scheme.
 
-- `elements` lists the elements each owner provides and requires. See ElementDeclarations.
+- `elements` lists the application's declarations. The build supplies the declarations of
+  selected bricks. An application can require an element a brick provides. See ElementDeclarations.
 - `defaultTheme` holds the caption and theme that the windowed application starts with.
 - `additionalThemes` lists the application's other in-memory themes in Settings order.
 - `legacyThemeFileDefaults` supplies fields omitted from older theme files. The manager copies
