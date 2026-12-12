@@ -59,9 +59,10 @@ RichControl style.
 
 ## FormContext styleMetrics
 
-**The sizes an element's style resolves to**, as AppContext holds them - see StyleMetrics. A
-control, its CreateParams, a form and every control event answer the same way, so a part sized by
-another element's style reads `styleMetrics(UiElement::ScrollButton)` wherever it stands.
+**The control and the form use the same indices.** Pass `appContext.indices()` after the
+platform when constructing a FormContext. Keep the application and its ControlIndices alive
+while the form uses them. A control, its CreateParams, a form or a control event can read
+`styleMetrics(indices().scrollButton)` for the scroll button's resolved sizes. See StyleMetrics.
 
 ## BackendSwitchEvent
 

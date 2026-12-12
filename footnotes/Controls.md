@@ -976,12 +976,15 @@ callouts, and a theme the colors and sizes every shape is drawn in.
 **Select CodeEditor in the application build.** List `CodeEditor` in `<target>.bricks.txt` and
 import `ClaFi.Controls.CodeBlock`.
 
-**The block is the theme's and the box is the code's.** The block wears UiElement::CodeBlock and
-the Code Block size set - its tint, frame and band down the left edge - and holds a CodeBox,
-body(), with no surface of its own, which shows the code. The box is read-only until it is told
-otherwise.
+**The block uses `ArticleElements::CodeBlock`.** The CodeBlockStyle brick provides the style.
+Its rules and sizes set the tint, frame and band down the left edge. The CodeBox returned by
+`body()` has no surface of its own and starts read-only.
 
 ## DoDont
+
+**Select Article in the application build.** List `Article` in `<target>.bricks.txt` and
+import `ClaFi.Controls.DoDont`. The brick provides `ArticleElements::Do` and
+`ArticleElements::Dont`. It also requires the CodeBlock style.
 
 **Two lists, Do and Don't**, each item added to the end of its side with addItem. The do items
 come first in every shape.

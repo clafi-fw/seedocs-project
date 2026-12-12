@@ -103,10 +103,9 @@ of a kind stand over, or an application's own.
   whose inputs, and-inputs and channel match one of them is not applied to this style.
 - `metrics` - the sizes it states, each over the base's - see ThemeStyles resolvedMetrics.
 
-**One chain carries both.** A control wears one style, by its UiElement, and takes its rules in
-paint and its sizes in layout from the same chain. A control whose colors and sizes would come
-from two styles wears a style of its own: a dropdown is a window surfaced as a section, so
-Dropdown stands over Any Window and states a section's surface.
+**One chain carries both.** A control takes its paint rules and its layout sizes from the same
+style chain. A dropdown is a window with the surface of a section. Its Dropdown style inherits
+from Any Window and states the surface rule for a section.
 
 ## RuleSelector
 
@@ -143,7 +142,7 @@ The element can impose further constraints on the resolved sizes. See resolveCon
 ## StyleMetrics
 
 **The order comes from the application element table.** A control, its CreateParams, a form
-or an event reads the sizes with `styleMetrics(UiElement)`. The same index selects the
+or an event reads the sizes with `styleMetrics(index)`. The same index selects the
 element's BakedRules. Keep the table alive while using either result.
 
 ## BaseElements
@@ -318,24 +317,32 @@ axis once and back around it, and `applyToSaturation` runs it on the saturation 
 **A stroke or a band shows as far as its rules reach.** A control whose rules write no Band draws
 none, whatever width its style states - see ControlMetrics band.
 
-## UiElement
+## ElementIndex
 
-**The index belongs to the application.** The common elements occupy the first entries in
-enum order. Applications and selected bricks supply the remaining elements. Use the same
-index to read an element's baked rules and resolved sizes.
+**An index belongs to one ElementTable.** Use the same index to read an element's baked rules
+and resolved sizes. Zero is a valid index. An empty OptionalElementIndex means no style.
+Store the token in a theme file. An index can change when a different set of bricks is selected.
+
+## ControlIndices
+
+**The application resolves shared indices once.** A control, its CreateParams and its events
+can read them through `indices()`. For example, `event.setColorRules(event.indices().toolButton)`
+selects the tool button rules for a paint pass. Resolve other identifiers through the same
+application's ElementTable.
 
 ## ElementId
 
-**The token identifies the element.** Use the style name from the theme file. Pass the identifier
-to a RichControl at construction or to its setStyle method. The control stores the index from its
-application's table.
+**The token identifies the element.** Import `ClaFi.Core.AppTheme_Elements` for common
+identifiers such as `Elements::Button`. For an application style, declare an identifier such as
+`constexpr ElementId k_badge{ L"Badge" }`. Pass it to a RichControl at construction or to
+setStyle. The control stores the index from its application's table.
 
 ## ElementDeclarations
 
 **Each element has one owner.** The application checks all declarations before it resolves
 requirements. A group can require an element declared by a later group.
 
-- `provided` declares elements whose styles come from the theme.
+- `provided` lists ElementDescriptors. An ElementId alone selects the Standard metrics rule.
 - `required` names elements the owner uses. Several owners can require the same element.
 - `local` reserves indices for styles supplied by the application, such as a preview.
 
@@ -364,7 +371,7 @@ selected bricks once. Local bindings add no requirement. See themeSubset.
 
 A view of style names. A view returned by an ElementTable lasts as long as that table.
 
-## UiElementDescriptor
+## ElementDescriptor
 
 The token names the style in a theme. The metrics rule sets any constraints that apply after
 the style inherits its sizes.
@@ -396,7 +403,7 @@ style on their own, and its seed. The band resolvers raise a selection over a fo
 applying the found band's list and then the selection's own rules, so what the two chains share
 is applied once. An element the theme states no set for holds nothing and paints nothing.
 
-## UiElement FoundText
+## ControlPaintContext foundTextRgb
 
 **The band behind what a search has found**, seeded with Yellow - see ControlStyle.
 ControlPaintContext::foundTextRgb resolves it, raised by the inputs of the control drawing it, as

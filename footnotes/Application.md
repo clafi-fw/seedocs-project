@@ -140,8 +140,7 @@ The Information page of the application menu, top down:
   AppContext::addInformation, the application's required theme elements, and the framework.
 
 **Theme compatibility lists each required style once.** The list includes the application's
-declarations and those of its selected bricks. An empty list shows "Uses standard ClaFi elements
-only."
+declarations and those of its selected bricks, including the common control groups.
 
 **The name is a Text**, and its inks show wherever the name does. The plain text is the identity -
 the config folder, the application id and the native window title are made from it.
@@ -294,6 +293,16 @@ at once.
 **The notice is down before the answer runs**, so the answer may post a notice in its place, run a
 loop of its own, or close the window. An answer to a notice already down does nothing.
 
+## applicationElements
+
+**The application build selects the bricks.** List one brick per line in `<target>.bricks.txt`.
+A windowed application includes the shared control groups. A console program lists `Console`
+to omit those groups and the automatic diagnostic window.
+
+`applicationElements(properties.elements)` builds an ElementTable from the application's
+declarations and the selected bricks. Each element has one owner. A brick can require a style
+another brick provides. Article and CodeEditor both require CodeBlock from CodeBlockStyle.
+
 ## bake
 
 **The baked rules follow the application's element table.** Each entry holds the resolved rules
@@ -313,8 +322,8 @@ its own padding or ThemeMetrics::TooltipPadding, including when its style is abs
 
 ## ThemeIconColors
 
-**Prepare the samples when the theme changes.** Pass the theme and the application's element
-table. The icon holds samples for both modes. Pass it to drawThemeIcon during painting.
+**Prepare the samples when the theme changes.** Construct `ThemeIconColors{ theme }` from the
+theme document. The icon holds samples for both modes. Pass it to drawThemeIcon during painting.
 
 ## ApplicationProperties
 
@@ -441,6 +450,10 @@ ThemePick and themeByPath use these Settings paths.
 The folder identifies a file independently of other themes with the same name. The Themes editor
 lists documents from the selected storage. It writes its default theme to each new file. A file
 without a `Styles` list supplies no styles.
+
+In the Themes editor, choose an application under **Required styles** to see its required
+styles and their owners. **All styles** lists the full catalog. Select a row to edit the style
+or use **Add** for a missing style. The list leaves other styles in the file and the C++ export.
 
 ## ThemesManager acceptsTheme
 

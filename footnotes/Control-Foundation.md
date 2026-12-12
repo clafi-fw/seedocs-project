@@ -284,19 +284,20 @@ control that works a size of its own out of a style states it again here.
 
 ## RichControl style
 
-**The control stores one style index.** Supply an ElementId or a UiElement to the constructor
-or to setStyle. The identifier takes precedence if the constructor receives both. The control
-uses the style's rules for painting and its sizes for layout. Sizes set on the control override
-the style and persist across theme changes.
+**The control stores one style index.** Supply an ElementId or ElementIndex to the constructor
+or to setStyle. A constructor uses the last ElementIndex supplied, then the last ElementId
+if no index was supplied. An OptionalElementIndex sets the default when both are absent.
+`style()` returns the stored OptionalElementIndex. The control uses the style's rules for
+painting and its sizes for layout. Sizes set on the control override the style and persist
+across theme changes.
 
 **A ControlMetrics given whole states every size**, so a switch leaves the control as it is.
 
 **A size worked out from a style and then stated is the caller's.** A Padding built from
-`styleMetrics(UiElement::Button).padding` stays what it was when it was built.
+`styleMetrics(indices().button).padding` stays what it was when it was built.
 
 **The style goes in ahead of the sizes.** RichControl binds the style first and each single size
-after it, whatever order the properties arrive in, so a MinSize beside a UiElement stands over
-the style's.
+after it, whatever order the properties arrive in, so a MinSize overrides the style's minimum.
 
 ## Control reveal
 
