@@ -4,9 +4,8 @@ The words that do not fit above a declaration.
 
 ## AppTheme
 
-**A theme is its palette and the style every element wears.** `colors` holds the palette, the
-effects an ink names and the floor; `styles` holds the ControlStyle list. `AppTheme{}` is the
-framework's own theme, and a theme file is read over it.
+**A theme holds a palette and a list of styles.** The application declares its default theme.
+The editor saves and exports the full list, including styles outside the application table.
 
 ## WindowShadow
 
@@ -139,15 +138,13 @@ writing the sizes it states over what stands - so a style's own statement wins, 
 and a size nobody states is ControlMetrics's default. There is no dropping: a style that disagrees
 with its base states the size.
 
-The sizes that follow from others are worked out after - see Application settle.
+The element can impose further constraints on the resolved sizes. See resolveControlMetrics.
 
 ## StyleMetrics
 
-**Every style's sizes as the layout reads them**, one entry per element the application names -
-the framework's in UiElement order, then the application's own, the same layout BakedRules
-has. Made by resolveStyleMetrics as a theme is put on, and read through `styleMetrics(UiElement)`
-on a control, its CreateParams, a form or an event. An element past the entries holds the
-defaults.
+**The order comes from the application element table.** A control, its CreateParams, a form
+or an event reads the sizes with `styleMetrics(UiElement)`. The same index selects the
+element's BakedRules. Keep the table alive while using either result.
 
 ## BaseElements
 
@@ -213,12 +210,18 @@ path cannot be resolved.
 
 ## ThemeColors
 
-**The palette, the effects an ink names and the floor** - what a theme states beside its styles.
+**Accent and Spot are palette fields.** Each stores a ColorEffect. A control style named Accent
+or Spot has its own rules and sizes and leaves the palette field unchanged.
 
 **The mode belongs to the user, not to the theme.** The dark mode floor lets one design read right
 at both ends. The config keeps the mode beside the theme's path - see applyColorMode.
 
 `bake` and `rootSurface` are handed the mode they read a theme at.
+
+## ColorRuleValue FromNormalized
+
+**The position is the value stored in the theme.** Pass the operation and its normalized
+position. Converting an offset to a distance and back can round this position.
 
 ## Lightness
 
@@ -342,7 +345,9 @@ Keep the owner and token strings alive until the application constructs its tabl
 **Indices stay fixed across theme changes.** Use `appContext().elements().indexOf(id)` to
 resolve an identifier. A different application can assign the same token a different index.
 
-The table owns its tokens. In `styleNames()`, an empty name marks a local binding.
+The table owns its tokens. Use `styleName(index)` for one entry or `styleNames()` for all
+entries in index order. An empty name marks a local binding. `findStyle(name)` returns an
+empty optional for a local binding or a name outside the table.
 The list from `themeRequirements()` contains each provided or required theme style once.
 
 ## AppElementNames
@@ -351,9 +356,20 @@ A view of style names. A view returned by an ElementTable lasts as long as that 
 
 ## UiElementDescriptor
 
-- `name` is the label an editor shows.
-- `codeName` is the member generated C++ assigns an effect to.
-- `token` is the style name or effect key in the theme file.
+The token names the style in a theme. The metrics rule sets any constraints that apply after
+the style inherits its sizes.
+
+## ElementMetricsRule
+
+- Standard uses the sizes resolved from the style and its bases.
+- FixedSquare sets both dimensions and their maxima to the minimum width.
+- SquareMinimum sets the minimum height to the minimum width.
+- TooltipPadding uses the tooltip's own padding or ThemeMetrics::TooltipPadding.
+
+## BakedColors effectOf
+
+**Pass InkColor::Accent or InkColor::Spot.** The two effects are also available directly as
+`accent` and `spot`. They blend independently of the control rules during a theme change.
 
 ## BakedColors pigmentHsl
 

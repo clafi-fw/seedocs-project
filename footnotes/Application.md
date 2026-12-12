@@ -296,24 +296,24 @@ loop of its own, or close the window. An answer to a notice already down does no
 ## bake
 
 **The baked rules follow the application's element table.** Each entry holds the resolved rules
-and seed for the matching style. An absent style leaves the entry empty.
+and seed for the matching style. An absent style leaves the entry empty. Use the same table
+for resolveStyleMetrics and keep it alive while using the results.
 
 ## resolveStyleMetrics
 
-**The sizes use the same indices as the baked rules.** The manager resolves each style's sizes
-and applies the constraints described under settle. A missing style gets the default sizes.
+**The sizes use the same indices as the baked rules.** The manager resolves each entry
+with resolveControlMetrics. A local binding starts with the default sizes.
 
-## settle
+## resolveControlMetrics
 
-**These sizes follow from others**, whatever a style states, and are worked out once the chain
-has resolved:
+**The element's metrics rule applies after inheritance.** The minimum height of a scroll button
+or indicator follows its minimum width. An indicator also has a fixed maximum. A tooltip uses
+its own padding or ThemeMetrics::TooltipPadding, including when its style is absent.
 
-- a selection or hover indicator's height and a scroll button's are their widths, so both are
-  square
-- an indicator's maximum is its minimum, so its size is fixed and a list item can skip measuring
-  it
+## ThemeIconColors
 
-The Themes app leaves the rows these would write out of the pages they follow on.
+**Prepare the samples when the theme changes.** Pass the theme and the application's element
+table. The icon holds samples for both modes. Pass it to drawThemeIcon during painting.
 
 ## ApplicationProperties
 
