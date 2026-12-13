@@ -113,6 +113,7 @@ them with editHandler and menuHandler. Every command waits for that connection.
 - Add storage opens the properties dialog from the browser home. Properties opens it for the
   current storage tile. Name defaults to the folder name. Location can be typed or browsed, and
   Read-only states the storage's access.
+- Inside a storage, Properties opens the current document tile's properties window.
 - Delete on a storage asks whether to remove its registration or also delete its folder and contents.
   The disk option is available for writable folders that contain no other registered storage.
 - Delete serves the tool bar button, the Delete key and the menu item alike, over the selection. It
@@ -128,6 +129,7 @@ inside a storage. `StorageTilesView` supplies the current entries on home.
 
 ## DocumentPage
 
+- Properties opens the application's panel for the open document. See DocumentPropertiesPanel.
 - Save writes the page's file and says so beside the button.
 - Save as writes under a new name and takes the tab there, leaving the original as it was.
 - Save uses Save As when the page's file is read-only. The dialog lists writable storages and asks
@@ -157,6 +159,27 @@ and a key inside a box still reaches the box.
 
 - A script page names its CodeBox, so keys and buttons walk the same steps.
 - The theme page names the theme's own history, and its code boxes keep theirs.
+
+## DocumentPropertiesTarget
+
+The storage and file identify the document for the lifetime of the window. From a tile, `page`
+is null. From the editor, `page` gives access to the document and its unsaved edits.
+
+## DocumentPropertiesPanel
+
+**General opens first.** It links to the file and its folder and shows the storage name, size
+in bytes and last modification time in UTC. Size and time describe the saved file.
+
+**The application can add tabs.** Derive a panel and return it from
+DocumentsBrowserBase::createDocumentPropertiesPanel. Add each page to pageControl() and its
+tab to strip(). Use generalPage() to append controls to General in readProperties.
+
+**Use readProperties to fill the controls.** Return false to cancel opening. Use the owner
+control to report a read error.
+
+**Apply changes in writeProperties.** OK calls it after the browser checks write access.
+Return false to keep the window open. Use the accept button to report a write error.
+Cancel, dismissal and Close in a read-only window skip the write.
 
 ## DocumentsBrowserBase
 
