@@ -140,7 +140,8 @@ The Information page of the application menu, top down:
   AppContext::addInformation, the application's required theme elements, and the framework.
 
 **Theme compatibility starts folded.** Click the chevron beside the heading to show or hide
-the list. It includes each style required by the application and its selected bricks once.
+the list. The comma-separated line includes each style required by the application and its
+selected bricks once. Copy it into the Required elements field in Themes.
 Set InformationPageOptions::showThemeCompatibility to false to omit the heading and list.
 
 **The name is a Text**, and its inks show wherever the name does. The plain text is the identity -
@@ -449,12 +450,13 @@ ThemePick and themeByPath use these Settings paths.
 - `User/<stem>` selects a file in the publisher's shared `Themes` folder.
 
 The folder identifies a file independently of other themes with the same name. The Themes editor
-lists documents from the selected storage. It writes its default theme to each new file. A file
-without a `Styles` list supplies no styles.
+lists documents from the selected storage. It writes its default theme to each new file.
 
-In the Themes editor, choose an application under **Required styles** to see its required
-styles and their owners. **All styles** lists the full catalog. Select a row to edit the style
-or use **Add** for a missing style. The list leaves other styles in the file and the C++ export.
+**The theme file stores its required elements.** Copy the line from Theme compatibility on the
+application's Information page. In Themes, open Properties, select Required elements and click
+Paste to add names to the list. All listed names are required. The checkboxes
+select names for editing. The editor adds missing elements at the root and keeps existing styles
+in place. To rename or delete a required element, first remove its name from the list.
 
 ## ThemesManager acceptsTheme
 

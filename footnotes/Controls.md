@@ -415,6 +415,9 @@ nothing jumps as it opens. `textRect` is in the coordinates of the form the cont
   centered or right-anchored run away from the covered one.
 - **`typed` replaces the value**, which opens selected whole. A combo box opened by typing a
   character starts its value with it, and the old value stays in the undo history.
+- **`offerUnchanged`** lets the user accept a generated value without typing. In a
+  `WithInPlaceEdit` control, return true from `offerUnchangedText()` to enable it. Escape still
+  cancels the edit.
 - **`suggestions` points into the caller's list**, which is safe because the editor runs its loop
   inside the call that opened it - see SuggestionList.
 

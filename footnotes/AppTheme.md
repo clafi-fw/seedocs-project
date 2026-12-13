@@ -4,8 +4,16 @@ The words that do not fit above a declaration.
 
 ## AppTheme
 
-**A theme holds a palette and a list of styles.** The application declares its default theme.
-The editor saves and exports the full list, including styles outside the application table.
+**A theme holds properties, a palette and a list of styles.** The application declares its
+default theme. The editor saves and exports the full list, including styles outside the
+application table.
+
+## ThemeProperties
+
+**The theme file stores requiredElements as an array of names** in the RequiredElements field
+of the Properties section. The editor adds missing elements at the root. Removing a name from
+the array leaves the style in place and enables deletion and renaming.
+Each application checks the theme's styles against its own element table.
 
 ## WindowShadow
 
