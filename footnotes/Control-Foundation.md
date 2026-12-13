@@ -531,12 +531,12 @@ the `Opener` role: the press opens the list, and the command's own click is neve
 
 ## Action adjustTooltip
 
-**The action states the tooltip's body alone.** Its stated `TooltipText` is written into an event
-that says nothing yet; a body the presenter already stated wins.
+**A button supplies the command name and shortcut.** A menu line displays both in the menu itself.
 
-**The caption and the key over that body are the presenter's** - see Tooltip. That is what leaves a
-`Line` its own tooltip: the line says the name and the key, so only a `TooltipText` the action was
-given reaches the body.
+**The presenter's body takes precedence over the action's TooltipText.** If both are empty, the
+action receives the presenter's AdjustTooltipEvent. It can supply a body in `event.text` or a
+caption alone in `event.header.caption`. Call invalidateState() when the answer changes to refresh
+a visible tooltip.
 
 ## Shortcut
 
@@ -587,13 +587,10 @@ and with neither there is no tooltip.
 
 **The presenter states the caption and the key**, for the role it takes and the face it draws:
 
-- A button states its own caption and the key `GetShortcutEvent` answers. The caption is written
-  even where the face draws it, because the line titles the body; a button that draws its caption,
-  has no key and has no body raises no tooltip at all.
-- A `Line` or an `Opener` states neither. The line carries the name and the key, and a tooltip there
-  is the body alone.
-- The two sit in `AdjustTooltipEvent::header`, which the presenter fills while a handler writes the
-  body.
+- A button shows its caption and the shortcut from GetShortcutEvent. A handler can supply a
+  caption for a tooltip without a body. The button appends the shortcut.
+- A `Line` or an `Opener` shows the command name and shortcut in the menu. Its tooltip contains
+  only what the handler or action supplies.
 
 **The overflown text is a window of its own.** A form builds two tooltip windows: the one that says
 a caption and a body, and one that repeats the text a control cut. The second has no caption, no
@@ -985,9 +982,9 @@ the **oldest** step undone was made, or where the **newest** step redone was.
 
 ## GetEditHistoryEvent
 
-**Asked by whatever lists the steps**, of the control that claims Undo or Redo. That control sets
-`history` to the history its click acts on. A HistoryButton asks from its strip, so the list is
-what its face would walk.
+**The control that claims Undo or Redo sets `history` to the history the command acts on.**
+The tooltip puts the first step after the command name and before the shortcut. A HistoryButton
+lists the steps from the same history in its dropdown.
 
 ## StepHistory
 
