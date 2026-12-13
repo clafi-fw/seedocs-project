@@ -63,10 +63,16 @@ visible items. A multi-selection view carries the selected siblings when the pre
 Set hint to the text describing the drop. The pointer holds a translucent snapshot of the pressed
 row at the original click point. The action badge sits below the row, with its left edge aligned
 to the pointer. The window grows to fit the badge and its shadow. The action icon shows an arrow
-entering a box for Inside or pointing between rows for insertion. An empty hint reads "Move here".
-A rejected destination shows only the rejection icon.
-The overlay highlights the row for Inside or draws a line for insertion. In a tree, the line
-begins at the destination row's icon column. Holding over Inside for half a second opens the node.
+entering a box for Inside or pointing between rows for insertion. A rejected destination shows
+only the rejection icon.
+
+**A tree frames the proposed parent and marks the insertion point with a line.** The line starts
+at the new row's icon column. For Inside, it follows the target's visible descendants. Holding
+over Inside for half a second opens the node. For Before and After, the frame marks the target's
+parent. A top-level insertion frames the tree and names the parent "Root". A line outside the
+view appears at the visible edge. With an empty hint, the badge reads `Move <source> to <parent>`
+with both names in the Spot color. Other stacks default to "Move here" and mark either the row
+or the insertion point.
 
 **ItemsDropEvent delivers an accepted release.** Apply the edit to the model using items, target
 and zone. Defer rebuilding the pressed controls until the input event returns. Escape cancels
