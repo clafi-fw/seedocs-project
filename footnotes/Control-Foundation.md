@@ -96,8 +96,9 @@ that asked then does nothing else.
 - `requestClose()` asks, then closes. The close button and the platform's close request call it.
 - `close()` never asks, so Escape always works.
 - A form with an answer of its own overrides `readyToClose`, as an in-place editor does.
-- A popup can call `setDismissOnOutsideClick(false)` to stay open when the user clicks its owner
-  or changes windows. The owner then skips the close request. The close button and Escape still work.
+- The owner calls `dismissOnOutsideClick()` when the user clicks outside a popup or changes
+  windows. Override it to return false while the popup should stay open. The close button
+  and Escape still work.
 
 ## FormPaintedEvent
 
