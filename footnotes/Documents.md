@@ -181,9 +181,10 @@ tab to strip(). Use generalPage() to append controls to General in readPropertie
 **Use readProperties to fill the controls.** Return false to cancel opening. Use the owner
 control to report a read error.
 
-**From the file list, clicking outside closes the window only when it has no unsaved changes.**
-Override hasUnsavedEdits to return true while the values differ from those loaded by
-readProperties. The default is false.
+**From the file list, Save is enabled only while there are unsaved changes.** Clicking outside
+closes the window only when there are none. Override hasUnsavedEdits to return true while the
+values differ from those loaded by readProperties. The default is false. Call propertiesChanged()
+after each edit, including undo and redo, to refresh the Save button.
 
 **Save calls writeProperties** after the browser checks write access. Return false to keep the
 window open and use the Save button to report a write error. Cancel discards the edits.
