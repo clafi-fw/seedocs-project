@@ -181,9 +181,16 @@ tab to strip(). Use generalPage() to append controls to General in readPropertie
 **Use readProperties to fill the controls.** Return false to cancel opening. Use the owner
 control to report a read error.
 
-**Apply changes in writeProperties.** OK calls it after the browser checks write access.
-Return false to keep the window open. Use the accept button to report a write error.
-Cancel, dismissal and Close in a read-only window skip the write.
+**From the file list, Save and Cancel settle the edits.** Clicking outside leaves the window
+open. Save calls writeProperties after the browser checks write access. Return false to keep the
+window open and use the Save button to report a write error. Cancel discards the edits.
+
+**From an editor, apply changes as the user makes them.** Once readProperties has filled the
+controls, connect their change handlers to the open page's undoable edits. Close leaves those
+edits in the document. The editor's Save command writes the file.
+
+**Read-only properties offer Close only.** Check storage.canWriteFile(file) before enabling
+editing. Close skips writeProperties.
 
 ## DocumentsBrowserBase
 
