@@ -486,6 +486,14 @@ host's config schema - see EarthScene. A scene with no section keeps no view and
 starts with, and restoring it changes nothing. The section holds the scene's choices as well, each
 under its own name, and its switches, under names of the scene's own.
 
+## Scene storePlayback
+
+**Each scene with playback resume keeps its own time and preference.** The host restores the view
+with restorePlayback(), starts at playbackSeconds(), and draws with drawPlayback(). On close it
+calls storePlayback(). The Resume playback on startup checkbox controls whether the next session
+starts at the last displayed time or at zero. A scene that offers this choice includes
+playbackSchema() in its view schema.
+
 ## createSceneViewsSchema
 
 **A keyless section**, so each scene's own section stands straight in the section the host puts
@@ -1436,8 +1444,8 @@ ocean until the land's map is built. The view starts four notches up.
 **The view is kept across runs** - see Scene storeView: the altitude, the orbit as the drags have
 turned it and the angle its track runs at, the orbits flown, which say where the satellite is and
 how far the sky has drifted, whether it hangs and where, the Earth's turns, and the Sun's turns
-round the Earth's axis. The globe flies on, or hangs on, from where it was left; the clouds' drift
-and the twinkling start over. The section holds Altitude, Orbits, EarthTurns, SunTurns,
+round the Earth's axis. Playback keeps the orbital offsets and advances them by the scene time. The same
+time sets the clouds' drift and the twinkling - see Scene storePlayback. The section holds Altitude, Orbits, EarthTurns, SunTurns,
 TrackAngle in degrees, Hanging, and OrbitTurn and HangingCamera, each as an axis and an angle in
 degrees: AxisX, AxisY, AxisZ and Degrees.
 
@@ -1644,10 +1652,9 @@ They stand at a spacing of their own along the trail rather than one to a run, s
 into step with the far edge or with the runs, and one can come by at any moment, while the camera
 stands too - see ChaseScene drawVergeRow. The near frog hops toward the viewer.
 
-**The story runs on from one run of the scene to the next** - see Scene storeView. The scene keeps
-the cycle after the last one it drew, and the next run starts on it, with the host's cycles counted
-on from there, so each run opens where the last one stopped instead of on the first cycle. The
-section holds NextCycle.
+**Chase resumes at the saved second when Resume playback on startup is on.** The cycle count
+determines the episode and the landscape. The fraction within that cycle places the runners - see
+Scene storePlayback.
 
 **The landscape is layers at their own speeds** - clouds, two ranges of mountains, the pale hills
 beyond the meadow's, the meadow's own hills and what stands on them, the ground and the grass in
