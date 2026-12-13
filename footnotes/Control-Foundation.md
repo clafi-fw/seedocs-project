@@ -490,8 +490,9 @@ The popup's target, `FormBase::popupTarget`, is the owner whichever part opened 
 **The first control to claim the action is its subject**, and ActionClickEvent reaches it. Asked
 upwards from each of these, then of the action itself:
 
+- the in-place editor for a button with `MouseFocus::Keep`;
 - the presenter asking;
-- the control the focus is on - Input::focusDelegate, the item where a container holds the focus;
+- the focused control in this form, or the item being edited while the editor holds the focus;
 - the control a popup form was opened on;
 - the form's current item.
 
@@ -504,6 +505,14 @@ all - a shortcut still runs it while the button sharing it is scrolled away and 
 
 **Its state is asked for, never kept.** Enabled and selected belong to whatever the action acts on.
 Call invalidateState() when the answer changes.
+
+A button with `MouseFocus::Keep` gives the in-place editor the first claim on its action. The
+editor keeps that claim even when it disables the action. With no text selected, Delete stays
+disabled even if the list could delete the item.
+
+When a control outside the editor claims the action, the editor first offers the pending text.
+A refusal cancels the command. After acceptance the action checks its state again and focuses
+the subject if it can take focus, then delivers the click.
 
 **A control given an action as a property presents it**, in the role its `PresenterRole` property
 gives - `Button` unless it states another.

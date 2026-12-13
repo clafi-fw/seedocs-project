@@ -202,6 +202,11 @@ around it cannot:
 lit behind it and gets the focus back. The focus is one per application, so the caret works there -
 see Input.
 
+A button with `MouseFocus::Keep` can run an edit command on the text box while the editor stays
+open. Undo and Redo use the box's history, including the list of steps on a HistoryButton.
+A command on the surrounding control ends the edit first. A refused value keeps the editor open
+and cancels that command.
+
 ## HexPane
 
 A mouse press selects the column it lands in, and the ring is drawn there. The keys move through
