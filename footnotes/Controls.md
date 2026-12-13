@@ -153,6 +153,12 @@ picked in one go. It grays with the face, and drops nothing where no history ans
 steps leaves the caret where the last one left it, and raises one edit. Steps are named as in
 TextHistory; a CodeBox names its commands and folds its own indents into the step that caused them.
 
+## TextBox acceptPaste
+
+Override acceptPaste to check clipboard text before it replaces the selection. Return false to
+leave the text, selection and undo history unchanged. The box calls textPasted only after a paste
+it accepts.
+
 ## StepsMenu
 
 Build it on the stack like a Menu, fill it with add, and run it with executeUnder - 0 means Escape

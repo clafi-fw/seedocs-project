@@ -170,6 +170,10 @@ is null. From the editor, `page` gives access to the document and its unsaved ed
 **General opens first.** It links to the file and its folder and shows the storage name, size
 in bytes and last modification time in UTC. Size and time describe the saved file.
 
+**The window opens at a preferred size of 524 by 380 design units.** Drag an edge to resize it.
+General scrolls when the file properties need more room. Give each additional page a scroll box
+if its contents can exceed the available space.
+
 **The application can add tabs.** Derive a panel and return it from
 DocumentsBrowserBase::createDocumentPropertiesPanel. Add each page to pageControl() and its
 tab to strip(). Use generalPage() to append controls to General in readProperties.
