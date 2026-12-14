@@ -823,11 +823,13 @@ once. They wrap round the longitudes any number of turns either way.
 
 The light the tiny lights lay on each point, from 0 up.
 
-**Each light stands at a spot fixed to the ground**, in a cell of its own. A cell holds a light by
-the chance its ground's light gives it, and the light's brightness is drawn so a few stand out far
-brighter than the rest; where the ground's light would fill every cell more than once, the cell's
-light is that much brighter. Each light lays a tent one pixel in radius, so a pixel gathers on
-average the light kept for its ground at any altitude, and the lights hold still as the Earth turns.
+**Each light has a fixed position in a cell on the ground.** The amount of light stored for that
+ground and the cell's projected area determine how likely it is to hold a light. A light fades in
+or out as that probability crosses the cell's threshold. Where every cell is lit, more light on
+the ground makes each light brighter.
+
+**A light fades smoothly to zero at a radius of one pixel diagonal.** The falloff preserves the
+average amount of light per pixel as the altitude changes.
 
 **The cells grow with the ground a pixel spans**, doubling in size from level to level. Each point
 reads the two levels whose cells stand nearest 2 pixels across, and the coarser takes over across
@@ -843,8 +845,9 @@ The glow over the ground about each point: the light kept for the ground about 6
 around it, read between the two levels nearest that, at 0.12 of its strength and as strong as the
 darkness.
 
-**The glow changes slowly from point to point**, so a caller may read it at points a few pixels
-apart and spread it between them, as EarthScene does at every 4th pixel and row.
+**EarthScene samples the glow every other pixel and row.** It adjusts the sampling footprint for
+the narrowing of longitude intervals toward the poles. A wider sampling grid can miss the glow
+of a small island as it moves.
 
 ## reachToward
 
@@ -1477,10 +1480,10 @@ moonlight is 0.13 of the view. The towns' lights switch on one by one as the sun
 dark at night, by the sunlight on the limb, which rises evenly across it toward the Sun: three
 rings, each fading out to both sides.
 
-**The towns' lights are countless tiny lights gathered into sprawls** - see NightLights. Each
-pixel reads the lights on the ground under it where the land covers it, and they whiten where they
-crowd. Their glow is read at every 4th pixel and row and spread between, and spills a little past
-the coast. Both fade toward the limb.
+**Each pixel samples the town lights at two points along the globe's radius.** The samples spread
+apart toward the horizon, where the surface appears compressed. The lights whiten where they crowd
+together and stay on land - see NightLights. Their glow extends a little past the coast.
+Both fade toward the limb.
 
 **The towns are placed by the land's map.** 1500 are tried at random points of the land and 5800 at
 random points of the coastline, a little inland, from 56 degrees south to 72 north, each kept by a
