@@ -82,10 +82,32 @@ go by.
 **Every question marks its subject through this.** The subject is one document's name, or a
 count - "2 scripts".
 
+## DocumentListViewMode
+
+| Mode | Item layout | Item button mode |
+| --- | --- | --- |
+| Tiles | A preview above a centered name that can wrap | TopCenterIcon |
+| List | One name per row | LeftIcon |
+| Summary | A name and description in one or two columns | LeftIcon |
+| Details | A name and aligned fields | LeftIcon |
+
+In Summary a storage shows its location. Files without a description show the saved file's
+modification time and size. Details shows UTC modification times and byte counts for files,
+or location and read-only status for storages. Narrow lists omit secondary columns.
+
 ## DocumentTile
 
-**Its caption is the file's stem**, so editing it in place renames the file. Every tile fills its
-share of the lane, so the marks line up. A long name wraps under the mark, each line centered.
+A file's caption is its stem. Rename edits that caption in every view. The containing list
+sets the layout. Read `viewMode()` to get the icon placement. The item accepts no mode
+argument and has no public `setViewMode`.
+
+## DocumentsListBase
+
+Pass `DocumentListViewMode` at construction or call `setListViewMode`. Tiles is the default.
+A change keeps the item controls and the selection. It raises one
+`DocumentListViewModeChangeEvent` after updating the panel and items. Setting the current
+mode again raises no event. During an in-place edit the last request waits for the editor
+to close.
 
 ## IDocumentTiles
 
@@ -108,6 +130,8 @@ of the page's own then stands over the browser's.
 **The derived page connects its tiles once**, from its constructor, through connectTiles. It builds
 them with editHandler and menuHandler. Every command waits for that connection.
 
+- View selects Tiles, List, Summary or Details. The browser saves separate choices for the
+  storage list and file lists.
 - New creates the file and opens its tile for renaming. When several templates are available,
   choose one from the New menu first.
 - Add storage opens the properties dialog from the browser home. Properties opens it for the

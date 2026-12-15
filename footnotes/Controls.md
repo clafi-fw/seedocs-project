@@ -21,6 +21,11 @@ dropdownAction runs that action instead, and raises no event.
 
 ## ComboBox
 
+`ButtonViewMode` controls the face. `ItemsViewMode` controls all dropdown items together.
+Both default to `TextLabel`. For example, `setItemsViewMode(ItemsViewMode{ ButtonViewMode::LeftIcon })`
+puts icons beside dropdown captions, including in an open dropdown. It leaves the face and the
+selection unchanged. A `TextItem` accepts neither mode argument.
+
 **A pick never changes the size.** The face is as wide as the widest text it would show for any
 item, so nothing beside the combo box moves. A window sized once - the application menu - would
 otherwise cut a face that grew.

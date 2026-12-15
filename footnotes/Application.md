@@ -473,6 +473,10 @@ Returns the fields that differ from the application's default theme.
 
 ## ThemesList
 
+`listViewMode` applies to the items inside the group. Changing views leaves the group expanded
+or collapsed as it was. Tiles draws each theme's preview surface. In the other views its palette
+appears beside the name.
+
 The list shows storage folders or the selected storage's theme files as tiles. Pass a
 DocumentStorageView to supply the folder and its document reader. The list implements IDocumentTiles
 for DocumentsHomePageBase.

@@ -4,6 +4,15 @@ The words that do not fit above a declaration.
 
 ## ButtonBase
 
+A standalone button accepts `ButtonViewMode` and exposes `setViewMode`, `setIconSize` and
+`setIndicatorPlacement`.
+
+## ButtonSurface
+
+Document items and ComboBox dropdown items share the drawing and input code here. Their
+containing controls choose the layout. The item exposes the effective `viewMode`, `iconSize`
+and `indicatorPlacement` for reading.
+
 **A wrapping caption is measured in the box it is drawn in.** measureText takes off the selection
 indicator, a `LeftIcon` and a SplitButtonBase side part, as adjustTextRect does. contentAroundText
 adds the icon and the indicator back. So a check box or radio button laid out at its own width
@@ -16,7 +25,7 @@ width, as MenuCommand does. At the icon's width, a long word would be cut.
 `showsCaption()` reports whether a button lays out its caption. A caption on a visible dropdown
 strip counts. A hidden caption can supply a caption-only tooltip.
 
-## ButtonBase nestedClick
+## ButtonSurface nestedClick
 
 **A mouse click on the selection indicator is the button's click, with Ctrl held.** The indicator
 answers ClickTarget::Self, so the click is raised on it and walks up to the button, which raises its
