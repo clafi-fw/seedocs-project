@@ -242,8 +242,8 @@ one. Hidden items are not counted.
 ## ItemSizing
 
 **EqualFit** divides a wrapping lane into equal shares. When even one preferred share exceeds
-the available length, it gives that item the available length. Summary uses this to fit a
-single column in a narrow list.
+the available length, it gives that item the available length. List and Tiles use this to fit
+a single column in a narrow list.
 
 **Equal hands every item the same share of the lane**, whatever it measured - a row of answer
 buttons reads as one band.

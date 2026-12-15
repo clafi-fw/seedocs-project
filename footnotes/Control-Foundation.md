@@ -656,8 +656,10 @@ answers for the cell under the pointer - see RowBase.
 **A tooltip keeps the words it was shown with.** A control that changes its tooltip's words while
 the tooltip may be up calls this - a tooltip spelling out what the typed text means does.
 
-A tooltip up about this control is then asked again and placed afresh. A tooltip about another
-control stays as it is.
+The framework asks the control again if its tooltip is visible. It also asks again if the
+delay expired with no text and the same control is still under the pointer or keyboard focus.
+This lets a result from a worker arrive after the initial request. An active delay continues
+to run, and a dismissed tooltip stays closed.
 
 ## AdjustTooltipEvent::writePreview
 

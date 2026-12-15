@@ -86,14 +86,26 @@ count - "2 scripts".
 
 | Mode | Item layout | Item button mode |
 | --- | --- | --- |
-| Tiles | A preview above a centered name that can wrap | TopCenterIcon |
-| List | One name per row | LeftIcon |
-| Summary | A name and description in one or two columns | LeftIcon |
-| Details | A name and aligned fields | LeftIcon |
+| Large icons (`LargeIcons`) | A preview above a centered name that can wrap | TopCenterIcon |
+| List | Single-line names beside small icons, wrapping across rows | LeftIcon |
+| Details | One item per row with aligned fields | LeftIcon |
+| Tiles | A name and description beside a larger icon, in as many equal columns as fit | LeftIcon |
 
-In Summary a storage shows its location. Files without a description show the saved file's
+In Tiles a storage shows its location. Files without a description show the saved file's
 modification time and size. Details shows UTC modification times and byte counts for files,
 or location and read-only status for storages. Narrow lists omit secondary columns.
+
+The list chooses the tooltip fields for all rows, including rows where a value repeats
+visible text. The name heads each tooltip. If no fields are hidden, the list omits the tooltip.
+
+| Mode | File tooltip | Storage tooltip |
+| --- | --- | --- |
+| Large icons and List | Description, modification time and size | Location and access |
+| Details | Description and hidden columns | Hidden columns |
+| Tiles | Modification time and size | Access |
+
+The description field applies to folders that supply a description reader. An empty value
+appears as **No description** in that field. All modes share the results until the list is rebuilt.
 
 ## DocumentTile
 
@@ -103,7 +115,7 @@ argument and has no public `setViewMode`.
 
 ## DocumentsListBase
 
-Pass `DocumentListViewMode` at construction or call `setListViewMode`. Tiles is the default.
+Pass `DocumentListViewMode` at construction or call `setListViewMode`. The default is `LargeIcons`.
 A change keeps the item controls and the selection. It raises one
 `DocumentListViewModeChangeEvent` after updating the panel and items. Setting the current
 mode again raises no event. During an in-place edit the last request waits for the editor
@@ -130,7 +142,8 @@ of the page's own then stands over the browser's.
 **The derived page connects its tiles once**, from its constructor, through connectTiles. It builds
 them with editHandler and menuHandler. Every command waits for that connection.
 
-- View selects Tiles, List, Summary or Details. The browser saves separate choices for the
+- View selects Large icons, List, Details or Tiles. The button shows the current view's icon.
+  The menu opens with focus on the checked item. The browser saves separate choices for the
   storage list and file lists.
 - New creates the file and opens its tile for renaming. When several templates are available,
   choose one from the New menu first.

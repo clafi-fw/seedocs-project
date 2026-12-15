@@ -59,12 +59,8 @@ the right edge. A text measured to fit its words keeps KindGap before it.
 
 ## PropertiesIcon
 
-**Each row is one property: a key, and the value written against it.** An application's Properties
-command draws this icon rather than the gear: the gear is the framework's Settings mark, and a
-Properties command wearing it sends a reader to the wrong page.
-
-The keys take the accent and the values the text ink, which follows the ink rule in Color: the
-part that names the command is the accent.
+The Properties command uses a folded sheet with a check mark. The sheet uses the text color
+and the check mark uses the accent color.
 
 ## SlidersIcon
 
