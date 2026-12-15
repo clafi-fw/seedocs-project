@@ -592,11 +592,14 @@ and with neither there is no tooltip.
 - A `Line` or an `Opener` shows the command name and shortcut in the menu. Its tooltip contains
   only what the handler or action supplies.
 
-**The overflown text is a window of its own.** A form builds two tooltip windows: the one that says
-a caption and a body, and one that repeats the text a control cut. The second has no caption, no
-body and no event of its own: the control states what it withholds through `overTextAnswer`, and
-the window repeats that layout, uncut, over the words it covers. It stands and comes down on its
-own timer, apart from the tooltip beside it.
+**A clipped field appears in full only once.** A control supplies the clipped text through
+`overTextAnswer`. The framework displays it over the original field unless the rich tooltip
+for that control already shows the full text in its caption or body. Formatting can differ.
+A partial match or text beyond the tooltip's line limit leaves the overflow hint available.
+
+The framework checks again when the tooltip changes. A delayed tooltip that includes the
+full text dismisses the overflow hint. If the tooltip stops showing the text while the
+pointer remains over the clipped field, the overflow hint can return.
 
 **A control inside a scroll box answers nothing.** Its text is reached by scrolling rather than
 withheld, and one row cut against the body's width would be answered with the whole of the text the
