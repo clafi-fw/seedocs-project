@@ -42,9 +42,12 @@ PageData::items. Whether to fetch again is the handler's call, recorded in PageD
 
 ## BreadCrumbBar
 
-**A path longer than the bar gives up room from its widest crumbs.** They come down to one common
-width, the way a tab strip's tabs do, and the next widest join them as the bar narrows further. A
-crumb's floor is no width at all, so a bar narrow enough cuts every crumb.
+**The root and current page stay visible.** On narrow bars the middle of the path folds
+into the root menu. The bar takes any remaining shortfall from the widest visible crumbs.
+
+**The browser places the crumbs in `addressBar()`.** A derived browser can add a second
+page for editing the address, switch back to `crumbs()` and add commands to `navigationBar()`.
+It receives `pathChanged` after the browser updates the path for the selected tab.
 
 ## ShowAnchorEvent
 

@@ -2,8 +2,8 @@
 
 The words that do not fit above a declaration.
 
-A documents application is a browser over folders of files of one kind. A storage page lists its
-folder as tiles, a document page edits one file, and the tab holds the document as it is on screen.
+A documents application browses folders of files of one kind. A folder page lists subfolders
+and files. A document page edits one file, and the tab holds the document as it is on screen.
 The application states the kind, the editor control and what its tool bar adds.
 
 ## StorageDefault
@@ -28,8 +28,19 @@ With one template, New uses it directly. With none, New creates an empty file.
 **The application owns the format and primary folder.** Its derived `DocumentsFolder` is built
 after the platform and outlives the browser. The browser uses its format for each storage.
 
-**The list is read on demand.** A report from the directory watch tells every listener, and the
-next files() reads the disk. A missing directory reads as an empty list, and filesRead is told so.
+**The list is read on demand.** A directory change notifies listeners. The next `files()` or
+`subfolders()` reads both lists. A missing directory produces empty lists. `filesRead` receives
+the files alone. Call `refresh()` to request a fresh reading.
+
+**Use `fileOf` for one name and `subdirectory` for a relative directory path.** The latter checks
+each step and the resolved directory. A path through a symbolic link or a redirected directory
+returns an empty path. `filesInTree()` scans matching files recursively for explicit searches.
+
+## DocumentTransfer
+
+Pass `Copy` or `Move` to `DocumentsFolder::transferFile` with a direct file and a destination
+folder of the same kind. The destination must be writable and the name free. A move requires
+a writable source and uses a filesystem rename.
 
 ## DocumentsFolder defaultStorages
 
@@ -109,7 +120,9 @@ appears as **No description** in that field. All modes share the results until t
 
 ## DocumentTile
 
-A file's caption is its stem. Rename edits that caption in every view. The containing list
+A file's caption is its stem. A subfolder keeps its full name, including any dots.
+Use `isSubfolder()` to distinguish a subfolder from a file and `storage()` for a storage tile.
+Rename edits the caption in every view. The containing list
 sets the layout. Read `viewMode()` to get the icon placement. The item accepts no mode
 argument and has no public `setViewMode`.
 
@@ -150,27 +163,32 @@ them with editHandler and menuHandler. Every command waits for that connection.
 - Add storage opens the properties dialog from the browser home. Properties opens it for the
   current storage tile. Name defaults to the folder name. Location can be typed or browsed, and
   Read-only states the storage's access.
-- Inside a storage, Properties opens the current document tile's properties window.
+- New folder or Ctrl+Shift+N creates a uniquely named folder and opens its name for editing.
+- Inside a storage, Properties shows the current folder tile's path, access and modification
+  time or opens the current document's properties.
+- Copy to folder and Move to folder act on documents. Close a document before moving it.
 - Delete on a storage asks whether to remove its registration or also delete its folder and contents.
   The disk option is available for writable folders that contain no other registered storage.
-- Delete serves the tool bar button, the Delete key and the menu item alike, over the selection. It
-  asks once, and only where isEdited says a selected file holds work.
+- Delete asks once for a selection containing folders or edited documents. Folder deletion is
+  permanent and includes files the application does not show. An open tab anywhere inside the
+  folder blocks deletion. A registered storage inside a folder blocks deletion and rename.
 - Open acts on the current tile. A right mouse click makes the tile under the pointer current.
 - Return, Space and a mouse double click open a tile. With Ctrl or Shift, the key selects instead.
 - Middle-click a document or folder tile to open it in a background tab.
 
 ## DocumentsHomePage
 
-With the default DocumentsList it shows a flat list of storage tiles on home and document tiles
-inside a storage. `StorageTilesView` supplies the current entries on home.
+The default DocumentsList shows storage tiles on Home. Inside a storage it lists immediate
+subfolders followed by matching documents. Custom lists can call `addFolderTiles` before
+building their file tiles. `StorageTilesView` supplies the current entries on home.
 
 ## DocumentPage
 
 - Properties opens the application's panel for the open document. See DocumentPropertiesPanel.
 - Save writes the page's file and says so beside the button.
 - Save as writes under a new name and takes the tab there, leaving the original as it was.
-- Save uses Save As when the page's file is read-only. The dialog lists writable storages and asks
-  for the destination and name.
+- Save uses Save As when the page's file is read-only. Save As lists writable storages and
+  the current folder when writable. Browse selects a folder inside a writable storage.
 - A name already taken asks before replacing the file.
 - A page with no file of its own answers no to canSaveEdits, and its Save works as Save as.
 
@@ -235,9 +253,20 @@ editing. Close skips writeProperties.
 
 ## DocumentsBrowserBase
 
-**The home crumb's strip lists the configured storages.** Each storage has a path segment and a
-crumb whose strip lists its own files. Both strips fetch on every drop. A primary document's
-unqualified path resolves to that document inside the primary storage.
+**The sidebar tracks the current folder.** Its branches expand on demand. The Folders
+button toggles the sidebar. Drag its divider to resize it. The browser remembers both settings.
+Alt+Up selects the previous item in the parent folder. F5 refreshes the tree and lists.
+
+**Each path segment has a menu.** Home lists storages. A folder lists its subfolders and files.
+Renaming a folder updates the addresses of its descendants in tabs and history.
+
+**Ctrl+L and Alt+D select the address.** Enter opens it and Escape cancels. `resolveAddress`
+accepts an address such as `/Storage2/Annual/Report.gsps`, a unique storage name in place
+of the ID or an absolute filesystem path inside a registered storage. `/` opens Home.
+
+**The folder is the one the page displays.** For a document, `storageFolder` returns its
+parent folder. `documentPath` takes a folder and a relative name. `writableFolder` checks a
+destination chosen on disk and returns null outside writable storage.
 
 **A page holds its page data by reference**, so a tab that moves to another gets a new page, even
 of the same kind.
