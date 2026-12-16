@@ -16,10 +16,18 @@ reads. See ControlText.
 was built over with it, so its words are set in that sheet's styles - see StyleSheet. A second Text,
 a view or a literal is written after what the text holds, in the text's own sheet.
 
-**The words are written here, when they change** - by whoever owns the control. A AdjustTextEvent
-composes around them as they are asked for: what a parent adds, a mark, an answer that differs by
-phase. A handler that computes the words themselves inside the gather pays for it at every measure
-and every paint, and moves the stamp whether or not the words moved.
+**Update the stored text when its value changes.** A handler that rebuilds it on every
+measurement and paint also changes its revision each time. Use AdjustTextEvent for additions
+that depend on the current pass.
+
+## AdjustTextEvent
+
+**The control gathers text for both measurement and painting.** Use `event.phase()` to distinguish
+`EventPhase::Calculate` from `EventPhase::Paint`. Append to `event.text` to keep what the
+control supplied, or assign a new Text to replace it for this pass.
+
+When a parent requests its child's text, the child and the parent's AdjustChildTextEvent
+share the same buffer. The parent can adjust the result after the child has supplied it.
 
 ## Text format
 

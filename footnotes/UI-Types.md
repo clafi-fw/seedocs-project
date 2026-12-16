@@ -172,6 +172,20 @@ width, and a wrapped text is never wider than its box.
 **Map with both axes.** Drawing a text, hit testing it and measuring a caret in it all map through
 a TextAnchor. A mapping that reads one axis alone puts the caret where the text is not.
 
+## Tag
+
+**A Tag stores one pointer-sized unsigned value.** Construct it from an integer, an enum or
+an address and read it with `get<T>()`. A tag holding an address leaves ownership and
+lifetime with the caller.
+
+**Use the same field count when packing and reading values.** `Tag{ first, second }` stores
+`first` in the low half and `second` in the high half. Read them with `get<0, 2, T>()` and
+`get<1, 2, T>()`. Each field gets the bit width of `std::uintptr_t` divided by the number of
+fields, rounded down. Bits outside a field's width are discarded.
+
+Increment and decrement act on the whole stored value. For an address, one step changes the
+address by one byte. For packed fields, a carry or borrow can change an adjacent field.
+
 ## FormPlacement
 
 **Default and ScreenRight are for a toplevel**, and ignore the placement rect. Default is the

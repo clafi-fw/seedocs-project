@@ -71,6 +71,15 @@ grid in it - see StackView.
 item has left drops its selected cell. The focus a container holds moves with its item, and the
 move is told as any other - see Input focusDelegateChanged.
 
+## StackPanelBase
+
+**Orientation sets the direction of each lane.** A horizontal lane is a row and a vertical
+lane is a column. With wrapping enabled, the stack starts a new lane when the next item
+would exceed the available length or the item count determined by LaneSize.
+
+ItemSizing controls how the items share the lane. ItemsOrder controls whether the user can
+reorder them. Use StackPanel to add child controls directly.
+
 ## Expander
 
 **Shut over the container's current item, its header stands for the item.** A section on a page

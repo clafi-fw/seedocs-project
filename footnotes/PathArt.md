@@ -592,6 +592,28 @@ when the transform permits. Direct2D scales the device bitmap. The default,
 **A shifted layer uncovers a strip** at each edge it moves away from. The caller fills the strip,
 as Bot Talent fills it in the wall's and the floor's colors when the stage shakes.
 
+## LayerView
+
+**Share one LayerView across the layers and panes of a paint pass.** Start each pass with a
+fresh view. Set `sampledAt` to the frame's sample time. For each pane, set `pane` to its bounds
+on the canvas and `interacting` to indicate whether the user is moving or zooming the view.
+
+- `deviceBuildAvailable` starts true. The first Direct2D layer that attempts to build detail
+  sets it to false, limiting the pass to one such build.
+- `detailReady` starts true. A visible layer clears it when it still needs detail. Check it
+  after drawing all panes to decide whether to schedule another paint.
+
+## ProgressiveSceneLayer
+
+**Call `prepare` with the scene parameters before drawing.** The layer prepares a preview of
+the whole scene and keeps a more detailed image of the region in view. A change to the scene
+parameters discards the old detail.
+
+Pass the frame, the layer's shift and the shared LayerView to `draw`. As the camera moves,
+the layer reuses the part of the detail image that still covers the pane and fills uncovered
+areas from the preview. The CPU prepares new detail on a worker thread. Direct2D prepares it
+during a paint pass.
+
 ## hazed
 
 **Distance is haze.** A layer's clear colors are taken toward the air's color, as far as its
