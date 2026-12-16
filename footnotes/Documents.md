@@ -98,9 +98,13 @@ count - "2 scripts".
 | Mode | Item layout | Item button mode |
 | --- | --- | --- |
 | Large icons (`LargeIcons`) | A preview above a centered name that can wrap | TopCenterIcon |
-| List | Single-line names beside small icons, wrapping across rows | LeftIcon |
+| List | Single-line names beside small icons, filling columns from top to bottom | LeftIcon |
 | Details | One item per row with aligned fields | LeftIcon |
 | Tiles | A name and description beside a larger icon, in as many equal columns as fit | LeftIcon |
+
+In List each column fits its longest name. The next column starts on the right.
+For a standalone list in a `ScrollBox`, use `ScrollBars::Horizontal` in List and
+`ScrollBars::Vertical` in the other modes.
 
 In Tiles a storage shows its location. Files without a description show the saved file's
 modification time and size. Details shows UTC modification times and byte counts for files,
@@ -120,7 +124,8 @@ appears as **No description** in that field. All modes share the results until t
 
 ## DocumentTile
 
-A file's caption is its stem. A subfolder keeps its full name, including any dots.
+A file's caption is its stem. List adds the extension for display. A subfolder keeps its
+full name, including any dots.
 Use `isSubfolder()` to distinguish a subfolder from a file and `storage()` for a storage tile.
 Rename edits the caption in every view. The containing list
 sets the layout. Read `viewMode()` to get the icon placement. The item accepts no mode
