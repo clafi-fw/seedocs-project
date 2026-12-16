@@ -105,6 +105,10 @@ indicator stays where ButtonBase puts it.
 A title across the top, an icon and the text in the middle, answers across the bottom. A derived
 dialog adds the answers and what it does with the text.
 
+By default, the dialog opens under the control that raised it. Call
+`setPlacement(FormPlacement::Center, owner.form().geometry())` before `execute()` to center
+it over the owner's window.
+
 **The first answer is what the dialog opens on**, as the root's current item. A dialog opening on
 another calls makeCurrentItem on it once its answers are in - an answer, or the box where the
 answer is the text it holds.

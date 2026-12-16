@@ -4,8 +4,8 @@ The words that do not fit above a declaration.
 
 ## StandardFormat
 
-**A paste asks for Text or Picture**, and the platform picks which of its own formats serves it -
-see Offer::platformFormat.
+**A paste asks for Text, Picture or Files.** The platform chooses a format it can read.
+See Offer::platformFormat.
 
 **A clipboard viewer lists the platform formats instead** - CF_UNICODETEXT beside CF_TEXT - and
 reads each as it is.
@@ -69,7 +69,7 @@ back later. Conversion waits for the first paste that asks for it.
 **A read blocks** while the content is fetched from whoever owns the selection. To learn what is
 available, ask match or Clipboard::accepts, which read the advertised names alone.
 
-**platformFormat picks the format that serves Text or Picture**, best first:
+**platformFormat chooses a native format.** The selection depends on the platform.
 
 - Windows - Text from CF_UNICODETEXT, which Windows synthesises from CF_TEXT, so it is there
   whenever text is. A Picture from PNG or image/png, else CF_DIBV5, else CF_DIB, else CF_BITMAP.
@@ -84,8 +84,31 @@ and CF_DIB, or text/plain;charset=utf-8 and image/bmp.
 
 ## PlainText
 
-One of the two formats the core ships, with Picture. Every other format - the framework's own rich
-text included - is declared and registered by whoever owns the type it carries.
+The content is a wide string with LF line endings. Rich text has its own registered formats.
+
+## FileList
+
+**Use absolute paths to local files or folders.** Source::add takes a FileSelection. Read it
+with Transfer::take. The receiving application checks access and handles name conflicts.
+
+- Windows uses Unicode CF_HDROP and Preferred DropEffect.
+- Wayland uses text/uri-list with x-special/gnome-copied-files and application/x-kde-cutselection.
+  A remote URI makes the selection invalid.
+
+## FileSelection
+
+**The cut flag requests a move.** Copying the list to the clipboard leaves the originals in place.
+Check Clipboard::generation before clearing a completed cut so a later copy stays on the clipboard.
+
+## Operation
+
+**FileOperations::transfer runs on the calling thread.** Supply the full source and target paths.
+A copy stages the result in the destination folder. A move tries a rename when the name is free.
+Across volumes, the operation copies the item before it removes the source.
+
+Set Progress::cancel to stop a pending copy. Result::published means the destination is complete.
+Result::moved means the source was removed. Check Result::error for a failure in either step or
+during cleanup. Result::failedPath identifies the affected path.
 
 ## Picture
 

@@ -107,6 +107,12 @@ PascalScripts gives the index of the current search match, which selects the res
 contains it. BrowserControl then restores the control and the viewport from the visit. Pages
 that need no logical position keep the default.
 
+## BrowserControl renamePageData
+
+**A page keeps its identity when it changes parents.** Supply an unused name and a new parent
+outside the page's subtree. Omit the parent to keep the current one. Tabs and history entries
+follow the page and its descendants. The caller handles changes to the underlying data.
+
 ## BrowserControl rebuildPage
 
 **For a page whose source changed under it.** The page's position is read, the page goes, and the

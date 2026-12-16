@@ -40,7 +40,7 @@ returns an empty path. `filesInTree()` scans matching files recursively for expl
 
 Pass `Copy` or `Move` to `DocumentsFolder::transferFile` with a direct file and a destination
 folder of the same kind. The destination must be writable and the name free. A move requires
-a writable source and uses a filesystem rename.
+a writable source. A cross-volume move copies the complete file before removing the source.
 
 ## DocumentsFolder defaultStorages
 
@@ -171,7 +171,29 @@ them with editHandler and menuHandler. Every command waits for that connection.
 - New folder or Ctrl+Shift+N creates a uniquely named folder and opens its name for editing.
 - Inside a storage, Properties shows the current folder tile's path, access and modification
   time or opens the current document's properties.
-- Copy to folder and Move to folder act on documents. Close a document before moving it.
+- Use Copy to folder or Move to folder for a selection of files and folders. New folder creates
+  a destination in the storage tree.
+- Use Cut, Copy and Paste on the folder toolbar or press Ctrl+X, Ctrl+C and Ctrl+V.
+  The arrows beside Cut and Copy open the move and copy pickers when space permits.
+  Esc cancels a pending cut or drag.
+- Drag items onto a folder in the list, sidebar, path bar or tabs. A drag moves within one
+  storage and copies between storages. Ctrl requests a copy and Shift requests a move.
+  A valid destination is highlighted. Hold over a collapsed sidebar folder for half a second to
+  expand it. The action icon changes as Ctrl and Shift are pressed or released. An error icon
+  alone means that the target cannot accept the drop. Alt and Ctrl+Shift cannot create a link.
+- Drag with the right mouse button and release to choose Copy, Move or Cancel. Each transfer
+  command shows the name or count of the dragged items and the destination folder name.
+  The folder stays highlighted. The menu lists the requested action first and omits
+  unavailable actions.
+- Drag outside the window to transfer the selection through the desktop. Drop files from the
+  file manager into the current list or onto a folder. Confirm an incoming move before the
+  application removes the originals.
+- Moving an open document or its parent folder preserves unsaved edits and updates tab history.
+- Transfer confirmations and progress appear over the center of the receiving window.
+  A conflict names the destination folder and the item.
+- Keep both numbers the incoming item. Skip leaves the source in place. Replace removes the
+  previous destination, including all its contents when it is a folder.
+- Cancel stops work on the remaining items. Completed transfers stay at the destination.
 - Delete on a storage asks whether to remove its registration or also delete its folder and contents.
   The disk option is available for writable folders that contain no other registered storage.
 - Delete asks once for a selection containing folders or edited documents. Folder deletion is

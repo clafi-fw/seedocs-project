@@ -180,6 +180,8 @@ the width asked for. Where the display server places toplevels itself, only the 
 
 **The rest are for child popups**, against a placement rect in the parent form's coordinates.
 
+- Center aligns the center of the popup with the center of the rect. Use the parent form's
+  geometry to center a dialog over that window.
 - OverText lays the window's own text over the text in the rect - an in-place editor, an
   over-text tooltip.
 - DragPreview places the window's top left at the anchor. Its hotspot stays under the pointer

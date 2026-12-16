@@ -123,6 +123,16 @@ counts as a reach for the keyboard.
 root, and the focused chain after it - what the first walk reached is not told twice. Escape
 cancels a carry this way whichever control holds the focus.
 
+## FileDragEvent
+
+A form receives Over, Leave and Drop from the desktop. The position is in form coordinates.
+The files can arrive with Drop. Check canCopy and canMove before answering with an action.
+None refuses the drop. On Drop, report Move only after moving the originals.
+If ask is set, let the user choose among the allowed actions before handling the drop.
+Dismissing the menu leaves the action at None. On Windows, opening a menu or confirmation
+during a drop requests focus for the receiving window and raises the popup above the source
+window.
+
 ## WindowFrame
 
 **The form states the design through IPlatformWindow::setFrame**, and the platform answers with

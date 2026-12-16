@@ -191,6 +191,10 @@ The clipboard arrives on one of two channels:
 
 At most one is set, since each has its own receive request.
 
+Drag offers use the seat. The display keeps them separate from clipboard offers. A local
+drag uses its stored paths when it returns to a window in the same process. This avoids
+waiting on a pipe that the same thread would have to write.
+
 ## DisplayManager
 
 **Every window shares its file descriptor**, so one poll() serves them all.
