@@ -133,6 +133,15 @@ Dismissing the menu leaves the action at None. On Windows, opening a menu or con
 during a drop requests focus for the receiving window and raises the popup above the source
 window.
 
+**The source can supply a preview.** Set image to the tile bitmap and hotspot to the pointer
+offset in pixels from its top left. When a Windows drag returns to a window on its source
+thread, the target receives the original image and hotspot. Draw the image at the drag position
+minus the hotspot and remove it on Leave or Drop. On Wayland the compositor draws the image.
+
+**The target supplies the hint.** During Over, write the action and destination to `*nativeHint`
+if the optional has a value. An empty string requests the standard label. If the optional has
+no value, the target can show a hint of its own. Hide it on Leave and before handling Drop.
+
 ## WindowFrame
 
 **The form states the design through IPlatformWindow::setFrame**, and the platform answers with

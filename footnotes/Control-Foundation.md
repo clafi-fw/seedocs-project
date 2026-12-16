@@ -829,7 +829,8 @@ one all along the focus path - see Control isFocused.
 ## ContextMessage
 
 **Says something once, about what the user did** - why a typed value was refused, that a file
-was written. It shows in the tooltip window under its control, since the pointer may be anywhere.
+was written. Pass the control to show the message below it. Pass the form's content to center
+a message about the whole window over that window.
 
 **It lasts as long as that window.** Moving the pointer to another control, or any user action,
 hides and forgets it, with no timer. A second message replaces the first.
