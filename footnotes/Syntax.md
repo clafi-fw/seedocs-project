@@ -349,6 +349,13 @@ CodeBox includes that range in the hover area when it ends at the ellipsis.
 Set `SourceBlock::closingTag` to the text CodeBox draws after the ellipsis when folded.
 Include any closing punctuation that belongs with the bracket or keyword, as in `};` or `end;`.
 
+**Check the text after each closing marker.** Append multiline blocks in closing order.
+Call `keepLineForTrailingText(blocks, line, text)` before appending the next block and
+at the end of the line. Pass the text after the marker and its punctuation, up to the
+next matched closer or the end of the line. If that text contains more than whitespace,
+the call sets `keepClosingLine` on blocks already closed on that line. A block that
+closes later on the same line still folds around its contents.
+
 **The Pascal reader** walks the text forward over the words the indent rule reads.
 
 - A block opens at begin, try, case, repeat, asm, record, initialization, and a class, interface
@@ -356,10 +363,37 @@ Include any closing punctuation that belongs with the bracket or keyword, as in 
 - It closes at the end or until that matches it.
 - A record's variant part belongs to the record: its case is closed by the record's own end.
 
+**The XML reader** pairs each end tag with the nearest open element of the same name and
+case. An unpaired tag such as `<img>` in an HTML fragment leaves the enclosing element
+foldable. The reader ignores markup inside comments, CDATA sections and processing instructions.
+
+Self-closing tags and elements that end on the opening line have no chevron. They keep
+the line visible when they follow a closing tag on that line.
+
 ## sourceBlocks
 
-Two blocks opening on one line come outer first, so the last block found holding a line is the
-innermost.
+**Blocks that open on the same line share a fold.** sourceBlocks groups the blocks found by
+the language's reader or by bracketBlocks and returns the folds in opening line order.
+The `openingTag` spans the first through the last opening marker.
+
+**A closing line with trailing text stays visible.** This includes comments, statements
+and other blocks. The fold's `closer` still names that line.
+With `keepClosingLine` set, `hiddenLines()` ends just before it.
+Only closing text from hidden lines appears beside the ellipsis. If both lines of a
+two-line block stay visible, sourceBlocks omits that fold.
+
+**The closing text runs from the innermost block out.** CodeBox shows adjacent brackets or XML
+tags together and separates closing words with a space, as in `end; end.`. The outermost block
+keeps its trailing punctuation. Commas between hidden items are omitted.
+
+**A fold can hide an expanded parent's closing line.** To collect the parents that close
+there, declare `ParentBlocks parents` and pass `&parents` as the third argument to sourceBlocks.
+The call replaces the contents of `parents` and indexes the blocks by closing line.
+
+CodeBox calls `foldClosingTag(block, parents)` for each visible fold marker. It combines the
+block's `closingTag` with the closing text of those parents. If a JSON array opens above an
+object and both close on the same line, folding the object shows `{ ... }]`. Folding the
+array shows `[ ... ]`.
 
 ## bracketBlocks
 
@@ -367,4 +401,6 @@ innermost.
 parenthesis spanning lines is a statement running on, and opens no block.
 
 **Only punctuation counts**, so a bracket in a comment or a string is ignored. C++, JSON and ClaFi
-are read this way. XML and a text in no language have no blocks.
+are read this way. JSON objects and arrays form blocks when their delimiters span lines.
+In ClaFi a single `[` as the value opens a section or sequence. A value of `[[` is text.
+Plain text has no blocks.

@@ -541,9 +541,11 @@ taken back with setBytes of an empty span.
 provides the base class. Pass GutterStyle::Chevrons for fold controls, GutterStyle::Divided
 to add a vertical rule, or GutterStyle::None to omit the gutter.
 
-**Override foldBlocks to return the blocks in opening order.** Each FoldBlock names a visible
-opening paragraph and the last paragraph to hide. Both indices start at zero. Put the outer
-block first when two open on the same paragraph. Set `closingTag` to draw text after the
+**Override foldBlocks to return the blocks in opening order.** Each FoldBlock names the
+opening and closing paragraphs. Both indices start at zero. The opening paragraph stays
+visible. Set `keepClosingLine` to keep the closing paragraph visible too. The range returned
+by `hiddenLines()` must contain at least one paragraph. Put the outer block first when
+two open on the same paragraph. Set `closingTag` to draw text after the
 ellipsis. Leave it empty for a heading with no closing text. Call collapseBlocks after
 setting the text and blocks to start with the blocks folded.
 
@@ -580,9 +582,18 @@ ScrollMetrics.
 
 ### Folding
 
-The gutter shows a chevron at the first line of each multi-line block. Click the chevron to
-hide the lines through the block's closing line. The opening line shows an ellipsis
-followed by the closing text, such as `}` or `};`, when space permits. Hover anywhere
+The gutter shows a chevron at the first line of each fold. Click the chevron to
+hide the lines through the block's closing line. Text, comments, statements and other
+blocks after the closing marker keep that line visible. Whitespace, attached punctuation
+and matching parent closers alone allow it to fold. Only blocks with lines to hide get
+a chevron.
+
+CodeBox reads the displayed text for folding by default. Override `foldingText()` to
+return the original text when the box shows marks for control characters. Keep the
+character offsets and line breaks identical to those in the displayed text.
+
+The opening line shows an ellipsis followed by the hidden closing text, such as `}`
+or `};`, when space permits. Hover anywhere
 from the opening bracket through the closing punctuation to preview the hidden text.
 Click the chevron again to show the hidden lines. The gutter stays at the left edge
 when the source scrolls sideways.
