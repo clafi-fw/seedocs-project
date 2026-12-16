@@ -967,10 +967,12 @@ the spacer keeps the size it was given. See Control::fillsLane.
 **The host supplies only a sink.** The editor covers the rect the host lays its text out in, so it
 lands on the text and wraps the same way.
 
-- **F2**, or **a mouse click on the text of a control the user is already on**, opens it. The click
-  that picks a control never does, nor one a control above refuses - see
-  Control::mayDropPopupImplicitly. The second click of a double click opens it only where the first
-  was refused.
+- **F2** opens the editor immediately.
+- **A mouse click on the text of the current control** opens the editor one double-click interval
+  after release. A double click cancels the pending edit. The click that picks a control leaves
+  the editor closed.
+  If a parent refuses the first click, the second can still request the editor.
+  See Control::mayDropPopupImplicitly.
 - **StdActions::rename** is answered, so any menu item or toolbar button presenting it renames the
   host.
 - **editorMode ReadOnly** opens a reader instead - the text selected whole, for copying. A reader
