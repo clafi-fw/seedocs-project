@@ -233,6 +233,10 @@ window, size and state included.
 - `restored` - the stored id is confirmed.
 - `replaced` - another instance took the session over, and everything made from it is inert.
 
+**KWin 6.7.5 can restore a window almost entirely off-screen.** This can happen when the window
+was closed there, even with the same display layout. The session protocol gives ClaFi no screen
+coordinates to check. Move the window fully on-screen before closing it to save that position.
+
 A compositor without the global places toplevels by its own rule. The config's size and state then
 answer the first configure - see RememberedPlacement.
 
@@ -267,9 +271,10 @@ unparented.
 **What a config keeps of a form on Win32.** `geometry` is WINDOWPLACEMENT's normal rect in screen
 coordinates, without the ring the window reaches past its geometry.
 
-**Set it before the first placement.** Until the first show, a Default placement uses the geometry,
-grown to the content's minimum, and SetWindowPlacement pulls a rect wholly off screen onto a
-monitor. The first show applies `maximized` and `alwaysOnTop`, and the window forgets the placement.
+**Set it before the first placement.** A Default placement selects the monitor with the largest
+overlap with the saved rectangle, or the nearest monitor if none overlap. It applies the content's
+minimum size, then fits the rectangle inside the work area with the requested screen margin.
+The first show applies `maximized` and `alwaysOnTop` and clears the saved placement from the window.
 
 **A fullscreen window answers the placement it comes back to** - see Window setFullscreen.
 
@@ -284,6 +289,8 @@ moves it to the rect kept. The system sees one move each way and no change of st
 laid out and painted for that rect, and the window is moved after - as a placement does it.
 
 - The monitor is the one the window stands on.
+- A display change fits the fullscreen window to its current monitor. The window fits its return
+  bounds to the work area, including when the taskbar moves.
 - The system's commands to move, size, maximize and restore the window are not passed on while
   it is fullscreen. A minimized fullscreen window is still restored.
 
@@ -339,4 +346,3 @@ connection until it settles.
 **Poll fd() and call dispatch() after every wake** until settled(). answer() then holds the
 Response's first URI as a local path. It holds nothing where the dialog was canceled, the session
 has no bus or no file chooser, or the bus hung up.
-
