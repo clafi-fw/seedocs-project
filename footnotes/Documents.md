@@ -295,9 +295,11 @@ Alt+Up selects the previous item in the parent folder. F5 refreshes the tree and
 **Each path segment has a menu.** Home lists storages. A folder lists its subfolders and files.
 Renaming a folder updates the addresses of its descendants in tabs and history.
 
-**Ctrl+L and Alt+D select the address.** Enter opens it and Escape cancels. `resolveAddress`
-accepts an address such as `/Storage2/Annual/Report.gsps`, a unique storage name in place
-of the ID or an absolute filesystem path inside a registered storage. `/` opens Home.
+**Ctrl+L and Alt+D select the address.** Enter or a mouse click outside the editor opens an
+edited address. If the address is invalid, the editor stays open. Escape cancels the edit.
+
+`resolveAddress` accepts an address such as `/Storage2/Annual/Report.gsps`, a unique storage
+name in place of the ID or an absolute filesystem path inside a registered storage. `/` opens Home.
 
 **The folder is the one the page displays.** For a document, `storageFolder` returns its
 parent folder. `documentPath` takes a folder and a relative name. `writableFolder` checks a

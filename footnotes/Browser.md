@@ -45,9 +45,9 @@ PageData::items. Whether to fetch again is the handler's call, recorded in PageD
 **The root and current page stay visible.** On narrow bars the middle of the path folds
 into the root menu. The bar takes any remaining shortfall from the widest visible crumbs.
 
-**The browser places the crumbs in `addressBar()`.** A derived browser can add a second
-page for editing the address, switch back to `crumbs()` and add commands to `navigationBar()`.
-It receives `pathChanged` after the browser updates the path for the selected tab.
+**A derived browser can edit the full address over `crumbs()`.** Pass the bar as the target
+of InPlaceEdit::run. Add commands to `navigationBar()`. The browser calls `pathChanged`
+after it updates the path for the selected tab.
 
 ## ShowAnchorEvent
 
