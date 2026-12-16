@@ -52,6 +52,12 @@ the list at startup and remembers disconnected defaults and the IDs used by rest
 **Save into a storage through this function.** It checks that the storage permits writes and that
 the path is a direct file in its directory, then calls the format's `writeDocument`.
 
+## DocumentsFolder deleteFile
+
+**The file moves to the Recycle Bin on Windows or Trash on Linux.** The storage must be writable
+and the file must be directly inside it. A failed move leaves the file in place. Pass an error
+code and an optional pointer to a wide string to receive platform details.
+
 ## DocumentsFolder detach
 
 **A detached folder remains available to pages that hold it as their original source.** Its list
@@ -194,11 +200,13 @@ them with editHandler and menuHandler. Every command waits for that connection.
 - Keep both numbers the incoming item. Skip leaves the source in place. Replace removes the
   previous destination, including all its contents when it is a folder.
 - Cancel stops work on the remaining items. Completed transfers stay at the destination.
-- Delete on a storage asks whether to remove its registration or also delete its folder and contents.
-  The disk option is available for writable folders that contain no other registered storage.
-- Delete asks once for a selection containing folders or edited documents. Folder deletion is
-  permanent and includes files the application does not show. An open tab anywhere inside the
-  folder blocks deletion. A registered storage inside a folder blocks deletion and rename.
+- Delete on a storage disconnects it by default. You can also move its folder and contents to the
+  Recycle Bin or Trash if it is writable and contains no other registered storage. A failed move
+  keeps the storage connected.
+- Delete moves documents and folders to the Recycle Bin or Trash. Restore them there. The browser
+  asks once if the selection includes folders or edited documents. Folders include files the
+  application does not show. An open tab inside a folder blocks deletion. A registered storage
+  inside a folder blocks deletion and rename.
 - Open acts on the current tile. A right mouse click makes the tile under the pointer current.
 - Return, Space and a mouse double click open a tile. With Ctrl or Shift, the key selects instead.
 - Middle-click a document or folder tile to open it in a background tab.

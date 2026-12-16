@@ -110,6 +110,16 @@ Set Progress::cancel to stop a pending copy. Result::published means the destina
 Result::moved means the source was removed. Check Result::error for a failure in either step or
 during cleanup. Result::failedPath identifies the affected path.
 
+## moveToTrash
+
+**Use a normalized absolute path to a regular file or folder.** The operation rejects roots,
+symbolic links and paths through links. It moves the item to the Recycle Bin on Windows or
+Trash on Linux. A folder moves as a unit with all its contents.
+
+The call returns false and sets the error code if the system cannot recycle the item. The
+original stays in place. Pass a pointer to a wide string for additional platform details.
+If the string is empty, use `errorDescription(error)`.
+
 ## Picture
 
 A Graphics::Bitmap, decoded from the format that serves it - a PNG by Graphics::decodePng, a DIB or
