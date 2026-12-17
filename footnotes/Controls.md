@@ -253,9 +253,9 @@ the link. The dispatch method takes the source form and a callback that emits th
 An unstopped target with a scheme reaches the application's registered handler with the input
 stamp. For cells, see CellLinkClickEvent.
 
-**In a TextBox, a link is live** in a read-only box, and with Ctrl held in one the user types into.
-A live link is underlined, shows the hand, and is followed by a press and release on it with nothing
-selected between. Return follows the live link at the caret, including either end of the link.
+**A live link in a TextBox shows an underline and a hand pointer.** Press and release on the
+link without selecting text to follow it. Return follows the link at the caret, including either
+end of the link. See TextBox::linksRequireCtrl.
 
 - A fragment `#name` in the box's own text is relative to that text. The box resolves it itself.
   See TextBox::goToAnchor.
@@ -263,6 +263,12 @@ selected between. Return follows the live link at the caret, including either en
 - An unstopped target with a scheme reaches the scheme handler. See AppContext openLink.
 
 The click goes no further up.
+
+## TextBox linksRequireCtrl
+
+**By default, an editable box requires Ctrl and a read-only box allows a plain click.** Override
+this when a plain click has another use, such as opening an in-place editor over read-only text.
+The same rule applies to the pointer, the underline, Return at the caret and the link tooltip.
 
 ## GetLinkTooltipEvent
 
@@ -278,8 +284,8 @@ box supplies one of the following:
   a six-line area.
 - For any other link, the tooltip shows the target.
 
-In a box the user types into, the tooltip ends with a muted line, whoever wrote the words:
-Ctrl+click to follow.
+When TextBox::linksRequireCtrl returns true, the box appends a muted line to the tooltip,
+including a body supplied by a handler. The line reads "Ctrl+click to follow".
 
 ## LinkContextPopupEvent
 
@@ -449,16 +455,15 @@ placeholder muted - never what a face adds.
 - F4 or Alt+Down list everything - the suggester is asked for an empty text. The next edit filters
   again.
 - Down enters at the first row, Up from the first row goes back to the box, and Down on the last
-  row stays.
+  row stays. Page Up and Page Down move through the suggestions a page at a time.
 - Return on the current row, or a mouse click on any row, puts what the suggester answers in the
   box and offers it. A refusal shows under the box, with the list already down.
 - A suggester whose pickAccepts says no keeps the edit going from what it put in the box, as a
   folder picked from a path is walked into, and the list follows that edit as any other.
 - Escape hides the list and keeps the edit. The next Escape cancels it.
 
-**A row is current only after Down.** Return with no row current offers what was typed, so a sink
-taking free text keeps "new" rather than "newfile". The box keeps what was typed while the rows are
-walked.
+**The list opens with no current row.** Return then offers the typed text. Moving through
+the rows leaves that text in the box until the user picks a suggestion.
 
 ## WithInPlaceEdit editorSuggestions
 
@@ -468,17 +473,25 @@ The default answers none, and the editor lists nothing - see SuggestionList.
 
 The list a SearchBox, a CodeBox and an in-place editor drop.
 
-**The caret stays in the target**, the control the focus is in - the field, not the box around it.
-The list never takes the focus. The pointer reaches its rows, and the target hands on keys:
+**The target keeps keyboard focus.** It passes keys to DropList::handleKeyDown. The list
+receives pointer input directly.
 
-- the arrows - moveCurrent;
-- the page keys - moveCurrentByPage;
-- Enter - pickCurrent.
+## DropList handleKeyDown
 
-Each returns false while the list is down, so the target keeps the key.
+**Pass the key to the list before the target handles it.** Return from the target's handler if
+the list sets event.handled. A closed list leaves every key to the target. An open list ignores
+a key already handled.
 
-**Hide the list before the focus moves.** A list going down hands the focus to its target, as every
-popup does. So a key such as Tab hides the list first, or the list going down takes the step back.
+- Up and Down move the current row. See UpFromFirst.
+- Page Up and Page Down move by a page.
+- Enter picks the current row with the modifiers and input stamp from the key. With no current
+  row, the target decides what Enter does. See DropList::pick.
+- Escape closes the list and takes the key.
+- Tab and Shift+Tab close the list and leave the key for focus navigation. Closing the list
+  restores focus to the target before the move.
+
+**Handle a special key before passing it on.** For example, a CodeBox uses Tab to take a
+completion. The target can also call moveCurrent, moveCurrentByPage or pickCurrent directly.
 
 ## DropList show
 
