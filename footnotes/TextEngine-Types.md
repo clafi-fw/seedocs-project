@@ -534,10 +534,10 @@ puts it back, and text typed at its end joins it.
 **An anchor inside another is the inner's**, so the outer is reached at the first stretch of its
 words the inner does not hold.
 
-## MonoFontRequest
+## FontRequest
 
-**`size` is the design size times the scale.** **`family` is what the text names**, generic
-families included, resolved as for a native layout - so a paragraph on cells gets the same face.
+**The size includes the layout scale.** The family can be a generic name. Native layout and
+fixed-width cells use the same platform font lookup.
 
 ## INativeMonoFont
 
