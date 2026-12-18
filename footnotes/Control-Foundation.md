@@ -220,6 +220,17 @@ Scrolling the control into view is the caller's - see scrollIntoView.
 It suits a control named some time before the call, which may have been hidden or disabled since -
 a focus handed back to where it came from, a match in a section shut since it was found.
 
+## Control visibleInTree
+
+**The check starts with the control itself.** It stops before the supplied ancestor or at the
+top of the tree. Check the form separately when deciding whether a control can take focus.
+
+## Control findAncestor
+
+**The container limits the search.** The predicate sees the supplied control and then each
+parent up to the container, excluding the container itself. A control outside this subtree
+gives `nullptr` without calling the predicate.
+
 ## Control setVisible
 
 **A hidden control holds no focus.** Hiding the control that holds the focus, or anything it

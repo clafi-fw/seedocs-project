@@ -149,6 +149,11 @@ writing the sizes it states over what stands - so a style's own statement wins, 
 and a size nobody states is ControlMetrics's default. There is no dropping: a style that disagrees
 with its base states the size.
 
+**A field keeps the nearest style that states it, even when the value equals its base's.**
+Pass `&sources` as the second argument. Each entry in `MetricSources` borrows a style pointer
+from the table. Level zero is the requested style. A null pointer indicates a default.
+`resolveControlMetrics` also sets `adjusted` when an element rule sets any part of the field.
+
 The element can impose further constraints on the resolved sizes. See resolveControlMetrics.
 
 ## StyleMetrics

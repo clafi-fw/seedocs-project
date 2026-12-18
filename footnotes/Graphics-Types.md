@@ -29,8 +29,8 @@ ceil - floor pixels, one more than the buffer holds on that axis.
 
 ## ScopedCanvasOpacity
 
-**A full opacity opens no layer** and costs nothing. A caller whose factor may reach 1 passes it
-here rather than branching round the passage it guards.
+**The default opens a layer only below full opacity.** Pass `OpacityLayer::Always` as the
+third argument when the drawing must stay grouped at opacity 1.
 
 ## GlyphCoverage
 
@@ -161,6 +161,11 @@ is drawn, by the conversion in SVG's implementation notes.
 take it, and a stroke and a glow ignore it. Direct2D's geometry sink starts at alternate and is told
 the rule; the CPU rasterizer sums each crossing's direction for Nonzero.
 
+## PixelPath addCubicEllipse
+
+**The first point lies at the right edge.** Four cubic curves approximate the ellipse. Use
+`addEllipse` for a pair of arcs starting at the top.
+
 ## PixelPath arcTo
 
 **A path keeps the arc as stated** - the endpoint form of SVG's A, which an SVG writer would write
@@ -248,7 +253,9 @@ the clip are visited, and the strips are shared out by spreadOverCores.
 
 ## ScopedCanvasTransform
 
-**An identity matrix touches no state** and costs nothing, so a caller passes its matrix as it is.
+**The one-argument form draws in device coordinates.** It resets the transform and restores it
+when the guard goes out of scope. The two-argument form composes the supplied matrix with the
+current transform. An identity matrix leaves that transform in place.
 
 ## RoundedRectPainter
 

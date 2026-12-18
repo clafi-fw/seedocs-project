@@ -105,6 +105,10 @@ Call `markCurrent(line)` before running the menu to mark the selected choice and
 that line. Use `openOn(control)` for an item that already supplies its own selection state.
 Both scroll the item into view.
 
+**The default highlights the selected row's surface.** Pass `MenuSelection::FocusedIndicator`
+to `markCurrent` to keep the indicator visible and give the row focus when the menu opens.
+The row stops the state event after marking itself selected.
+
 **The menu measures its columns across visible items.** Standard rows share indicator, icon, and
 caption columns. The indicator column takes space when a row shows a checkbox or radio indicator.
 Shortcuts align to the right edge of the trailing column, which also holds end icons. Captions
@@ -241,6 +245,19 @@ around it cannot:
 Return and Shift+Return leave the text on one line. A paste containing a carriage return, line
 feed or null character leaves the previous value in place and shows a refusal. Use accepts to
 check text supplied by code.
+
+## SuggestionPrompt
+
+**The prompt asks for matches when an edit leaves the caret at the end.** Return the rows
+and an optional current row from `suggestions`. The request is `SuggestionRequest::Typed`
+for an edit and `All` for Down with the list closed or a call to `dropSuggestions()`.
+
+**The prompt owns the list.** It hides the list on loss of focus and lets the list handle
+keys first. Down with no matches passes to the host unless `consumeEmptyDown()` returns true.
+Override `suggestionAnchor()` to place the list under another control.
+
+**A choice replaces the whole value in one undo step.** Return the replacement from
+`suggestionValue(line)`, or `std::nullopt` to leave the value alone.
 
 ## InPlaceEditForm
 
@@ -1036,6 +1053,17 @@ lands on the text and wraps the same way.
 - **editorMode ReadOnly** opens a reader instead - the text selected whole, for copying. A reader
   needs no sink and claims no rename.
 - **editorSuggestions** lists items under the box as the user types - see SuggestionList.
+
+## WithInPlaceEdit editorActivation
+
+**F2 works in all three modes.** The default, `EditorActivation::Rename`, leaves Return and
+typing to the host.
+
+- `Value` accepts Return and printable characters except Space in editable mode.
+- `Text` accepts unmodified Return and printable characters including Space.
+
+The first character becomes the initial text of the edit, even when the editor opens after
+layout. The host receives any input the editor declines.
 
 ## WithInPlaceEdit openEditor
 

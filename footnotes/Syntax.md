@@ -15,6 +15,17 @@ A local and a member, or a parameter and a field, look alike on a line and get n
 
 **Plain is the run between tokens**, so a line holds only the tokens that show.
 
+## visitTokenLines
+
+**The callback receives a line, its source offset and its tokens.** Token ranges start from
+the beginning of that line. A line feed ends the line. The lexer keeps its state across
+lines and reuses the token buffer after each callback.
+
+## visitTokens
+
+**The ranges refer to the whole source.** Copy a token to keep it after the callback.
+The text between adjacent ranges is plain text.
+
 ## LineState
 
 - `Mode::Normal` (0) - ordinary source.
@@ -351,6 +362,12 @@ ClaFi are placed this way. A text in no language keeps the column of the line ab
 
 Use `nextTabStop(column, width)` from `ClaFi.Core.System.UiTypes` to advance to the next
 column divisible by the width. The default width is four. Zero leaves the column unchanged.
+
+## columnAt
+
+**A tab advances to the next stop by default.** Choose `TabWidth::Fixed` to add the same
+width for each tab. The fourth argument sets the starting column of a fragment. With a
+width of four, a tab at column one reaches column four at the next stop or five at fixed width.
 
 ## IndentEdit
 

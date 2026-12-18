@@ -512,6 +512,23 @@ Query parameters keep their order and repeated names. A missing value is distinc
 empty value, and `+` is a literal plus. The scheme is lowercased. The authority and str() keep
 the spelling given to the parser.
 
+## Url encodeSegment
+
+**Encode a single name before joining the segments of a path.** The default uses UTF-8.
+`SegmentEncoding::Utf8EscapeDots` also escapes dots. `SeparatorsOnly` escapes only percent
+signs and slashes.
+
+## Url decodeSegment
+
+**Split the path before decoding each segment.** Pass the same encoding used to write the
+segment. `SeparatorsOnly` leaves all escapes except those for percent signs and slashes
+as written.
+
+## Url decodePathBytes
+
+**The result holds filename bytes.** Each valid percent escape contributes one byte.
+Check the URI authority and the receiving protocol's path rules separately.
+
 ## UrlParameter
 
 **A query parameter can carry a name alone.** The value is absent for `?flag` and present but
