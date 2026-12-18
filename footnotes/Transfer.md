@@ -69,6 +69,10 @@ back later. Conversion waits for the first paste that asks for it.
 **A read blocks** while the content is fetched from whoever owns the selection. To learn what is
 available, ask match or Clipboard::accepts, which read the advertised names alone.
 
+For a custom format, `readCustomBytes(format)` calls `readBytes` once. It passes nonempty
+data to `fromBytes` and returns an empty payload for an empty read. The platform handles
+native formats separately.
+
 **platformFormat chooses a native format.** The selection depends on the platform.
 
 - Windows - Text from CF_UNICODETEXT, which Windows synthesises from CF_TEXT, so it is there

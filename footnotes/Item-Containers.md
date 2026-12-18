@@ -4,6 +4,9 @@ The words that do not fit above a declaration.
 
 ## ContainerBase
 
+`hasVisibleChild()` checks the visibility of each direct child. It stops at the first
+visible one, even if the viewport clips that child.
+
 **Overlay entries change paint order and clipping only.** addOverlayControl lists a control at
 any depth below this container, to paint in a second pass over the other children. Listing one
 outside its tree has no effect.

@@ -610,6 +610,11 @@ a walk in document order rather than over what is on screen.
 **The framework drives it**, asking a control for its tooltip through nestedAdjustTooltip. A control
 that must show its tooltip at once calls `form().tooltip().showRightNow(control)`.
 
+Call `Tooltip::captureDragPreview(source, press)` once when the drag starts. Pass the original
+press in form coordinates. The result holds the visible part of the source as `image` and the
+press relative to that image as `hotspot`. If the source lies outside the drawing surface or
+the canvas has no backend, the image is empty.
+
 At the start of a drag, `showDragPreview(control, std::move(bitmap), hotspot)` places the snapshot
 and the control's action tooltip in one click-through window. The hotspot is the press position in
 bitmap pixels. Call `showRightNow(control)` as the pointer moves and `stopAndHide()` when the drag
@@ -678,6 +683,10 @@ look they were broken over, and how the window lays them out.
 - `anchorRect` - where the first glyph stands, in the form's coordinates.
 - `format`, `textAnchor`, `wordWrap` - what the words were laid out over.
 
+`setAnchor(bounds, drawn, anchor)` places the rectangle at the text's anchored origin. Pass
+the original text bounds and the measured text size. The rectangle keeps the width used
+for wrapping and the height of the drawn text.
+
 ## Control overTextAnswer
 
 **A control answers with its own cut text** where three things hold: the text was trimmed in the
@@ -697,6 +706,12 @@ The framework asks the control again if its tooltip is visible. It also asks aga
 delay expired with no text and the same control is still under the pointer or keyboard focus.
 This lets a result from a worker arrive after the initial request. An active delay continues
 to run, and a dismissed tooltip stays closed.
+
+## AdjustTooltipEvent placeDragHint
+
+Call `event.placeDragHint(point)` with a point in form coordinates. The hint uses mouse
+placement by default and stays open during input. Pass a second argument to choose a
+different placement. The drag owner closes the hint when the drag ends.
 
 ## AdjustTooltipEvent::writePreview
 
@@ -755,8 +770,8 @@ come back to that button, however wide the item between them.
 
 **Any other move of the focus starts a new run**, from the middle of the item it lands on.
 
-**A container reads the line among its own children** - FormBase::contentOriginOfControl gives
-their origin - against where they were laid out, never where a hold draws them.
+Use `step.lineInContent(container)` to compare the line with the children's layout positions.
+It subtracts the container's content origin, including its child inset.
 
 ## Control holdsNavigationStop
 
@@ -1064,6 +1079,13 @@ composes nothing is drawn in place, with no copy.
 position is never read off one build and drawn on another. The control's text is written freely
 between two paints; the stamp says when it moved, and takeText tells the layout before anything is
 read off it.
+
+## WithTextLayout positionedLayout
+
+`const auto [layout, origin] = positionedLayout(context, bounds)` gives the control's
+synchronized layout by reference and the point where it draws. Subtract the origin from
+a pointer position before hit testing. Add it to a caret rectangle before drawing.
+Pass the gathered text as a third argument to position that answer.
 
 ## Form
 

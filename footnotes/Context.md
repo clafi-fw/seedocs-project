@@ -31,6 +31,9 @@ WindowFrame holds two: the `margins` around the window, where the border and the
 and the pointer falls through past the border, and the `overhang` the system places past the
 screen.
 
+Use `margins.innerRect(outer)` and `margins.outerRect(inner)` to convert between pixel
+rectangles with and without the frame. `margins.add(reach)` adds the inset on each side.
+
 ## PlacedWindow
 
 **The size the window got, and no position** - a client is not always told where its window was

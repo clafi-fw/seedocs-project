@@ -10,6 +10,12 @@ The words that do not fit above a declaration.
 - `Application<Win32Platform, Direct2DBackend>` carries both, and starts on the one the config
   holds - see AppContext::backendChoice.
 
+## reportCommandLineMisuse
+
+Return `reportCommandLineMisuse(commandLine, error)` for invalid command-line arguments.
+It writes the error and the command's usage to the error stream and returns
+`ExitCode::Misused`. Omit the error to print the usage alone.
+
 ## ApplicationBase finalize
 
 **The config is saved at exit** wherever the user allowed it - finalize calls `saveConfig(false)`.
