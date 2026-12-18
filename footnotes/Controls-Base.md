@@ -172,9 +172,12 @@ paint event and the header's rect, which the backdrop and the shadow of a held h
 see PaintEvent paintHeldBackdrop. An ExpanderHeader squares its bottom corners over an open
 section; a ToolBar rounds every corner.
 
-**The container builds its header and hands it over.** holdHeader takes it once, in the
-container's constructor, and headedBody names the body whose bottom edge pushes the header away.
-Expander, Grids::RowExpander and ToolBarBox are built this way.
+**Call holdHeader once after creating the header.** The bottom edge of the last visible row
+pushes the header away as the grid scrolls. Expander, Grids::RowExpander and ToolBarBox
+override headedBody to use the bottom edge of a single body.
+
+**The container can control how it paints the rows.** Override paintHeadedChildren to change
+the traversal. GridBase uses StackView to paint the visible rows and the selection rectangle.
 
 ## WithEditMode
 

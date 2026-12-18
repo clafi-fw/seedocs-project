@@ -4,8 +4,8 @@ The words that do not fit above a declaration.
 
 ## StandardFormat
 
-**A paste asks for Text, Picture or Files.** The platform chooses a format it can read.
-See Offer::platformFormat.
+**A paste asks for Text, Picture or Files.** The array k_standardFormats lists them in that
+order. The platform chooses a format it can read. See Offer::platformFormat.
 
 **A clipboard viewer lists the platform formats instead** - CF_UNICODETEXT beside CF_TEXT - and
 reads each as it is.

@@ -71,6 +71,16 @@ grid in it - see StackView.
 item has left drops its selected cell. The focus a container holds moves with its item, and the
 move is told as any other - see Input focusDelegateChanged.
 
+## SingleSelectionStackView
+
+**A choice can stay selected while the user moves the keyboard focus.** Set
+`FollowSelection::OnFocusLoss` to make the first selected child current when focus leaves the
+view. The default is `FollowSelection::No`.
+
+**Call syncCurrentItem after changing the selection from code.** It reads the direct children
+in order and clears the current item if none is selected. Pass `true` to reveal the selected
+child on the next layout.
+
 ## StackPanelBase
 
 **Orientation sets the direction of each lane.** A horizontal lane is a row and a vertical

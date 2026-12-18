@@ -503,5 +503,5 @@ several themes. Only a user tile can be selected.
 
 ## ThemeTile
 
-The tile refers to the theme read from its file. The list recreates its tiles when the
-storage changes.
+**Each tile owns the theme it reads from its file.** The pointer returned by userTheme is
+valid until the list rebuilds or removes the tile.

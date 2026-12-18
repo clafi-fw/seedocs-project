@@ -480,6 +480,13 @@ the event carries `implicit`:
 - a combo box dropping its list from its main area;
 - a caption opening its in-place editor, which is a popup like a list.
 
+## DropdownPlacement
+
+**The anchor is a control or a rectangle in its form.** FormBase::placeUnder uses the lower left
+corner by default. Set placement to choose another edge. State clearance and minWidth in design
+units. A popup takes the greater of minWidth and the anchor width unless matchAnchorWidth is
+false. Each call sets both the gap and the width, including when a popup opens again.
+
 ## Popup owner
 
 **A part of another control's face answers that control** - a dropdown strip answers the control it

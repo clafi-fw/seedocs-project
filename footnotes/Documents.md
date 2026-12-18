@@ -139,6 +139,15 @@ argument and has no public `setViewMode`.
 
 ## DocumentsListBase
 
+**Keep the folder alive for the lifetime of the list.** Pass it by reference after the creation
+parameters. Call initializeTiles once in the derived constructor after the tile container is
+ready. Pass a pointer to a StackPanel for a grouped list or omit it to use the view itself.
+
+**Override addFileTile to supply a custom file tile.** The list builds storage and folder
+tiles, connects the edit and menu handlers, and listens for folder changes. On a refresh it
+restores the current file and selection by name. A call to selectFileNameAfterRebuild takes
+precedence over that selection for the next rebuild.
+
 Pass `DocumentListViewMode` at construction or call `setListViewMode`. The default is `LargeIcons`.
 A change keeps the item controls and the selection. It raises one
 `DocumentListViewModeChangeEvent` after updating the panel and items. Setting the current
@@ -213,9 +222,8 @@ them with editHandler and menuHandler. Every command waits for that connection.
 
 ## DocumentsHomePage
 
-The default DocumentsList shows storage tiles on Home. Inside a storage it lists immediate
-subfolders followed by matching documents. Custom lists can call `addFolderTiles` before
-building their file tiles. `StorageTilesView` supplies the current entries on home.
+**StorageTilesView supplies the entries on Home.** Inside a storage, DocumentsListBase lists
+immediate subfolders followed by matching documents.
 
 ## DocumentPage
 
