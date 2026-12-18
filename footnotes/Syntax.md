@@ -261,6 +261,15 @@ each holds only comments and blanks. A key's line past it states nothing.
 
 **The block is the host's**, like the completion list. A box refers to it and copies nothing.
 
+## TitleEntry
+
+**Use each range against the original source.** The line covers the prefix and any line
+ending. The key and value exclude surrounding spaces, tabs and no-break spaces.
+
+The titleEntries function reads the leading comments and blank lines in source order. The
+prefix must start the line outside any continued comment. An entry needs a key and an equals
+sign. The value can be empty or contain further equals signs. Repeated keys remain separate.
+
 ## TitleKey
 
 **A key with no values takes any text**, and nothing is listed for it. Listed values are the known

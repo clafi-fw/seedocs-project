@@ -2,6 +2,18 @@
 
 The words that do not fit above a declaration in the Platform folders.
 
+## connectedDisplays
+
+The result covers the Windows desktop in order of left edge, top edge and identifier.
+Use DisplayInfo::id to match a selection across enumerations. It holds the monitor interface
+path when available and the GDI device name otherwise. The model name can be empty.
+
+**A refresh rate of zero means unknown.** The rate in Hz uses the fractional display path
+rate when available and the current display mode otherwise.
+
+For a single monitor, pass its handle and an error code to displayInfo. Check the error
+before reading the result.
+
 ## ShadowWindow
 
 **The pointer passes through it**, so a mouse click on the shadow reaches whatever lies below,

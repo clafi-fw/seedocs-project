@@ -34,6 +34,26 @@ otherwise cut a face that grew.
 area. Its window then grows by the horizontal bar, so ten rows still show ten rows. A side too short
 for the list cuts the window as well, and the vertical bar comes up - see ScrollBars::Auto.
 
+## EditableDropdown
+
+**Set the initial text through box().** Its TextEditEvent reports changes made by typing and
+by choosing a value. The field stays on screen when the popup closes.
+
+- F4, Alt+Down and the arrow button open the choices.
+- A single choice replaces the text and closes the popup. An empty TextItem with placeholder
+  text offers a way to clear the field.
+- With a DropdownListFormat, each checkbox updates the text and keeps the popup open.
+- In read-only mode the user can inspect the choices and copy the text.
+
+## DropdownListFormat
+
+**Supply both functions.** The popup calls parse on the current text when it opens. Values
+outside the supplied items appear as additional choices. Each change calls format with the
+remaining values in order and any new choice at the end. Return one line of text.
+
+Set EditableDropdownOptions::equal to compare names using the application's rules. The
+default compares the strings exactly.
+
 ## ComboBox measureText
 
 The face measures the text it would show for every item, and its current text, and answers the
@@ -189,6 +209,17 @@ typed to open the editor counts as an edit, and an edit undone back to the start
 time the sink runs, so the event leaves it out. `askedBy` lives inside the editor, so a sink may
 hang a window on it.
 
+## EditFinishedEvent
+
+**An edit ends once.** WithInPlaceEdit sends the result to the surviving control after the
+editor closes. A refused Enter leaves the editor open and sends no event yet.
+
+- Accepted means the editor closed with approval.
+- Canceled covers Escape, skipping an unchanged value and a deferred request that cannot open.
+- Refused means the editor closed despite a refusal.
+
+**Defer removal of the control until the event handler has returned.**
+
 ## PromptBox
 
 The box of an in-place editor and of every MessageBoxBase dialog. It answers four things the window
@@ -200,6 +231,12 @@ around it cannot:
 - which line breaks belong - Shift+Return's, while a plain Return is the window's;
 - why a value was refused - setRefusal and showRefusal, led by the error icon and cleared by the
   next key or mouse press.
+
+## SingleLinePrompt
+
+Return and Shift+Return leave the text on one line. A paste containing a carriage return, line
+feed or null character leaves the previous value in place and shows a refusal. Use accepts to
+check text supplied by code.
 
 ## InPlaceEditForm
 
@@ -991,6 +1028,14 @@ lands on the text and wraps the same way.
 - **editorMode ReadOnly** opens a reader instead - the text selected whole, for copying. A reader
   needs no sink and claims no rename.
 - **editorSuggestions** lists items under the box as the user types - see SuggestionList.
+
+## WithInPlaceEdit openEditor
+
+**Connect onEditFinished before calling openEditor.** The editor can finish inside the call
+or open after layout. Both cases return true. A false return means the request was declined
+and there is no event to wait for.
+
+Pass typed text to replace the initial value. To validate the result, handle onAcceptEdit.
 
 ## Tree
 

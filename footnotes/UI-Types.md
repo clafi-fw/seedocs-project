@@ -525,6 +525,15 @@ would be destroyed through a garbage pointer.
 
 **Write every element before it is read.**
 
+## Utf8Character
+
+**Advance by length even for a malformed sequence.** The byte that interrupts a sequence
+starts the next one. Empty input returns length zero. A missing codePoint indicates empty or
+malformed input. An encoded U+FFFD has a code point and is valid.
+
+Use isValidUtf8 to check a whole buffer. To decode and check it in one pass, give fromUtf8 a
+boolean by reference. It reports validity and replaces malformed sequences with U+FFFD.
+
 ## spreadOverCores
 
 Runs `job` once for every index from 0 up to `count`, on as many threads as the processor has

@@ -200,6 +200,14 @@ options, which keep one place in every application.
         editors.add<TextBox>(PlaceHolderText{ L"A command line" });
     });
 
+## settingsFolderText
+
+The standard display includes a heading. ToCreate and ToDelete omit the heading for use in
+a question. ToDelete introduces the application data directory with “from”.
+
+**The two paths open separately.** When part of a path is missing, the link opens the deepest
+existing folder and the missing suffix stays plain. See AppContext::fileLink.
+
 ## allowSettingsStorage
 
 **The question Keep settings on this PC asks when it is ticked**, for any option that means nothing
