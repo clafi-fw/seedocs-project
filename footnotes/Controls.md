@@ -397,8 +397,14 @@ history.
 **Escape keeps the text**, so the search stays while the user reads what it found. Typing and
 Clear empty the box as edits, and Undo brings the words back.
 
-**Ctrl+F, F3 and Shift+F3** are StdActions::find, findNext and findPrevious. Claim them on the
-page holding the box, so that F3 steps from the searched text as well as from the box.
+**Ctrl+F, F3 and Shift+F3** are StdActions::find, findNext and findPrevious.
+Call `bindFindActions(host, start, canStep, step)` with a host that receives actions from
+both the search box and the searched text. Find calls `start()`. The two step actions use
+`canStep()` for availability and pass FindTarget::Next or FindTarget::Previous to `step`.
+Rebinding replaces both listeners. Destroying the box disconnects them.
+
+A bound box refreshes both step actions on every call to setResult. Two pages can show
+the same count while only one of them can step through the current query.
 
 ## SearchBox listKeptBy
 

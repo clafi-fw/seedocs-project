@@ -27,6 +27,8 @@ redo it is a step of its own.
 **A line is a paragraph** - what the newlines cut the text into. A line wrapped across several rows
 has one number, and the column counts along the whole of it. For the row, see TextLayout::rowStart.
 
+`readout()` formats the one-based line and column as `Ln 1, Col 1` at the start of the text.
+
 ## LineWrapMode
 
 **Balanced wrapping keeps the paragraph's line count.** When normal wrapping leaves a short last

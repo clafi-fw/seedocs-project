@@ -498,6 +498,10 @@ first key's color again. `clear` forgets every key and starts from the first col
 **A timer fires once.** Each start arms one tick, and the timer is inactive by the time OnTick is
 raised. Start it again from the handler to repeat, or use EventRepeater.
 
+`post()` restarts the timer with zero delay. `postIfIdle()` leaves a pending tick in place,
+including one scheduled with a longer delay. Both deliver through the platform timer.
+For work that needs the form to finish layout first, use LayoutRequest.
+
 ## Url
 
 **A URL can name an application page or a destination outside the application.** A browser tab

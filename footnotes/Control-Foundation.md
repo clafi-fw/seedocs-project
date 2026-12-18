@@ -20,6 +20,10 @@ a view or a literal is written after what the text holds, in the text's own shee
 measurement and paint also changes its revision each time. Use AdjustTextEvent for additions
 that depend on the current pass.
 
+`setDisplayText(value, TextRefresh::Paint)` assigns the text and requests a repaint. Use
+`TextRefresh::Layout` when the new text can change the size of the control. Each call writes
+once, so check for equality first when the same value can arrive repeatedly.
+
 ## AdjustTextEvent
 
 **The control gathers text for both measurement and painting.** Use `event.phase()` to distinguish
