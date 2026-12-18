@@ -57,6 +57,11 @@ constants do. Syntax::Languages holds the framework's own.
 as in Pascal, the tables are written in lower case. A lower-case table sorted by code unit is
 sorted case-folded too, so one bisection reads it either way.
 
+For Pascal source, `Syntax::pascalStringEnd(text, at)` takes the position of the opening
+quote and returns the position after the closing quote. It skips doubled quotes and returns
+the text length for an unterminated string. `Syntax::k_pascalParameterModifiers` lists the
+modifiers accepted at the start of a parameter group.
+
 ## TypeRule
 
 **A prefixed capital outranks a call**, so `TButton(Sender)` reads as a cast and TButton as a Type.
@@ -343,6 +348,9 @@ ClaFi are placed this way. A text in no language keeps the column of the line ab
 ## IndentUnit
 
 **A tab is four columns** - the layout's own tab stop - whatever `width` is.
+
+Use `nextTabStop(column, width)` from `ClaFi.Core.System.UiTypes` to advance to the next
+column divisible by the width. The default width is four. Zero leaves the column unchanged.
 
 ## IndentEdit
 

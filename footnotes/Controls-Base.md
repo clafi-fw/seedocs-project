@@ -105,6 +105,10 @@ indicator stays where ButtonBase puts it.
 A title across the top, an icon and the text in the middle, answers across the bottom. A derived
 dialog adds the answers and what it does with the text.
 
+To use the same layout in another dialog, import `ClaFi.Controls.DialogTitle` and add buttons
+to `createBottomBar<DialogAnswerBar>().buttons()`. Use `DialogAnswers` on its own for an
+equal-width row inside an existing bar.
+
 By default, the dialog opens under the control that raised it. Call
 `setPlacement(FormPlacement::Center, owner.form().geometry())` before `execute()` to center
 it over the owner's window.

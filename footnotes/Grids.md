@@ -119,6 +119,9 @@ see Control makeCurrentItem.
 **The focus stays where it is.** To move it there, call `setFocus` on the row, then
 `StackView::setSelection` for a wider held set - a focus arriving outside the set reads as a pick.
 
+To restore the selection while keeping the viewport in place, pass `ScrollIntoView::No` as
+the third argument to `selectCell`. It also applies when the page keeps the current row.
+
 ## SelectedCellChangeEvent
 
 **The grid that owns the descriptor raises it**, once the selected cell has moved to another row

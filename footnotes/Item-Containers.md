@@ -78,8 +78,8 @@ move is told as any other - see Input focusDelegateChanged.
 view. The default is `FollowSelection::No`.
 
 **Call syncCurrentItem after changing the selection from code.** It reads the direct children
-in order and clears the current item if none is selected. Pass `true` to reveal the selected
-child on the next layout.
+in order and clears the current item if none is selected. Pass `ScrollIntoView::Yes` to scroll
+the selected child into view on the next layout. The default is `ScrollIntoView::No`.
 
 ## StackPanelBase
 

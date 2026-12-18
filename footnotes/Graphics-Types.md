@@ -131,6 +131,10 @@ stand still, then jump a whole pixel.
 
 A glyph placed on whole pixels takes an exact path that adds its coverage as it is.
 
+Call `placeMonoRun` between `begin` and `composite` for a fixed cell width. It advances the pen
+by one cell and transforms each glyph origin. The lookup must return a reference to coverage
+that remains valid through `composite`.
+
 ## PathRenderMode::Shadow
 
 What an opaque shape casts. The shape's own area is solid, so the shadow is whole wherever the

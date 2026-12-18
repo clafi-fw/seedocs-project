@@ -251,6 +251,10 @@ shows the new item through its focusDelegate.
 opens on - see ContainerBase takeCurrentItem. A dialog opens on another answer this way, and a list
 on the line the path went through.
 
+A stack scrolls the item into view on the next layout. When restoring a saved position, call
+`makeCurrentItem(ScrollIntoView::No)`. The stack still makes the selection and reports the
+change. The same option is available on `setCurrentItem`.
+
 ## Control takeCurrentItem
 
 Asked up the chain by makeCurrentItem. A focus scope answers yes, and takes the control where it

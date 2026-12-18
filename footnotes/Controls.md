@@ -101,6 +101,10 @@ behind it.
 **Build it on the stack**, fill it, then run it - execute returns once the menu has closed. An empty
 menu stays closed, unless setPlaceHolderText gave it a placeholder to show.
 
+Call `markCurrent(line)` before running the menu to mark the selected choice and open on
+that line. Use `openOn(control)` for an item that already supplies its own selection state.
+Both scroll the item into view.
+
 **The menu measures its columns across visible items.** Standard rows share indicator, icon, and
 caption columns. The indicator column takes space when a row shows a checkbox or radio indicator.
 Shortcuts align to the right edge of the trailing column, which also holds end icons. Captions
@@ -358,6 +362,10 @@ to, Alt+Left and Alt+Right go on to whatever is above the box.
 ## SearchBox
 
 A one-line box a search is typed into, with a count of what was found at its right end.
+
+`startSearch(text)` focuses the field and selects the query. Empty text and text containing
+CR, LF or NUL leave the previous query in place. `setSearchText(text)` leaves focus alone
+and rejects the same three characters. An empty value clears the query.
 
 **The owner does the searching.** The box raises OnSearch with what the user asked, and the owner
 answers with setResult, which sets the count. showList drops lines under the box - suggestions or
@@ -1038,6 +1046,9 @@ and there is no event to wait for.
 Pass typed text to replace the initial value. To validate the result, handle onAcceptEdit.
 
 ## Tree
+
+`TreeNode::containsRow(row)` accepts the header and descendants in the node's rows, including
+nested branches. It returns false for a null pointer.
 
 **Every row is one line of body text.** Where the tree's width is given from outside - a pane the
 window sizes, a bar of stated width - the tree measures that line once a pass, and a row is shaped

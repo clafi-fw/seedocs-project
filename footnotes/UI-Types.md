@@ -340,10 +340,13 @@ reports nothing. Call restart() once it exists. The watch is up when restart ret
 
 ## WebFetchEvent
 
-Raised once per fetch, on the UI thread. WebFetch::status() is 0 where no answer came - no
-connection, a timeout, a body over the limit, or a fetch the platform could not make.
+Raised on the UI thread when the request finishes. WebFetch::status() is zero for a connection
+failure, a timeout, a body over the limit or a request the platform could not make.
 
 ## WebFetch
+
+A cancelled request raises no completion event. A status of zero always leaves the body
+empty, even if part of the response arrived before the request failed.
 
 **A redirect is answered as it comes**, not followed. A body over a megabyte is refused whole.
 
@@ -533,6 +536,21 @@ malformed input. An encoded U+FFFD has a code point and is valid.
 
 Use isValidUtf8 to check a whole buffer. To decode and check it in one pass, give fromUtf8 a
 boolean by reference. It reports validity and replaces malformed sequences with U+FFFD.
+
+## WideCharacter
+
+`readWideCharacter` returns a code point and the number of wide units consumed. Empty input
+consumes zero units. `readUtf16Character` accepts a first UTF-16 unit and an optional second
+unit. A lone surrogate yields U+FFFD and consumes one unit, leaving the next unit to be read
+separately.
+
+## String comparisons
+
+Use `equalFolded`, `startsWithFolded`, `endsWithFolded` and `lessFolded` from
+`ClaFi.Core.System.Utils` for comparisons using the current C locale. The separate
+`foldCase` operation converts a string in the user's locale. `foldWhitespace` trims the
+ends and replaces each run of spaces, tabs and line breaks with one space. Its optional
+second argument specifies which characters count as whitespace.
 
 ## spreadOverCores
 

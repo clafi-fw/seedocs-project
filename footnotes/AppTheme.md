@@ -138,6 +138,10 @@ left out.
 Baked, the list stands flat: PaintEvent applies a control's own rules and then the one list its
 element resolved to.
 
+`ThemeStyles::dropLevel(chain, level, rule)` returns the first level whose selector drops
+the rule. The search starts with the requested style at zero and stops before the rule's own
+level. An empty optional means the rule applies.
+
 ## ThemeStyles resolvedMetrics
 
 **A size is the nearest statement down the chain.** The chain is walked root first, each style
