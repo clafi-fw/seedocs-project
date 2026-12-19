@@ -170,6 +170,10 @@ Closing a tab changes nothing on disk until that save.
 **Select Browser for an application with its own pages.** List `Browser` in
 `<target>.bricks.txt` and import `ClaFi.Browser`. The DocumentPages brick includes Browser.
 
+`openUrl(url, target)` follows the address in the selected tab for `OpenTarget::Current`.
+`CurrentLater` posts the navigation so the input handler finishes first. `Background` opens
+a new tab and keeps the existing selection.
+
 **Closing the window asks about unsaved work when it would be lost.** A page's work waits in its
 tab's view state for the next run, and that reaches the disk only where the config folder exists.
 Where the folder is missing, the browser asks canLeavePage of every tab with a page, under that tab.

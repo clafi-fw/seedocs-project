@@ -7,6 +7,11 @@ The words that do not fit above a declaration.
 A standalone button accepts `ButtonViewMode` and exposes `setViewMode`, `setIconSize` and
 `setIndicatorPlacement`.
 
+`bindChoice` connects selection and activation. Its default refresh policy leaves updates to
+the caller. Choose `ChoiceRefresh::Self` for a toggle or `ChoiceRefresh::Siblings` for a group.
+`RadioButton::bindChoice` refreshes the group and skips a repeated choice by default.
+Use `bindChoiceState` for a button whose selection is read independently of activation.
+
 ## ButtonSurface
 
 Document items and ComboBox dropdown items share the drawing and input code here. Their

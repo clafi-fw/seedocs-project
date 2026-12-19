@@ -430,6 +430,8 @@ names it:
 **It is all TextLayout::applyTextEdit needs** to tell which paragraphs moved and how far, so it
 carries no text.
 
+`delta()` subtracts the replaced length from the inserted length as a signed count.
+
 ## EditSelection
 
 **The selection part of EditProps** - the range, caretOnLeft and affinityTrailing. targetX stays
@@ -493,6 +495,9 @@ result to read its texts again.
 **Ask it from one thread** - findIn is const, but folds into a buffer the searcher keeps.
 
 ## Links
+
+`firstOwnedLink()` copies the first target and its range. The result remains usable after
+the source text changes. `firstLinkSpan()` borrows the target.
 
 A link is the words of a LinkText. The target is whatever it names - a URL, a path, or a word
 the application answers. A document and the clipboard carry any target whole.

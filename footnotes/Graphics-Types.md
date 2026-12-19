@@ -166,6 +166,10 @@ the rule; the CPU rasterizer sums each crossing's direction for Nonzero.
 **The first point lies at the right edge.** Four cubic curves approximate the ellipse. Use
 `addEllipse` for a pair of arcs starting at the top.
 
+`appendCubics` draws the supplied segments from the current point. The caller starts and
+closes the figure. `pointOnEllipse` measures angles from the positive x axis and takes
+one radius for each axis.
+
 ## PixelPath arcTo
 
 **A path keeps the arc as stated** - the endpoint form of SVG's A, which an SVG writer would write

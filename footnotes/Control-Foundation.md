@@ -7,6 +7,9 @@ The words that do not fit above a declaration in `Y-Core/Foundation`.
 **Events and their `On...` handler properties belong to Control.** RichControl's overrides add its
 stored state to an event, then let the base raise it.
 
+`DialogFrame{}` takes the radius and window shadow from the dialog style. A later property
+can override either value.
+
 ## Control text
 
 **A `ControlText`**, so every write through it moves on the stamp that each measurement and paint
@@ -73,6 +76,9 @@ may ignore a hidden form.
 **Name a control in the form to receive focus the next time the form opens.** The form reveals
 its containing sections, scrolls the control into view, and focuses it. The normal focus entry
 applies if the control has been removed or cannot take focus.
+
+`showOrActivate(stamp)` shows a hidden form. For a visible form it restores a minimized
+window before requesting focus with the input stamp.
 
 ## RootLoopEvent
 
@@ -186,6 +192,10 @@ none of them, and a root that wears no style has none.
 rather than through a constructor.
 
 **An event costs a control no storage until it is connected.**
+
+`bindEnabled` reads the enabled flag from a predicate. During construction use
+`Control::enabledWhen`. Pass `ChoiceState::Stop` to skip later state listeners on the control.
+The selection and other state flags stay as they were.
 
 ## Control animate
 
@@ -1031,6 +1041,8 @@ taken back by Escape - makes no step. `SliderBase::editPhase` answers it for a s
 
 **Fits any history** - deltas of a text, whole copies of a theme. A walk past the history's depth
 does nothing.
+
+`canUndo()` and `canRedo()` report whether the corresponding depth is nonzero.
 
 **The owner applies a walk** and reports one change for it. It puts the caret or the selection where
 the **oldest** step undone was made, or where the **newest** step redone was.

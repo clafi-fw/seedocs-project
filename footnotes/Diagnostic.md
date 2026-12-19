@@ -104,3 +104,7 @@ frames land in it.
 the next interval is measured from.
 
 `buckets()` holds the last two seconds as slices, which is what FpsChart draws.
+
+`recent(span, now).fps` counts the frames in the sampled history divided by the requested
+span in seconds. A nonpositive span gives zero. Only whole frames contribute to
+`wholePaintMs`. `reset()` retains the history and `restart()` clears it.
