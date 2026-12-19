@@ -300,7 +300,7 @@ moves it to the rect kept. The system sees one move each way and no change of st
 **The frame for the next rect is shown before the window takes it.** The form is told the state,
 laid out and painted for that rect, and the window is moved after - as a placement does it.
 
-- The monitor is the one the window stands on.
+- By default the window uses its current monitor. See Window enterFullscreenOn.
 - A display change fits the fullscreen window to its current monitor. The window fits its return
   bounds to the work area, including when the taskbar moves.
 - The system's commands to move, size, maximize and restore the window are not passed on while
@@ -309,6 +309,15 @@ laid out and painted for that rect, and the window is moved after - as a placeme
 **On Wayland the request is xdg_toplevel's** set_fullscreen and unset_fullscreen, with no output
 named, so the compositor takes the output the window is on. The state is the configure's, as
 with maximize.
+
+## Window enterFullscreenOn
+
+**On Win32, pass the target monitor handle for a visible dialog.** The window saves its
+placement before it moves to the monitor. Calling the function again selects another monitor
+and keeps the original return placement. Call `setFullscreen(false)` to restore it.
+
+The returned error code is clear on success. A hidden window, a window other than a dialog,
+an invalid monitor or a failed move returns an error.
 
 ## Window setScreenHeldOn
 

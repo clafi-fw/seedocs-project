@@ -581,6 +581,15 @@ Hidden paragraphs take no vertical space and are skipped by point hit tests. The
 positions and line numbers stay the same. A caret rectangle for a hidden position is returned
 at the end of the preceding visible paragraph.
 
+## TextLayout paragraphIndexAtY
+
+**Pass the vertical distance from the layout origin.** The result is a zero-based paragraph
+index in the document. Hidden paragraphs keep their indices and take no space. Every wrapped
+row of a paragraph gives the same index.
+
+A coordinate above or below the layout selects the first or last visible paragraph. An empty
+layout returns zero. The lookup uses paragraph bounds and skips the glyph hit test.
+
 ## Mono paragraph
 
 **A paragraph on cells is one row of columns**, shaped in one pass over its characters with no
