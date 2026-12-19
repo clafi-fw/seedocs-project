@@ -160,6 +160,9 @@ to close.
 list was on. A list of another shape - groups, or tiles with no file behind them - uses the same
 file names.
 
+Pass a tile or any control inside it to `tileContaining(hit)` to get that tile. A null hit,
+a group heading or a control outside the list returns `nullptr`. The selection stays unchanged.
+
 ## DocumentsList
 
 Rename is offered only where the list is given a DocumentEditHandler.
