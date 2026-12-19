@@ -27,6 +27,9 @@ that depend on the current pass.
 `TextRefresh::Layout` when the new text can change the size of the control. Each call writes
 once, so check for equality first when the same value can arrive repeatedly.
 
+Use `setPlainDisplayText(words, refresh)` for a string. It keeps the parent style sheet and
+sends the control's text change notification. The string can come from the control's own text.
+
 ## AdjustTextEvent
 
 **The control gathers text for both measurement and painting.** Use `event.phase()` to distinguish
@@ -233,6 +236,9 @@ Scrolling the control into view is the caller's - see scrollIntoView.
 **setFocus where the control can take the focus, and nothing where it cannot.** It answers which.
 It suits a control named some time before the call, which may have been hidden or disabled since -
 a focus handed back to where it came from, a match in a section shut since it was found.
+
+Pass `ScrollIntoView::Yes` to scroll immediately after the control takes focus. The default
+leaves scrolling to the caller. A failed attempt leaves the scroll position unchanged.
 
 ## Control visibleInTree
 
@@ -900,6 +906,10 @@ hides and forgets it, with no timer. A second message replaces the first.
 
 **The attached action answers**, or an empty shortcut comes back. A control holds no pointer to its
 action, so a menu item asks.
+
+Use `onGetShortcut(reportShortcut(key))` for a fixed hint. The callback keeps a copy of the
+shortcut and supplies it for display. Register the key handler separately. An action presenter
+asks its action for the current key each time.
 
 ## AppActions
 

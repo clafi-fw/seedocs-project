@@ -31,6 +31,24 @@ ceil - floor pixels, one more than the buffer holds on that axis.
 overlap of both views after shifting the source. It uses `clippedPixels()` on each view to respect
 the clip and available scan lines. Subtract the offset to find the corresponding source pixels.
 
+## PixelView scanLineAbs
+
+Pass an IntPoint to address a pixel by its absolute integer coordinates. The two-float
+overload floors both coordinates. Check that the pixel lies inside the scan lines first.
+Use pixelAbs to test a fractional position against the clip.
+
+## Bitmap pixel
+
+The coordinates start at the bitmap's top left and must lie inside it. A const bitmap returns
+a pointer to a const pixel.
+
+## Bitmap drawRegionTo
+
+The source rectangle uses bitmap coordinates. Its top left maps to the absolute destination
+point. Clipping either side keeps the remaining pixels in place. The copy respects the
+bitmap bounds, the view's clippedPixels and the supplied absolute clip. Use separate storage
+for the destination. The copy replaces pixels without blending.
+
 ## ScopedCanvasOpacity
 
 **The default opens a layer only below full opacity.** Pass `OpacityLayer::Always` as the

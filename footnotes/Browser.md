@@ -107,6 +107,17 @@ PascalScripts gives the index of the current search match, which selects the res
 contains it. BrowserControl then restores the control and the viewport from the visit. Pages
 that need no logical position keep the default.
 
+## BrowserTab browserPage
+
+**The loaded page can differ from the destination.** A restored tab can have page data and no
+page yet. During navigation, the loaded page's pageData identifies what it displays and the
+tab's pageData names the destination.
+
+## BrowserControl currentTab
+
+The selected tab in the strip, or null if there is none. During a switch the page control may
+still show the outgoing page. Use browserPage on the selected tab to inspect its loaded page.
+
 ## BrowserControl renamePageData
 
 **A page keeps its identity when it changes parents.** Supply an unused name and a new parent

@@ -334,6 +334,12 @@ section, and Hovered and Pressed reach the rows alone.
 
 A stroke that reaches nothing is transparent, and the line's gap stays open.
 
+## RowBase cellRectAt
+
+Supply the row's top left in the coordinates the layout uses. The result includes the space of
+a blank cell, where a group can put a mark. An absent column gives an empty rectangle. For
+pointer input, columnAt skips blanks.
+
 ## RowCell
 
 - `rect` - what the cell fills, measured from the origin passed to the walk.

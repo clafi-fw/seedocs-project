@@ -410,6 +410,12 @@ Rebinding replaces both listeners. Destroying the box disconnects them.
 A bound box refreshes both step actions on every call to setResult. Two pages can show
 the same count while only one of them can step through the current query.
 
+## SearchBox handlePhraseSearch
+
+Pass the active result for Next and Previous, or null when there is no page. The optional last
+argument is the control to focus on End. The box uses it only for this request, so the owner can
+supply the current page after a tab switch. The owner handles Pick.
+
 ## SearchBox listKeptBy
 
 A line picked with these modifiers held raises Pick as any pick does, and the list stays up on
