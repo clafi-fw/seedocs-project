@@ -40,6 +40,13 @@ with the reason. The editor stays open with the reason over it and the value sti
 **Raised each time a crumb's list opens.** The crumb shows what the handler leaves in
 PageData::items. Whether to fetch again is the handler's call, recorded in PageData::fetchState.
 
+## CrumbHit
+
+Call `bar.crumbAt(hit)` to find the visible crumb containing the hit. The result pairs the
+control with the page bound to it, including for a hit on the dropdown arrow. An unbound or
+hidden crumb, bare bar space and a hit outside the bar all give two null pointers. The bar
+reuses controls, so resolve the hit again after navigation.
+
 ## BreadCrumbBar
 
 **The root and current page stay visible.** On narrow bars the middle of the path folds
@@ -180,6 +187,10 @@ Closing a tab changes nothing on disk until that save.
 
 **Select Browser for an application with its own pages.** List `Browser` in
 `<target>.bricks.txt` and import `ClaFi.Browser`. The DocumentPages brick includes Browser.
+
+Use `refreshPageData(page)` in a derived browser to clear the title, reset the fetch state
+to `Unfetched` and call `initPageData`. Use `refreshPageSubtree(page)` to do this for the
+page and its existing descendants, parent first. Tabs and history keep their page pointers.
 
 `openUrl(url, target)` follows the address in the selected tab for `OpenTarget::Current`.
 `CurrentLater` posts the navigation so the input handler finishes first. `Background` opens

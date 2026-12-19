@@ -494,6 +494,10 @@ calls storePlayback(). The Resume playback on startup checkbox controls whether 
 starts at the last displayed time or at zero. A scene that offers this choice includes
 playbackSchema() in its view schema.
 
+When a host keeps several scenes in a parent section, call `scene.restorePlaybackFrom(views)`
+and `scene.storePlaybackIn(views)`. They call the virtual playback method on the section
+named by `scene.name()` and skip a missing entry.
+
 ## createSceneViewsSchema
 
 **A keyless section**, so each scene's own section stands straight in the section the host puts

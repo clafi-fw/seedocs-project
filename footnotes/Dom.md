@@ -19,6 +19,15 @@ since a key the file leaves out keeps the layout's value. A list's items hold on
 from an item nothing is stated about - a multi-type sequence's, from their name's blueprint - and
 every item stays, since a list is read by position.
 
+## Child ownership
+
+`section.setChild(key, std::move(node))` takes ownership and sets the parent of a non-null
+child. Replacing a key leaves its position unchanged.
+
+To append a prebuilt child, pass a non-null `std::unique_ptr<Sequence<T>::ChildNodeType>`
+to `add`. The sequence sets the parent and returns the child by reference. Omitted fields
+stay absent. Call `add()` to create an item from the default template.
+
 ## MultiTypeSequence
 
 **A list kept in the order written, its items of several kinds, each under a name.** The name

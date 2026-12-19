@@ -245,6 +245,13 @@ leaves scrolling to the caller. A failed attempt leaves the scroll position unch
 **The check starts with the control itself.** It stops before the supplied ancestor or at the
 top of the tree. Check the form separately when deciding whether a control can take focus.
 
+## Control directChildContaining
+
+`container.directChildContaining(hit)` returns the immediate child containing the hit.
+The result is null for the container itself, an outside control or a null hit.
+`Control::isNotNullAndVisible(child)` checks the pointer and the child's own visibility
+flag. Use `visibleInTree` to include ancestor visibility.
+
 ## Control findAncestor
 
 **The container limits the search.** The predicate sees the supplied control and then each

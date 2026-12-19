@@ -137,6 +137,9 @@ the tokens.
 
 ## CompletionEntry
 
+`isRoutine()` identifies functions and procedures. An indexed property can also return a
+type in a bracketed expression.
+
 **The host fills the list** from its own language files, and the framework reads none. A file
 states a kind by its word, which completionKindOf reads in any case.
 
@@ -288,6 +291,9 @@ sign. The value can be empty or contain further equals signs. Repeated keys rema
 
 ## TitleKey
 
+`Syntax::titleKeyNamed(language, block, name)` returns the first declared key matching the
+name under the language's case rules, or null. The pointer refers to the block's key list.
+
 **A key with no values takes any text**, and nothing is listed for it. Listed values are the known
 ones, and the key may take others too - a category of the user's own.
 
@@ -368,6 +374,18 @@ column divisible by the width. The default width is four. Zero leaves the column
 **A tab advances to the next stop by default.** Choose `TabWidth::Fixed` to add the same
 width for each tab. The fourth argument sets the starting column of a fragment. With a
 width of four, a tab at column one reaches column four at the next stop or five at fixed width.
+
+## LineInterval
+
+`Syntax::IndentLines::coveredLines(range)` returns the first and last line numbers, both
+inclusive. An empty range covers the caret line. A nonempty range ending at the start of
+a later line excludes that line.
+
+## Pascal routine directives
+
+`k_pascalRoutineDirectives` lists the directives that can follow a routine header.
+`k_pascalBodylessDirectives` contains `external` and `forward`. Both tables use sorted
+lowercase names for `isListedNoCase`. The reader decides where a directive can occur.
 
 ## IndentEdit
 

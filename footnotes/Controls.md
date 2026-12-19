@@ -180,6 +180,13 @@ opens the list the builder makes.
 The strip drops a StepsMenu of the IEditHistory the face's click would act on, and walks the run
 picked in one go. It grays with the face, and drops nothing where no history answers.
 
+## TextSelection
+
+`box.selectionEndpoints()` returns a `TextSelection` with the bounded `range` and `caret`.
+Use `anchor()` for the opposite end and `caretAtStart()` for the direction. A placed caret
+with no selection is at the start of its range. Before placement the caret is zero and
+the empty range is at the text end. Select-all ends at the current text length.
+
 ## TextBox history
 
 **A text box is its own IEditHistory**, with no steps while it is read-only. A walk of several

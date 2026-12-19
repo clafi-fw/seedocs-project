@@ -38,3 +38,8 @@ comes as one of the text's own, so the words draw as they were copied; the sheet
 it is.
 
 A text pasted into a TextBox is taken over the sheet the box's text is over.
+
+If you already read the carried style sheet, pass that optional result as the third
+argument to `takeText`. An empty optional uses the destination sheet for decoding.
+The two-argument call reads the carried sheet once. Both calls copy the decoded text
+to the destination sheet.

@@ -12,6 +12,10 @@ reads each as it is.
 
 ## Format
 
+`Transfer::findFormat(formats, format)` returns the first exact match, or null. Passing a
+name instead searches custom formats with that spelling and case. The pointer is valid
+while the list remains alive and unchanged. Use `Offer::match` to include conversions.
+
 Made with `of` for a standard format, `custom` for a named one. **The tables say whether the
 framework knows a named format** - ByteSpellingTable and ConversionTable. The name alone says
 nothing about it.

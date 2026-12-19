@@ -127,6 +127,10 @@ replacing a style of the same name; `chainOf` walks a style's bases up, stopping
 theme lacks or has walked already; `resolvedRules` is what the paint path applies, and
 `resolvedMetrics` what the layout reads.
 
+`styles.chainOf(name)` follows `base`. `styles.backgroundChainOf(name)` follows `standsOn`.
+Both start at the named style and stop before a missing or repeated style. Apply the
+background chain in reverse order to paint the lowest background first.
+
 ## ThemeStyles resolvedRules
 
 **A base's rules apply first, and a style's own adjust what they left** - within each channel, in
@@ -414,6 +418,9 @@ A lightness between the sides is drawn between the two tones, so a yellow that s
 sides stays yellow between them.
 
 ## BakedElementRules
+
+`BakedElementRules::firstRestingRule(channel)` returns the first resolved rule for that
+channel with both input lists empty, or null. The pointer refers to the resolved list.
 
 **An element as the paint path reads it**: its chain resolved into one list, the rules of its own
 style on their own, and its seed. The band resolvers raise a selection over a found band by

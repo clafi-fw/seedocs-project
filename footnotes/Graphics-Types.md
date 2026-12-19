@@ -31,6 +31,14 @@ ceil - floor pixels, one more than the buffer holds on that axis.
 overlap of both views after shifting the source. It uses `clippedPixels()` on each view to respect
 the clip and available scan lines. Subtract the offset to find the corresponding source pixels.
 
+## copyPixelRows
+
+`Graphics::copyPixelRows(source, sourceStride, destination, destinationStride, size)`
+counts both strides in pixels. Use `copyPixelRowsFromBytes` for a source pitch in bytes.
+Start each buffer at its first logical row. A negative step walks toward lower addresses
+and a zero source step repeats the first row. The buffers must not overlap. An empty size
+copies nothing.
+
 ## PixelView scanLineAbs
 
 Pass an IntPoint to address a pixel by its absolute integer coordinates. The two-float
