@@ -27,6 +27,10 @@ ceil - floor pixels, one more than the buffer holds on that axis.
 
 **Bound every read and write by these counts**, never by the bounds.
 
+**The transfer area uses target coordinates.** `target.transferArea(source, offset)` finds the
+overlap of both views after shifting the source. It uses `clippedPixels()` on each view to respect
+the clip and available scan lines. Subtract the offset to find the corresponding source pixels.
+
 ## ScopedCanvasOpacity
 
 **The default opens a layer only below full opacity.** Pass `OpacityLayer::Always` as the

@@ -1053,6 +1053,9 @@ the **oldest** step undone was made, or where the **newest** step redone was.
 The tooltip puts the first step after the command name and before the shortcut. A HistoryButton
 lists the steps from the same history in its dropdown.
 
+**Each request uses the current editor.** Call `bindEditHistory(owner, provider)` with a
+provider that returns its `IEditHistory*` or `nullptr` if there is no history.
+
 ## StepHistory
 
 **One list, split by a cursor** into steps in force and steps undone. A new step drops the undone

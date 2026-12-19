@@ -197,6 +197,9 @@ column with no Tag takes no cells from the design.
 wins. The format reaches the cell's paint, tooltip and in-place editor. The cell's text holds the
 value alone - see TextFormat.
 
+**The paragraph controls horizontal alignment.** `column.cellTextAnchor()` supplies the column's
+vertical alignment for drawing, overflow hints and link hit testing.
+
 ## Dt::Cell
 
 Where the text comes from:

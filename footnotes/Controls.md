@@ -298,6 +298,10 @@ differs between applications.
 Raised for an arrow key, a mouse click, an edit, and a focus change. **Ask the box where the caret
 is** - TextBox::caretLineColumn.
 
+**Reading the current position can trigger layout.** `TextBox::bindCaretReadout` passes the
+formatted line and column to a callback on each caret move. Pass `InitialCaretReadout::Current`
+to read the position when connecting.
+
 ## TextEditEvent
 
 Covers every edit - typed, deleted, pasted, cut, undone or redone. **It is raised last**, so a
