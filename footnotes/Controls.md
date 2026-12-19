@@ -926,6 +926,11 @@ zoom readout hears of it then.
 **Zoom is in device pixels**, so 1 draws the picture one for one at any form scale. A new picture
 opens in the middle, at the zoom that shows all of it, never above one for one.
 
+**One zoom step multiplies the zoom by k_zoomStep.** Pass fractional steps to zoomBySteps for
+smooth wheel input. Use zero and maxZoomPosition() as the slider limits. The upper limit can be
+fractional. Convert a position with zoomAtPosition and a zoom with positionOfZoom. Both clamp
+to the view's range. When following ZoomChangeEvent, update the slider with notification off.
+
 **Resizing keeps the crosshair at the same fraction of the preview's width and height.** The zoom
 stays fixed. With no pixel selected, the center of the preview serves as the anchor.
 

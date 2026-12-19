@@ -94,8 +94,14 @@ plain-text language, and a tie goes to the language listed first.
 **A detector gets the text alone.** A file's extension, a format's name or a MIME type is the
 caller's to settle before asking.
 
-**A detector reads only what it needs** - the first lines, the first and last character, one
-search for a word. It is handed every text whole.
+**The C++ and Pascal detectors use the lexer.** Comments and quoted text supply no language
+evidence. The detectors still recognize compiler directives.
+
+## pastMatchingParenthesis
+
+The opening offset must point to a parenthesis in C++ code. The result is the position after
+its matching close, or `std::wstring_view::npos` for an invalid opening or a missing close.
+Parentheses in comments and literals do not count.
 
 ## detect
 

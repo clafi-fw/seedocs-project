@@ -14,6 +14,19 @@ rate when available and the current display mode otherwise.
 For a single monitor, pass its handle and an error code to displayInfo. Check the error
 before reading the result.
 
+## DisplayChangeEvent
+
+**FormWindow::onDisplayChange delivers pending changes together on the UI thread.** Read the
+initial state separately. Keep the connection in a ScopedEventConnection for the duration of
+the subscription.
+
+- `monitorChanged` means the window moved to a different monitor.
+- `configurationChanged` means Windows reported a display, device or work area change.
+  Read connectedDisplays or displayInfo again even if the monitor stayed the same.
+
+Both flags can be set. For a child preview, attach the window to its parent before subscribing.
+The framework receives the broadcasts through a hidden top-level window.
+
 ## ShadowWindow
 
 **The pointer passes through it**, so a mouse click on the shadow reaches whatever lies below,
