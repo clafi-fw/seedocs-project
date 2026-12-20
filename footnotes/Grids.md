@@ -64,6 +64,9 @@ the nearest band ahead holding anything, at the column nearest the line.
 
 Its cells stretch over every row of the group, so a control in one is the group's - a choice the
 whole group shares. In a group that folds, the span opens and closes it - see Collapsible.
+Closing a group over the selected row selects the span’s mark cell, or just the span row if it
+has no cell. Closing an expander over the selection selects its header. A selection outside the
+body stays where it is.
 
 ## RowContainer
 

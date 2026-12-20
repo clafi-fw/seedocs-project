@@ -360,6 +360,14 @@ and its object. The views are into the text and hold while it stands unchanged.
 
 ## Edits
 
+`formatRange(range, layer)` changes the style of the existing runs. The layer’s named style
+replaces their base and its fields take precedence. Characters, links, anchors, inline objects and
+paragraph settings stay in place. An empty range or an unchanged style returns false.
+
+A TextBox subclass calls `formatSelection(layer, name)` to record the change as one undo step.
+At a caret it changes the typing style. Apply the same layer to a copy for a selection preview,
+or use `formattedLayer(typingStyle(), layer)` for a sample at the caret.
+
 **Words put in take on the style where they go.** replaceText lays what goes in under that style
 the way a wrapper is laid over its words: what the words state stands, and the surroundings fill
 the rest.

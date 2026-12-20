@@ -2,6 +2,15 @@
 
 The words that do not fit above a declaration.
 
+## JSON arrays
+
+`FileFormat::Json::loadSequenceFromStream(sequence, stream)` reads a complete array. Each
+element uses the sequence’s item schema. Extra members are checked for valid syntax and skipped.
+Missing fields keep their defaults. String fields require quotes.
+
+Check the stream before using the sequence. An empty array succeeds. A failed read can leave a
+partial sequence. Read into a temporary sequence to keep the previous data on failure.
+
 ## ScalarSerializer<Color>
 
 - `#RRGGBB` - an opaque color.
