@@ -16,9 +16,9 @@ reads each as it is.
 name instead searches custom formats with that spelling and case. The pointer is valid
 while the list remains alive and unchanged. Use `Offer::match` to include conversions.
 
-Made with `of` for a standard format, `custom` for a named one. **The tables say whether the
-framework knows a named format** - ByteSpellingTable and ConversionTable. The name alone says
-nothing about it.
+Use `Format::Of` for standard formats and `Format::Custom` for named formats.
+`ByteCodecTable` maps formats to their encoders and decoders. `ConversionTable` lists
+the conversions between formats.
 
 - A registered format keeps the name it was declared with, and each platform spells it from that.
 - Any other format goes by its platform name, CF_UNICODETEXT and the like, so a viewer can list
@@ -51,12 +51,16 @@ the event arrives.
 compositor offers a clipboard manager's channel, the focus then does not matter. Mutter offers
 none.
 
-## ByteSpellingTable
+## ByteCodecTable
 
-**Fill it by calling registerByteSpelling**, for the reason ConversionTable gives.
+Call `registerByteCodec<F>()` during application setup. The format must satisfy
+`HasByteCodec`. Its `toBytes` function returns a byte string. Its `fromBytes` function
+returns `F::Content` or `std::optional<F::Content>`. An empty optional rejects the input
+and produces an empty payload.
 
-**It is also the set a platform spells natively.** A named format crosses to another process only
-with a byte spelling. Anything else keeps its platform name and is read as the bytes it arrived as.
+`ByteCodecTable::instance().find(format)` returns a pointer to the registered `ByteCodec`
+or null. For an unregistered custom format, `toBytes` and `fromBytes` pass the raw bytes
+through as a `std::string`. The platform handles standard formats.
 
 ## Source
 

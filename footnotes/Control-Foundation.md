@@ -1094,6 +1094,10 @@ sync. It also holds the state before the oldest step, where undo stops.
 
 **A held edit makes no step**, and each settled one makes its own - see EditPhase.
 
+Pass the name to `record(state, phase, stepName, place)`. Read the newest step's name with
+`undoStepName(0)` and the next redo's name with `redoStepName(0)`. Check `canUndo()` or
+`canRedo()` before reading the corresponding name.
+
 ## WithTextLayout
 
 **Derive from it for a text that changes often** - a slider's value, a frame rate, the size of a

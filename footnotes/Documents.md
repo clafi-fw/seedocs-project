@@ -13,13 +13,20 @@ setting. A read-only default also protects a registration the user already has f
 
 ## DocumentKind
 
-**Give the words as a sentence uses them** - "script", "scripts", "New Script". Titles and
-messages are built from them: "New script", "Script saved".
+Use `singularName` and `pluralName` in the form messages need, such as "script" and "scripts".
+Set `defaultFileStem` to a name without the extension, such as "New Script". Include the leading
+dot in `extension`.
+
+**Use the same key in the tab schema and in `tabContentKey`.** The page looks up its document
+node by that key.
 
 ## DocumentTemplate
 
 **New opens a menu when the folder offers several templates.** The menu lists them in folder order.
 With one template, New uses it directly. With none, New creates an empty file.
+
+Set `defaultFileStem` to override the document kind's default for this template. Leave it empty
+to use the kind's stem.
 
 ## DocumentsFolder
 
@@ -48,17 +55,21 @@ a writable source. A cross-volume move copies the complete file before removing 
 Return the application's default folders. The entries must outlive the browser. The browser checks
 the list at startup and remembers disconnected defaults and the IDs used by restored tabs.
 
-## DocumentsFolder needDirectory
+## DocumentsFolder createDirectoryIfMissing
 
-`needDirectory(error)` checks write access and the identity of the folder before creating
-missing directories. It returns true if it created the directory. A false result with a
-clear error means the directory was already usable. Check the error before writing.
+Both overloads check write access and the identity of the folder before creating the directory
+and any missing parents. They return true only when they create the directory.
 
-## DocumentsFolder createFolder
+**Check the error before writing.** If `createDirectoryIfMissing(error)` returns false with a
+clear error, the directory already exists and is usable.
 
-`createFolder(name, error)` returns true for a new child directory. A false result with a
-clear error means that directory already exists. `createFolder(error)` chooses a free name
-and returns it, or returns an empty string on failure.
+## DocumentsFolder createSubfolder
+
+Both overloads create the parent directory if it is missing. `createSubfolder(name, error)`
+returns true when it creates the named child. A false result with a clear error means the
+child directory already exists.
+
+`createSubfolder(error)` chooses a free name and returns it, or an empty string on failure.
 
 ## portableFilenameRefusal
 
@@ -95,6 +106,12 @@ the main home view, which can also show items supplied by the application.
 ## DocumentsFolder createFile
 
 Returns the new file's name, or an empty string where nothing was written.
+
+## DocumentsFolder validateFileStem
+
+Rename and Save As pass the proposed filename without the extension. The default implementation
+rejects an empty stem and checks the name with its extension using `portableFilenameRefusal`.
+An override can call `event.refuse(message)` to reject a name. The caller checks for conflicts.
 
 ## DocumentsFolder matchesTemplate
 

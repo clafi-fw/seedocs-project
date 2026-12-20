@@ -259,14 +259,26 @@ is read up to the end of the supplied text.
 
 ## PascalParameterGroup
 
-Use `pascalSignatureGroups(signature, &bracket)` for a declaration. The optional output gives
-the opening bracket's position or the signature length if there is no list. Use
+Use `pascalSignatureGroups(signature, &openingBracketOffset)` for a declaration. The optional
+output gives the opening bracket's position or the signature length if there is no list. Use
 `pascalParameterGroups(parameters)` for the text between the brackets.
 
 Each range refers to the supplied text. A group includes its attributes and default expression.
 Its names appear in call order. For `const A, B: Integer`, the modifier is `const` and the
 type is `Integer`. The type range excludes the default. Absent parts have empty ranges.
 The reader skips over quoted strings, comments and nested brackets inside the group.
+
+## SignatureParameters
+
+`openingBracketOffset` is the offset of the opening bracket in the signature or the signature
+length when the list is absent. `nameRanges` contains one range per parameter, in call order.
+Check the argument index against the number of ranges before indexing the list.
+
+## CompletionCall
+
+`openingLineIndex` and `openingBracketOffset` locate the opening bracket. Count the offset from
+the start of that line. `argumentIndex` identifies the argument at the caret. All three values
+start at zero.
 
 ## completionCall
 
@@ -323,6 +335,14 @@ name under the language's case rules, or null. The pointer refers to the block's
 
 **A key with no values takes any text**, and nothing is listed for it. Listed values are the known
 ones, and the key may take others too - a category of the user's own.
+
+Set `allowsMultipleValues` for comma-separated values. Completion then matches the item at the
+caret and skips values already present in the other items.
+
+## TitlePlace
+
+`excludedNames` contains the keys on other lines when completing a key. When completing a list
+item it contains the other values on that line. These names are views into the source text.
 
 ## completionTitlePlace
 

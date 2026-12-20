@@ -168,10 +168,9 @@ and is over none:
 **The application's sheet is the one AppParams::styleSheet states**, or the framework's where it
 states none. A text built with no sheet given is over it.
 
-**Each style stays at one address for the sheet's life**, so a text based on it holds it. The sheet
-outlives every text over it and every text based on one of its styles. A sheet is never assigned -
-takeStyles states another's styles over its own. A copy has styles of its own, each at the position
-the other holds it.
+**Each style keeps its address for the life of the sheet.** The sheet must outlive any text
+that uses it or its styles. A copy of a sheet has its own styles in the same order.
+`StyleSheet` disables assignment. Use `replaceNamedStylesFrom` to reload a sheet in place.
 
 **A text over the sheet can outlive the controls that showed it**: the text engine keeps a copy of
 every text it lays out, and a tooltip fading out paints the words it was given. A sheet that would
@@ -184,12 +183,8 @@ with an ink is Code in that ink, for every style based on Code.
 **A base is one the sheet lists or one up its parents.** A base leading back to the style is
 refused, and so is one reaching, through another style, the style it stands in for.
 
-**A text keeps its runs' styles in a sheet of its own** - see Text styles, StyleSheet cache and
-StyleSheet carry.
-
-**takeStyles keeps every style the two name alike where it stands**, with the other's fields, so a
-sheet read again over the one in use keeps its texts' styles. A style the other lacks is removed,
-as remove says.
+**A text keeps its runs' styles in a sheet of its own.** See Text styles, StyleSheet cache and
+StyleSheet setSilently.
 
 **An edit redraws.** It moves StyleSheet::revision on and raises StylesEditedEvent, and every
 window lays out again:
@@ -208,15 +203,23 @@ style and raises UnknownStyleEvent - see StyledText. The application logs each s
 
 ## StyleSheet cache
 
-**The position of a style named none stating those values**, one held or one added, and at answers
-the style at a position. A name given with the values is no part of them. A cached style is not
-listed and is no edit. A position holds until takeStyles or moveTo reorders the sheet, which a
-text never does to its own.
+The cache stores unnamed styles by value. It ignores the supplied name and returns the position
+of the matching entry. Use `at` to read the style at that position. Cached styles stay off the
+list of named styles. Adding one leaves the revision unchanged.
 
-## StyleSheet carry
+**Positions can change when the sheet is reordered.** Look up the position again after
+`replaceNamedStylesFrom` or `moveTo`.
 
-**States a style as set does, and raises no edit**, for a sheet only one text draws from: the text
-is being written, and lays out anew whatever the sheet answers.
+## StyleSheet setSilently
+
+Use this when building a temporary sheet or copying styles into a text's own sheet. It applies
+the same checks as `set` without changing the revision or sending `StylesEditedEvent`.
+
+## StyleSheet replaceNamedStylesFrom
+
+**Matching names keep their addresses in the destination.** The destination copies the named
+styles in source order and resolves each base by name. It removes names absent from the source
+and keeps its unnamed styles. The source stays unchanged.
 
 ## StyleSheet ReadingScope
 
@@ -364,7 +367,7 @@ and its object. The views are into the text and hold while it stands unchanged.
 replaces their base and its fields take precedence. Characters, links, anchors, inline objects and
 paragraph settings stay in place. An empty range or an unchanged style returns false.
 
-A TextBox subclass calls `formatSelection(layer, name)` to record the change as one undo step.
+A TextBox subclass calls `formatSelection(layer, stepName)` to record the change as one undo step.
 At a caret it changes the typing style. Apply the same layer to a copy for a selection preview,
 or use `formattedLayer(typingStyle(), layer)` for a sample at the caret.
 
@@ -471,11 +474,10 @@ again after a redo.
 
 ### Step names
 
-writeUndoStep and writeRedoStep write a step's name:
-
-- A step given a name in apply's `what` shows that name - Paste, Cut, Complete [WriteLn],
-  Indent [3 lines].
-- An unnamed step is Type or Delete, then what went in or came out, quoted in the accent ink.
+The undo and redo lists display the `stepName` supplied to `TextHistory::apply`.
+If the name is empty, the history uses Type or Delete followed by the inserted or
+removed text in the accent ink. Formatting and typing style changes have their own
+default names.
 
 The quote combines the lines with spaces. The step menu shows it on one line and fades
 text at the right edge when it runs out of room. For a step of blanks alone, the name
