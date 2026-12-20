@@ -203,7 +203,7 @@ options, which keep one place in every application.
 
     connectAppSettings([](OptionsPage& page){
         Stack& editors = page.addGroup(L"External editors");
-        editors.add<TextBox>(PlaceHolderText{ L"A command line" });
+        editors.add<TextBox>(PlaceholderText{ L"A command line" });
     });
 
 ## settingsFolderText

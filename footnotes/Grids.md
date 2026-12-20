@@ -241,7 +241,7 @@ the folding, so an Init that follows it connects to group.span().
 
 ## NewItem
 
-    NewItem{ PlaceHolderText{ ... } }
+    NewItem{ PlaceholderText{ ... } }
 
 It adds a RowNewItem, whose one cell says the text.
 

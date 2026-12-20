@@ -69,7 +69,7 @@ Raised for a text typed over an editable face, unless it is the value the editor
 - **Otherwise** the item named by the whole text is picked, ignoring case, or else the first name
   starting with it. A text that finds none is refused.
 - **An empty text** picks the item that stands for no value, where there is one - see
-  PlaceHolderText.
+  PlaceholderText.
 
 The editor opens on the item's text as AdjustItemTextEvent words it, in plain text.
 
@@ -78,15 +78,16 @@ The editor opens on the item's text as AdjustItemTextEvent words it, in plain te
 By default the list grows until its placement's room stops it, and a scroll bar comes up for the
 rest.
 
-## PlaceHolderText
+## PlaceholderText
 
-**The item with an empty text stands for no value.** The face and the list show its placeholder,
-muted, the editor opens empty over it, and an emptied value picks it - the Themes app's No change
-is one. Typing the placeholder's first letters still finds the item.
+An item with empty text displays its placeholder in the combo box and in the dropdown.
+The editor opens with an empty value. Typing the start of the placeholder still finds
+the item. Read the placeholder with `TextItem::placeholderText()`.
 
-## TextBox placeHolderText
+## TextBox placeholderText
 
-The caret stands over the placeholder, and the box is measured to fit it while its text is empty.
+The caret sits over the placeholder while the box is empty. The box includes the placeholder
+when measuring its text. Call `setPlaceholderText` to replace it.
 
 ## DialogAnswerEvent
 
@@ -99,7 +100,7 @@ behind it.
 ## Menu
 
 **Build it on the stack**, fill it, then run it - execute returns once the menu has closed. An empty
-menu stays closed, unless setPlaceHolderText gave it a placeholder to show.
+menu stays closed, unless setPlaceholderText gave it a placeholder to show.
 
 Call `markCurrent(line)` before running the menu to mark the selected choice and open on
 that line. Use `openOn(control)` for an item that already supplies its own selection state.
@@ -444,13 +445,12 @@ hideList when the user opens a hit.
 
 ## SearchBox setResult
 
-What the count reads:
+A selected match shows its one-based position and the total, such as `2 of 7`.
+With no selected match, the box shows `? of 7` or `No results`.
 
-- `2 of 7` - a match is current.
-- `? of 7` - none is current.
-- `No results`, in red - none found.
-- `7 on page` - none current, in a box given setCountPlace(L"on page"). It counts one place of a
-  wider search, so none found there reads `0 on page`.
+Call `setMatchCountSuffix(L"on page")` before `setResult` to label a count that covers
+only part of the search. With no selected match, the box then shows `7 on page` or
+`0 on page`. Pass an empty suffix to restore the default labels.
 
 ## SearchBox showList
 
@@ -995,6 +995,12 @@ such as an undo step or a save.
   pointerStrayed.
 - The wheel, a setter, or an arrow under EditModeSwitching::No raises OnChange alone.
 - A finer slider's hold counts as the slider's - see FineAdjust.
+
+## SliderBase refreshThumbAndButtons
+
+After the range or position changes, this method aligns the thumb and invalidates the
+child controls' states. During a press on the thumb, the drag handler sets its position
+directly and this method skips the update.
 
 ## SliderBase pointerStrayed
 
