@@ -1007,10 +1007,14 @@ again. A release past the reach keeps the position the drag began on, and raises
 - A press on the slot is called off the same way, back to where the position stood before it.
 - A finer slider called off puts the slider it came from back on the very value it was taken at.
 
-## ColorSpelling
+## ColorTextFormat
 
-**The user's choice**, made in a presenter. A readout offers every spelling and writes the one
-picked, and a copy takes the one in use. spell, nameOf and appendSpelling write it.
+`formatColor` writes a color as plain text in the selected format. `parseColor` reads that
+format. `nameOf` returns the label shown in the format picker.
+
+`appendFormattedColor` adds the digits to a Text, with each channel in its own color.
+`styledColorText` returns that value in the readout's code style. `colorReadoutText`
+also includes a swatch.
 
 **The format fixes the channel order.** HexRgba and HexBgra put alpha last. HexArgb puts it first.
 DecimalRgba writes four bytes separated by spaces. CssHexRgba writes #RRGGBBAA, including the
@@ -1040,7 +1044,7 @@ serializer - see ScalarSerializer<Color>.
   reads against both ends.
 - **Original** and a swatch of the given color appear on the bar once the color has moved, and
   go when it is back.
-- **Copy** supplies ClaFiHsl, the text in the selected ColorSpelling and a 32 by 32 pixel PNG
+- **Copy** supplies ClaFiHsl, plain text in the selected ColorTextFormat and a 32 by 32 pixel PNG
   of the displayed color.
 - **Close** dismisses the dialog.
 
@@ -1051,14 +1055,18 @@ preserves the original slider values, including the hue of a gray. The embedded 
 sliders and Copy button with ColorEditDialog. Its swatch and sliders scroll together. Copy and the
 format selector occupy equal widths in the scroll box's lower-right corner.
 
-**The combo box to the right of Copy shows a swatch and the text Copy writes.** Click anywhere on
-it to open the list of formats for the current color. Choosing a spelling updates the string and
-raises ColorSpellingChangeEvent. Moving a slider updates the swatch and string together.
+The combo box beside Copy shows the swatch and the text Copy writes. Click it to choose
+a format. Read the current format with `colorTextFormat()` and set it with
+`setColorTextFormat(format)`. A change raises `ColorTextFormatChangeEvent`. Use
+`onColorTextFormatChange` to subscribe on the editor or the dialog.
 
-## ColorSpellingPicker
+## ColorTextFormatPicker
 
-The control shows a swatch and the supplied color in the selected format. Click it to choose a
-format. Its callback receives the new spelling. Call setReadout to update the sample or format.
+The control shows the supplied color in the selected format. Click it to choose a format.
+Its callback receives the new format. Call `setReadout` to update the sample and format.
+`pickColorTextFormat` opens the same menu and returns the selection or an empty optional
+if the user dismisses the menu.
+
 WhatsClip uses this control beside Copy in Color preview and with a fixed sample in Settings.
 
 ## FlexSpacer
