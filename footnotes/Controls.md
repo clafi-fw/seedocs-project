@@ -286,8 +286,9 @@ and cancels that command.
 
 ## HexPane
 
-A mouse press selects the column it lands in, and the ring is drawn there. The keys move through
-the bytes in either column.
+**A click puts the caret in the selected pane.** HexPane::HexDigits shows two digits per byte.
+HexPane::Ascii shows printable ASCII characters and a dot for each other byte. The arrow keys
+move by the same byte offsets in both panes.
 
 ## ToolButton
 
@@ -622,23 +623,23 @@ Stated once, when the list is built.
 - `UpFromFirst::Stays` suits a list the keys stay in, as a CodeBox's does. `Leaves` hands the keys
   back to the target's text, as a SearchBox's and an in-place editor's lists do.
 
-## SelectionMoveEvent
+## HexSelectionSetEvent
 
-Raised for a key, a mouse press, a drag, Select All, setSelection and new bytes. **Ask the view
-what is selected** - HexView::selection, anchorOffset and caretOffset.
-
-**Hang a reading of the selection off this**, in a status line the host owns. A tooltip is sized
-from its first words, and user input hides it.
+**Read the selection from the view.** Use HexView::selection for the range and anchorOffset
+and caretOffset for its direction. Subscribe with onSelectionSet to update a status line after
+a key press, a click, a drag, Select All, setSelection, setCaretOffset or setBytes.
 
 ## HexView
 
 **Select HexView in the application build.** List `HexView` in `<target>.bricks.txt` and import
 `ClaFi.Controls.HexView`.
 
-Each line holds sixteen bytes.
+**Keep the bytes alive while the view uses them.** Call setBytes with an empty span before
+releasing the buffer if the view will outlive it. Each line holds up to sixteen bytes.
 
-**The bytes are borrowed.** Whoever calls setBytes owns them, and they must outlive the view, or be
-taken back with setBytes of an empty span.
+**Both endpoints count.** Calling `setSelection(5, 2)` selects four bytes when the view has
+at least six. Pass true as the second argument to setCaretOffset to keep the anchor fixed.
+Otherwise the anchor follows the caret and the selection covers one byte in a nonempty view.
 
 ## FoldingTextBox
 

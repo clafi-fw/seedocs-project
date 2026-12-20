@@ -494,22 +494,23 @@ screen. CodeBox is the overlay the framework ships.
 
 ## Searcher
 
-**The application keeps it** while any SearchResult points at it. One searcher can serve several
-results, one per page. The count, the current match and the steps are SearchResult's.
+**Keep the searcher alive while a SearchResult uses it.** Several pages can share a searcher.
+Each result tracks its own match count and current match.
 
-**The paint asks it.** Every text painted inside a result's container is searched a paragraph at a
-time as it is drawn, so text out of view costs nothing. The innermost result's searcher is in
-force. The places show on the FoundText band, and the text is unchanged. A tooltip, a window of its
-own, shows no places.
+**Choose how to interpret the query.** Both modes fold case in the user's locale.
 
-- The text is split as SearchSplit says, and case is folded in the user's locale.
-- A word is found anywhere, inside a longer word too.
-- Overlapping places merge into one.
+- SearchMode::AnyWord splits the query at whitespace. Each term can match inside a longer word.
+- SearchMode::Phrase matches the full query, including whitespace.
 
-**New words repaint nothing.** Whoever sets them invalidates what shows them, and revision tells a
-result to read its texts again.
+**Invalidate the controls that display matches when setQuery returns true.** SearchResult checks
+revision on its next access. Changing the case or order of terms in AnyWord mode can change the
+text returned by query() without changing the revision.
 
-**Ask it from one thread** - findIn is const, but folds into a buffer the searcher keeps.
+**Use a searcher on one thread.** The const method findMatches reuses a buffer to fold the text.
+It fills the output vector in text order and merges overlapping ranges.
+
+**Painting searches one paragraph at a time.** The innermost result supplies the searcher.
+Matches use the FoundText band. A tooltip has its own window and does not inherit the search.
 
 ## Links
 

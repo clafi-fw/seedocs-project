@@ -1134,70 +1134,51 @@ Pass the gathered text as a third argument to position that answer.
 
 ## SearchResult
 
-The application keeps one per page, and a searcher may serve several pages.
+**Keep one result per container.** Several results can use the same searcher. The container
+holds a pointer to its result. Either object can be destroyed first.
 
-**The container keeps a pointer to it** and nothing else of the search. Either may go first: a
-container gone is forgotten, and a result gone takes itself back.
+**The search follows reading order.** It visits a control's own texts first, then its children
+in order. See Control::searchTexts.
 
-**The paint shows it.** Every text inside the container is drawn with the searcher's places on the
-found band, and the current match as a text box draws a selected match.
+- A parent can include hidden children with ChildSearch::Revealed. Matches inside a collapsed
+  expander then count before it opens.
+- A nested container with its own result handles its own matches.
+- The search skips internal controls such as a scroll box's bars.
 
-What the search reads:
+**Call invalidateFound when text changes without a new layout.** Layout requests and caret
+moves already do this. The result also checks the searcher's revision and receives
+controlDeleted when a control is destroyed.
 
-- a control's own texts, then its children in the order it holds them - see Control::searchTexts;
-- a hidden child only where its parent reads it shut or open (`ChildSearch::Revealed`) - an
-  expander's body, a row expander's and a folding group's rows, whose matches count while shut;
-- a container with a search of its own, through that search.
-
-It skips what a control is made of, such as a scroll box's bars.
-
-**What was found is read again when next asked**, after anything moved:
-
-- Whatever asks for a new layout - a text written, a control added, shown or hidden, an edit -
-  calls invalidateFound, and so does a caret moving.
-- A text that changes without a new layout, such as a cell whose data moved, is reported the same
-  way by whoever changed it.
-- A control deleted under the container is reported by the container, through controlDeleted.
-- New words are noticed by the searcher's revision.
-
-currentHolder is the control the current match is in - the one an application focuses to hand the
-focus back to what was searched.
+**Read the current match with currentMatchControl and currentRangeIn.** The control pointer is
+null when there is no current match. Pass the control and text part to currentRangeIn to get
+the range to highlight. The result is empty for every other text.
 
 ## SearchResult step
 
-**A step is measured from the reader's place**: the match a step made current, or the selection a
-text box keeps there, which follows the caret. With neither, the reader is on the first selection
-the walk meets.
+**A step starts from the current match or the selection in its text.** If the text disappears,
+the search uses the first selection in reading order. A caret on either end of a match counts
+as inside it. Where two matches meet, the caret belongs to the second.
 
-**A caret in a match, or against either end of it, is on that match.** A caret where two matches
-meet is on the second.
+- FindTarget::AtOrAfterSelection includes a match starting at the selection start.
+- FindTarget::Next looks for the first match starting after the selection start.
+- FindTarget::Previous skips the match containing the selection and goes back one match.
+  If no match contains the selection, it takes the last match before the selection start.
 
-FindTarget says which match a step takes. Previous goes back from the match the reader is on, or
-from the first match after the reader.
+**Steps wrap at either end.** With no starting position, a forward step takes the first match
+and a backward step takes the last. A step returns false when there are no matches.
 
-- Where the reader's text holds no match, the next text holding one is taken - going back, the last
-  one before it.
-- Past either end is the other end.
-- With nowhere to stand, a step takes the first match, or the last going back.
+**A step reveals the match.** It opens any collapsed parents from the outside in, then calls
+showFound. A text box selects the match. A row selects the cell. Scrolling waits for layout
+if the control has just opened or has yet to be laid out.
 
-**A step shows the match.** A hidden body on the way is opened first, from the outside in. Then the
-holder's showFound shows it:
+**Moving to another text calls hideFound on the previous one.** A text box collapses its
+selection to the caret if the selection still covers the previous match.
 
-- a text box selects the match;
-- a row selects the cell, as a press would;
-- anything else is scrolled into view.
+## SearchResult stepFromControl
 
-Where a body was opened, or the controls were built since the last layout, the view goes to the
-match once they are laid out.
-
-**A step takes back the match the last one showed**, where it shows one in another text. The
-holder's hideFound does it: a text box collapses its selection onto the caret, unless the
-selection has moved off the match since.
-
-## SearchResult stepFrom
-
-**The control is read from** the selection of the first text the walk meets in it, or else that
-text's start. So a page opened at a member continues the search from there.
+**Start at the first searchable text in the control or its children.** The search takes the
+first match at or after that text's selection start. If the text has no selection, the search
+starts at its first character. A page opened at a member can start the search at that member.
 
 ## Control searchTexts
 
