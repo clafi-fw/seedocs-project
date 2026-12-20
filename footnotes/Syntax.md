@@ -19,7 +19,9 @@ A local and a member, or a parameter and a field, look alike on a line and get n
 
 **The callback receives a line, its source offset and its tokens.** Token ranges start from
 the beginning of that line. A line feed ends the line. The lexer keeps its state across
-lines and reuses the token buffer after each callback.
+lines and reuses the token buffer after each callback. When a token starts at position zero
+in a mode carried from the previous line, `carriedMode` is true. In a multiline C++ attribute
+this distinguishes its opening brackets from brackets inside a continued string or comment.
 
 ## visitTokens
 
@@ -238,15 +240,20 @@ The Pascal reader passes over:
 
 A box marks the parameter being written in the tooltip over a call.
 
-**The Pascal reader** takes the first bracket outside a comment or a string, round or square - an
-indexed property's list is square - and reads the list up to its closer.
+**The Pascal reader** skips leading attributes and reads a routine's round brackets or an
+indexed property's square brackets. It returns names in call order. An unfinished list
+is read up to the end of the supplied text.
 
-- A group is its names with commas between, an optional modifier ahead - const, var, out,
-  constref - and its colon.
-- After the colon, the type and a default are stepped over to the semicolon that ends the group or
-  the bracket that ends the list. An attribute's or an array type's brackets and a string's quotes
-  are stepped over with them.
-- A list left open is being written, and is read as far as it goes.
+## PascalParameterGroup
+
+Use `pascalSignatureGroups(signature, &bracket)` for a declaration. The optional output gives
+the opening bracket's position or the signature length if there is no list. Use
+`pascalParameterGroups(parameters)` for the text between the brackets.
+
+Each range refers to the supplied text. A group includes its attributes and default expression.
+Its names appear in call order. For `const A, B: Integer`, the modifier is `const` and the
+type is `Integer`. The type range excludes the default. Absent parts have empty ranges.
+The reader skips over quoted strings, comments and nested brackets inside the group.
 
 ## completionCall
 

@@ -571,6 +571,19 @@ format characters, combining marks, the right-to-left blocks, the scripts that r
 surrogates and everything past the basic plane. A refusal costs the paragraph its cells and
 nothing more, so the list errs toward refusing.
 
+## TextLayout rangeRects
+
+`rangeRects(range)` returns visible rectangles relative to the layout origin. The range uses
+positions in the plain text. Wrapping and separated runs can give several rectangles on one
+or more lines. Hidden paragraphs and clipped portions contribute no area. `linkRects()`
+uses the same placement for all links.
+
+## TextRangeGeometry
+
+Set `range` before passing the object's address to `TextLayout::draw` or `TextEngine::drawText`.
+The call replaces `rects` with the rectangles translated by the drawing origin. They remain
+available after the layout is reused.
+
 ## TextLayout setHiddenParagraphs
 
 Pass sorted, non-overlapping ranges of zero-based paragraph indices. The first paragraph

@@ -39,13 +39,33 @@ returns an empty path. `filesInTree()` scans matching files recursively for expl
 ## DocumentTransfer
 
 Pass `Copy` or `Move` to `DocumentsFolder::transferFile` with a direct file and a destination
-folder of the same kind. The destination must be writable and the name free. A move requires
+folder of the same kind. Pass a writable destination by reference so the call can create its
+directory and start watching it. The name must be free. A move requires
 a writable source. A cross-volume move copies the complete file before removing the source.
 
 ## DocumentsFolder defaultStorages
 
 Return the application's default folders. The entries must outlive the browser. The browser checks
 the list at startup and remembers disconnected defaults and the IDs used by restored tabs.
+
+## DocumentsFolder needDirectory
+
+`needDirectory(error)` checks write access and the identity of the folder before creating
+missing directories. It returns true if it created the directory. A false result with a
+clear error means the directory was already usable. Check the error before writing.
+
+## DocumentsFolder createFolder
+
+`createFolder(name, error)` returns true for a new child directory. A false result with a
+clear error means that directory already exists. `createFolder(error)` chooses a free name
+and returns it, or returns an empty string on failure.
+
+## portableFilenameRefusal
+
+Check one proposed component, including any extension. An empty result means the name passes.
+The check rejects empty names, dot entries, separators, forbidden characters, control characters,
+trailing dots or spaces and Windows device names such as `CON.txt`. A directory's contents
+and access rights are checked separately. Use `fileOf` to address an existing file.
 
 ## DocumentsFolder saveDocument
 

@@ -261,6 +261,13 @@ one's, at that leaf or above it - shows a blank. A blank stands for the span's n
 **The keys are a tree node's.** On the mark's cell Right opens and Left closes. Every other key
 moves the selection as anywhere in the grid. A double click on the mark toggles twice.
 
+## RowBase paintCellText
+
+In `paintCell`, call `cellTextBounds(column, innerRect)` to get the text area. To mark part of
+the text, set `TextRangeGeometry::range` and pass the object's address as the last argument to
+`paintCellText`. The call fills `rects` in drawing coordinates, clipped to the text area.
+Each rectangle covers one visible run. The same call handles moving and cached text.
+
 ## RowBase cellLead
 
 Measurement, painting, link hit testing, tooltips, the in-place editor and a hosted control all

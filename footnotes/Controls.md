@@ -249,9 +249,15 @@ around it cannot:
 
 ## SingleLinePrompt
 
-Return and Shift+Return leave the text on one line. A paste containing a carriage return, line
-feed or null character leaves the previous value in place and shows a refusal. Use accepts to
-check text supplied by code.
+Return and Shift+Return leave the text on one line. A carriage return, line feed or null
+character prevents a paste or a replacement.
+
+Use `accepts(value)` for a silent check. `checkValue(value)` shows the refusal on failure.
+Pass a second argument to supply the message. `refuseMultiline()` displays the refusal after
+a separate check, for example when the field's tab must be selected first.
+
+`replaceValue(value)` checks the value and replaces the text in one edit. It returns false on
+refusal and leaves the text, selection and undo history intact.
 
 ## SuggestionPrompt
 
