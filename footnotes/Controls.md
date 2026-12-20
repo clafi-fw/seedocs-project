@@ -931,23 +931,24 @@ The pass that asked draws the answer. A handler that changes anything else inval
 same. A box switched to detection by hand asks from outside a pass, and there only the invalidate
 brings the change to the window.
 
-## PixelSelectEvent
+## PictureView SelectionChangeEvent
 
-A new picture opens on its middle pixel. **Ask the view where the pixel is** -
-PictureView::selection and selectedColor.
+**Read the pixel from `event.sender().selection()`.** The coordinates are zero-based. Use
+`selectedColor()` for the color. Both return `std::nullopt` when the selection is empty.
 
-## PixelActivateEvent
+An `onSelectionChange` handler runs when the selected pixel changes or the selection clears.
+`setPicture` also raises the event, even if the new picture has the same dimensions and the
+crosshair stays at the same coordinates. A new picture opens on its middle pixel.
 
-Raised on the second press of a double click on a pixel - a double click on the squares beside the
-picture raises nothing. The pixel is the one that press selected, and PictureView::selection and
-selectedColor answer for it.
+## PictureView PixelActivateEvent
 
-**The application decides what acting on a pixel means.** WhatsClip opens the color editor on it.
+**A double click on a pixel raises `onPixelActivate`.** A double click outside the picture
+leaves the selection alone. WhatsClip opens the color editor for the selected pixel.
 
-## ZoomChangeEvent
+## PictureView ZoomChangeEvent
 
-**A new picture's fit lands at the first pass after setPicture**, once the view knows its window. A
-zoom readout hears of it then.
+**The zoom factor changed.** Read it with `event.sender().zoom()`. The view fits a new picture
+once it knows its size during layout. If that changes the zoom, `onZoomChange` runs then.
 
 ## PictureView
 
@@ -956,10 +957,11 @@ zoom readout hears of it then.
 **Zoom is in device pixels**, so 1 draws the picture one for one at any form scale. A new picture
 opens in the middle, at the zoom that shows all of it, never above one for one.
 
-**One zoom step multiplies the zoom by k_zoomStep.** Pass fractional steps to zoomBySteps for
-smooth wheel input. Use zero and maxZoomPosition() as the slider limits. The upper limit can be
-fractional. Convert a position with zoomAtPosition and a zoom with positionOfZoom. Both clamp
-to the view's range. When following ZoomChangeEvent, update the slider with notification off.
+**One zoom step multiplies the zoom by `k_zoomStep`.** Pass fractional steps to `zoomBySteps`
+for smooth wheel input. Use zero and `maxZoomSliderPosition()` as the slider limits. The upper
+limit can be fractional. Convert a position with `zoomFromSliderPosition` and a zoom factor
+with `sliderPositionFromZoom`. Both clamp to the view's range. In an `onZoomChange` handler,
+update the slider with change notification disabled.
 
 **Resizing keeps the crosshair at the same fraction of the preview's width and height.** The zoom
 stays fixed. With no pixel selected, the center of the preview serves as the anchor.
@@ -988,6 +990,21 @@ color. Calling setSelection places the zoom anchor at the center of the specifie
 
 - `Magnifier` - a glass with a plus or a minus, for a size being changed.
 - `PlusMinus` - a sign in a ring, for a value being nudged.
+
+Call `slider.setMagnifierHandlesVisible(true)` to draw handles on the magnifiers. The default
+shows just the lenses. This setting only applies to `SliderButtonMark::Magnifier`.
+
+## ColorSlider
+
+**`channelValue()` reads the channel in the edited color.** When the application changes that
+color, call `syncFromChannel()` to update the thumb and the reference notch. The default keeps
+change notifications off. Pass `true` to notify listeners if the thumb position changes.
+
+## ColorSliderGroup
+
+**The group connects sliders that edit the same color.** A change on one slider invalidates
+the other sliders' color ramps. An `onChange` handler on the group receives the originating
+`SliderChangeEvent`.
 
 ## FineAdjust
 
@@ -1065,7 +1082,7 @@ serializer - see ScalarSerializer<Color>.
 
 - **Drag the title to move the dialog.** It opens under its owner and stays where the user moves it.
 - **The HSL sliders edit the RGB channels.** The three ColorSliders share one Hsl through a
-  ColorSlidersLinker, so a move on any of them redraws the others' ramps. A notch above each slot
+  ColorSliderGroup, so a move on any of them redraws the others' ramps. A notch above each slot
   marks the value it was given.
 - **Opacity edits the alpha byte.** Its percentage starts at the supplied pixel's opacity.
   The RGB channels keep their values as opacity changes, including at zero.
