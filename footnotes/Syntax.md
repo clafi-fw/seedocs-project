@@ -73,6 +73,8 @@ constants do. Syntax::Languages holds the framework's own.
   IndentRule and BlockReader.
 - **`routineWords`** lists the words that open a routine's header, so a header's own brackets are
   not read as a call.
+- **`nameEscape`** is zero unless the language allows a prefix that turns a keyword into an
+  identifier. Pascal uses `&`. It belongs to the range only before a valid name start.
 
 **Every table is sorted by code unit**, since a name is looked up by bisection. With `ignoreCase`,
 as in Pascal, the tables are written in lower case. A lower-case table sorted by code unit is
@@ -166,7 +168,8 @@ properties, and those carry no members of their own.
 
 ## completionPlace
 
-The word runs back from the caret over the language's name characters.
+The word runs back from the caret over the language's name characters. It includes a leading
+name escape, so completing `obj.&be` replaces `&be` and keeps `obj` as the subject.
 
 - **A word must open as a name**, so a caret after `10` has an empty word.
 - **A dot means a member** after a name that is not a number, or after a call's or an index's

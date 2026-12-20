@@ -730,6 +730,10 @@ delay expired with no text and the same control is still under the pointer or ke
 This lets a result from a worker arrive after the initial request. An active delay continues
 to run, and a dismissed tooltip stays closed.
 
+When clipped text becomes available under a stationary pointer, call `invalidateTooltip()`
+on the hovered control. The framework asks for its overflow text again, even if the earlier
+request returned none. Reserve `hoveredZoneChanged()` for a change of field under the pointer.
+
 ## AdjustTooltipEvent placeDragHint
 
 Call `event.placeDragHint(point)` with a point in form coordinates. The hint uses mouse
