@@ -246,29 +246,24 @@ toggle the header in every look but `TreeNode`, where they pick the row as a mou
 **Pick by what the dialog is about**, so dialogs about the same kind of thing lead with the same
 picture. Question and Information share a hue, and their glyphs alone tell them apart.
 
-## EditorMode
+## EditorAccess
 
-**ReadOnly opens a reader** - the same box, refusing every change - so a value too long for its
-place can be read whole and copied. **An Editable value can be refused** with a reason, and the
-editor stays up for a correction.
+**A grid column defaults to `ReadOnly`.** The user can read and copy text that the column
+truncates. Edits to `Editable` cells go to RowBase::acceptCellText. A cell containing a control
+leaves editing to that control.
 
-**A grid states it per column**, ReadOnly by default, since a cell trims what does not fit. An
-Editable cell's text goes to RowBase::acceptCellText. A cell holding a control leaves editing to
-that control.
+**WithInPlaceEdit calls `editorAccess()` on each request.** The default is `Editable` when
+there is an AcceptEditEvent listener and `None` otherwise. Override it to apply a condition
+that can change while the control is visible. The Rename action requires `Editable`.
 
-**A control built on WithInPlaceEdit answers editorMode()** each time an editor would open -
-Editable while anything listens for AcceptEditEvent, None otherwise. Override it to answer None
-under conditions of the control's own. StdActions::rename is enabled by Editable alone.
+## ComboBox editorAccess
 
-## ComboBox editorMode
+**The default is `None`.** With `EditorAccess::Editable` and a visible dropdown strip, pressing
+the face opens the editor and pressing the strip opens the list. Without a strip, pressing the
+face opens the list. F4 and Alt+Down also open the list.
 
-The default is None. **Editable makes the face a place to type:**
-
-- a press on the face opens the editor, and the strip drops the list;
-- Return opens the editor, and so does a typed character, which goes in.
-
-A combo box with no strip drops the list from its face. F4 and Alt+Down drop it either way. The
-typed text goes to ComboBoxAcceptTextEvent.
+Return and printable characters except Space open an editable box. The first typed character
+starts the edit. The box sends changed text to ComboBoxAcceptTextEvent.
 
 ## DropdownMarkTurn
 

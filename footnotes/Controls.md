@@ -1139,20 +1139,23 @@ lands on the text and wraps the same way.
   See Control::mayDropPopupImplicitly.
 - **StdActions::rename** is answered, so any menu item or toolbar button presenting it renames the
   host.
-- **editorMode ReadOnly** opens a reader instead - the text selected whole, for copying. A reader
-  needs no sink and claims no rename.
+- **EditorAccess::ReadOnly** opens the full text for selection and copying. The control leaves
+  the Rename action unclaimed.
 - **editorSuggestions** lists items under the box as the user types - see SuggestionList.
 
-## WithInPlaceEdit editorActivation
+## EditorStartKeys
 
-**F2 works in all three modes.** The default, `EditorActivation::Rename`, leaves Return and
-typing to the host.
+**F2 requests the editor in all three settings.** EditorAccess determines whether it opens.
 
-- `Value` accepts Return and printable characters except Space in editable mode.
-- `Text` accepts unmodified Return and printable characters including Space.
+- `F2Only` leaves Return and typing to the host.
+- `ValueEntry` also accepts Return and printable characters except Space when access is `Editable`.
+- `TextEntry` also accepts unmodified Return and all printable characters, including Space.
 
-The first character becomes the initial text of the edit, even when the editor opens after
-layout. The host receives any input the editor declines.
+## WithInPlaceEdit editorStartKeys
+
+**The default is `EditorStartKeys::F2Only`.** Override `editorStartKeys()` to allow Return
+and typing. The first typed character replaces the initial text, even when the editor opens
+after layout. The host receives any input the editor declines.
 
 ## WithInPlaceEdit openEditor
 
