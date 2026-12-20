@@ -864,17 +864,25 @@ line over the closer. It breaks beside a line whose text starts at or left of it
 except. It is one device pixel wide, in the Faint ink, under the text and its selection band. The
 innermost block around the caret's line is drawn in the Subtle ink.
 
+## ScrollRange
+
+The viewportExtent is the visible length along one axis. The contentExtent is the full length
+of the content along that axis. Both use scaled pixels for a scroll bar. The maximum position
+is the content extent minus the viewport extent, or zero when the content fits.
+
+For example, a 40-pixel viewport over 190 pixels of content gives a maxPosition() of 150.
+A Slider uses a viewport extent of zero, so its content extent is its maximum value.
+
 ## ScrollMetrics
 
-A body states it through Control::scrollMetrics, and its ScrollBox works out the rest.
+A ScrollBox reads these settings from its body through Control::scrollMetrics().
 
-**The step** is how far a button press or a wheel notch moves the view, in design units. It also
-sets how deep an edge fade is, so a text fades by a line. A TextBox steps down by its last line's
-height.
+**stepSize** gives the distance a button press or a wheel notch moves the view along each axis,
+in design units. It also sets the depth of the edge fade. A TextBox uses its last line's height
+for the vertical step.
 
-**Past the end** lets a text's last line scroll up to the top of the view, where the first line
-rests. A line written at the end is then at eye height. A CodeBox asks for it while it can be typed
-into; a read-only one stops at its last line.
+**allowScrollPastEnd** lets the last line scroll to the top of the viewport. A CodeBox enables
+this while editing and disables it in read-only mode.
 
 - The wheel, the bar, a drag and Page Down reach the room below the text. Page Down moves the view
   as far as the caret travels.
