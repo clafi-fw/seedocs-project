@@ -193,8 +193,10 @@ The subject is read back from the dot, on the caret's line only.
   comment or a string counts for nothing.
 - A dot before the name links it to the name before. A range's two dots end the chain.
 
-**Anything else leaves the subject unknown**, and the answer empty: a bracketed expression, a name
-apart from its dot, a chain whose root is on the line above.
+Spaces and tabs can separate the name, its brackets and the dot. For `foo (x) . bar [1] . M`,
+the subject contains `foo` and `bar`. Completing `M` replaces only that word.
+
+A grouped expression or a chain whose root is on the line above leaves the subject unknown.
 
 ## completionMemberClasses
 
@@ -275,7 +277,8 @@ inside a comment or a string counts for nothing.
 What is before the open bracket decides:
 
 - **A name** - a chain of names and their brackets, read as a member's subject is - is the routine
-  called. The commas counted give the argument.
+  called. Spaces and tabs can separate the name from the opening bracket. The commas counted
+  give the argument.
 - **A name after one of the language's routineWords** - a header's own list - ends the walk with
   no call.
 - **Anything else** - an operator, a keyword such as if or not - groups an expression, with commas

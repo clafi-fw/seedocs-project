@@ -524,6 +524,10 @@ returns is placed by `local` first. Stroke widths, glow spreads and gradient poi
 it are scaled with it, so a figure drawn about its own origin through `within(Translation *
 Rotation * Scale)` comes out whole.
 
+**`mirroredAbout(y)` reflects the scene across a horizontal line.** Give `y` in the frame's
+coordinates. A point above the line appears the same distance below it before the frame applies
+its transform to the canvas.
+
 ## ScatteredShapes
 
 Draws shapes in one brush - stars, rocks, rivets, blades of grass - the way the backend draws them

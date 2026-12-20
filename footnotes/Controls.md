@@ -574,7 +574,8 @@ the list sets event.handled. A closed list leaves every key to the target. An op
 a key already handled.
 
 - Up and Down move the current row. See UpFromFirst.
-- Page Up and Page Down move by a page.
+- Page Up and Page Down count the current row and any dividers in the page height. They move
+  at least one row when another row is available in that direction.
 - Enter picks the current row with the modifiers and input stamp from the key. With no current
   row, the target decides what Enter does. See DropList::pick.
 - Escape closes the list and takes the key.
