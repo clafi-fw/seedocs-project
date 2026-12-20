@@ -48,6 +48,13 @@ blank written between the gap and the word is a break of its own, and the word w
 TextLayout::setBreakWidth - measure the gap as it is drawn, so a hint repeating a cell's lines puts
 the words where the cell has them. Measured at no stated width, the gap is its minWidth.
 
+## LineMove
+
+The baseline identifies the original line in its paragraph. The offset moves the line to
+its drawn position. When lines collapse, each starts after the preceding line's full
+advance, including trailing spaces. A line starting beyond the right edge is hidden.
+Drawing, range rectangles and link hits use the same positions.
+
 ## LineFade
 
 **Joined text keeps 60% of its original opacity**, even when it fits before the right edge.
@@ -570,6 +577,13 @@ fit and fade. `width` keeps them, and is what the paragraph measures.
 format characters, combining marks, the right-to-left blocks, the scripts that reorder or stack,
 surrogates and everything past the basic plane. A refusal costs the paragraph its cells and
 nothing more, so the list errs toward refusing.
+
+## TextLayout isRangeFullyVisible
+
+Use `isRangeFullyVisible(range)` to check a match before suppressing an overflow tooltip.
+Positions refer to the plain text. A glyph outside the box, in a hidden paragraph, in the
+edge fade or joined from a later line makes the result false. Other lines can be trimmed.
+Empty ranges, ranges outside the text and ranges containing only line breaks return false.
 
 ## TextLayout rangeRects
 

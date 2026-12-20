@@ -13,7 +13,15 @@ The words that do not fit above a declaration.
 
 A local and a member, or a parameter and a field, look alike on a line and get no kind of their own.
 
-**Plain is the run between tokens**, so a line holds only the tokens that show.
+The default token stream leaves ordinary identifiers and whitespace between tokens.
+
+## TokenMode
+
+`lexLine`, `visitTokenLines` and `visitTokens` take an optional final argument.
+`Highlighting` is the default. `WithIdentifiers` also emits ordinary identifiers as
+`TokenKind::Plain`. An escaped Pascal name includes the leading `&` in its range, so
+`&begin` remains distinct from the keyword `begin`. The mode leaves the ranges and
+kinds of highlighted tokens unchanged.
 
 ## visitTokenLines
 

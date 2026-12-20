@@ -42,13 +42,8 @@ arrive as two runs, so a superscript can sit beside a subscript of the same size
 
 ## FadeTextRenderer
 
-The IDWriteTextRenderer a DirectWrite layout is drawn through. It fades the lines that run past the
-edge and draws the collapse - see LineMove.
-
-## LineMove
-
-**A collapse lifts the lines below the last one that fits** onto that line's baseline. Each starts
-where the one before it ends, and a line that would start past the box's right edge is hidden.
+DirectWrite passes each glyph run and inline object to this renderer. It uses the line offsets
+and fades supplied by TextLayout.
 
 ## Direct2DBackend
 
