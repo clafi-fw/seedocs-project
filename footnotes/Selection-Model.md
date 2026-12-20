@@ -30,6 +30,12 @@ reads it through Control hold - the set a drag from one of its items carries, in
 stand, and the held look of a grid's row. A page holding a Multi StackView over several grids is
 one selection over all of them, and CanSelectItemEvent on the page says which items it lets in.
 
+## StackView SelectionChangeEvent
+
+**Read the selected items from event.control.selection().** An onSelectionChange handler receives
+a StackView::SelectionChangeEvent when the set of selected items changes. Moving the current item
+alone leaves the selection unchanged.
+
 ## StackView setSelection
 
 **The selection becomes the items CanSelectItemEvent lets in**, and the rest are dropped without

@@ -185,8 +185,8 @@ picked in one go. It grays with the face, and drops nothing where no history ans
 
 `box.selectionEndpoints()` returns a `TextSelection` with the bounded `range` and `caret`.
 Use `anchor()` for the opposite end and `caretAtStart()` for the direction. A placed caret
-with no selection is at the start of its range. Before placement the caret is zero and
-the empty range is at the text end. Select-all ends at the current text length.
+with no selection is at the start of its range. Before placement the caret and the
+empty range both start at zero. Select-all ends at the current text length.
 
 ## TextBox history
 
@@ -262,16 +262,17 @@ refusal and leaves the text, selection and undo history intact.
 
 ## SuggestionPrompt
 
-**The prompt asks for matches when an edit leaves the caret at the end.** Return the rows
-and an optional current row from `suggestions`. The request is `SuggestionRequest::Typed`
-for an edit and `All` for Down with the list closed or a call to `dropSuggestions()`.
+**Return PromptSuggestions from suggestions.** Fill items with the available choices. Set
+highlightedIndex to highlight one as the list opens. An edit that leaves the caret at the end
+requests SuggestionRequest::Typed. Down with the list closed and a call to dropSuggestions()
+both request SuggestionRequest::All.
 
 **The prompt owns the list.** It hides the list on loss of focus and lets the list handle
 keys first. Down with no matches passes to the host unless `consumeEmptyDown()` returns true.
 Override `suggestionAnchor()` to place the list under another control.
 
 **A choice replaces the whole value in one undo step.** Return the replacement from
-`suggestionValue(line)`, or `std::nullopt` to leave the value alone.
+`suggestionValue(itemIndex)`, or `std::nullopt` to leave the value alone.
 
 ## InPlaceEditForm
 
@@ -316,6 +317,14 @@ is** - TextBox::caretLineColumn.
 **Reading the current position can trigger layout.** `TextBox::bindCaretReadout` passes the
 formatted line and column to a callback on each caret move. Pass `InitialCaretReadout::Current`
 to read the position when connecting.
+
+## TextBox SelectionChangeEvent
+
+**The selected range has changed.** A `box.onSelectionChange` handler reads the new range from
+`event.sender().selection()` and the selected text from `event.sender().selectedPlainText()`.
+Clearing a selection raises the event. Moving a bare caret or swapping the anchor and caret of
+the same range leaves the selection unchanged. An edit that changes the selection raises
+`TextBox::SelectionChangeEvent` before `TextEditEvent`.
 
 ## TextEditEvent
 
@@ -431,18 +440,17 @@ Pass the active result for Next and Previous, or null when there is no page. The
 argument is the control to focus on End. The box uses it only for this request, so the owner can
 supply the current page after a tab switch. The owner handles Pick.
 
-## SearchBox listKeptBy
+## SearchBox listKeepOpenModifiers
 
-A line picked with these modifiers held raises Pick as any pick does, and the list stays up on
-that line for the next one. Set to Alt, it lets Alt+Enter open line after line in tabs behind the
-one shown.
+**Hold all configured modifiers to keep the list open after a pick.** For example, set Alt to
+let the user open several results in background tabs with Alt+Enter. Each pick still raises
+SearchRequest::Pick.
 
 ## SearchBox listDismissal
 
-`DropListDismissal::OnPick` closes the list on Previous or Next and before an ordinary pick.
-Use `ByOwner` for search results that stay open as the user types or steps through hits.
-Read the highlighted row with currentListLine and move it with selectListLine. The owner calls
-hideList when the user opens a hit.
+**Choose who closes the list.** DropListDismissal::OnPick closes it on Previous or Next and
+before an ordinary pick. Use DropListDismissal::ByOwner to keep results open while the user
+types or steps through matches. The owner calls hideList when the user opens a result.
 
 ## SearchBox setResult
 
@@ -455,16 +463,18 @@ only part of the search. With no selected match, the box then shows `7 on page` 
 
 ## SearchBox showList
 
-The list is a DropList, and the caret stays in the box. While the list is up:
+**The caret stays in the box.** Pass DropListItems and an optional zero-based index to showList.
+Read the highlighted index with highlightedListIndex and change it with highlightListItem.
 
-- Up, Down and the page keys walk it. Down enters at the first line; Up on the first line leaves
-  no line current and hands the keys back to the text.
-- Enter on the current line, or a mouse click on any line, raises Pick with the modifiers held.
-- Enter with no line current raises Next. The default listDismissal also hides the list.
-- Escape, Tab and the focus leaving the box hide it.
+- Down highlights the first item. Up on the first item clears the highlight.
+- Enter on the highlighted item or a click on any item raises SearchRequest::Pick.
+  SearchEvent::itemIndex identifies the chosen item.
+- Enter with no highlight raises Next. Shift+Enter raises Previous.
+- Escape, Tab and loss of focus hide the list.
 
-An empty set of lines hides the list. Once it is hidden, Down raises Search, so that the owner can
-list again. listPlacement says where it drops.
+**Hiding the list keeps its items.** Check listShown for visibility and hasListItems for
+content. If the hidden list still has items, Down raises Search so the owner can show it again.
+Passing an empty list to showList clears the items and hides the list.
 
 ## ScrollBars::Auto
 
@@ -531,31 +541,24 @@ nothing jumps as it opens. `textRect` is in the coordinates of the form the cont
 
 ## SuggestionList
 
-What goes with what is typed, listed under an in-place editor - what a combo box shows over its
-editor. A Suggester answers the lines for the typed text, and what a picked line puts in the box;
-EditTarget::suggester names one, or EditTarget::suggestions holds items the editor lists itself. A
-read-only editor lists none.
+**Choose a source for the suggestions.** Set EditTarget::suggestionProvider to an
+EditSuggestionProvider or supply a fixed list in EditTarget::suggestions. The provider takes
+precedence. Read-only editors show no suggestions.
 
-**The caret stays in the box.** The list is a DropList on the box, as tall as the screen allows.
+**The caret stays in the box.** The list opens with no highlight. Moving through the items
+leaves the typed text intact. For a fixed list, the editor compares each typedName with the
+trimmed prefix, ignoring case. Items with empty text show their placeholders.
 
-**Items list what the sink would take.** A row matches by typedName against the trimmed text,
-ignoring case, as a combo box looks up a typed value. A row shows the item's text, or its
-placeholder muted - never what a face adds.
+- An edit filters the suggestions. Empty input or an empty result hides the list.
+- F4 or Alt+Down requests all items by passing empty text to suggest.
+- Down highlights the first item. Up on the first item clears the highlight. Page Up and Page
+  Down move a page at a time.
+- Enter with no highlight submits the typed text. Escape closes the list and keeps the edit.
+  A second Escape cancels the edit.
 
-- The list appears on the first edit, never on open, and hides when nothing matches or the text
-  is empty.
-- F4 or Alt+Down list everything - the suggester is asked for an empty text. The next edit filters
-  again.
-- Down enters at the first row, Up from the first row goes back to the box, and Down on the last
-  row stays. Page Up and Page Down move through the suggestions a page at a time.
-- Return on the current row, or a mouse click on any row, puts what the suggester answers in the
-  box and offers it. A refusal shows under the box, with the list already down.
-- A suggester whose pickAccepts says no keeps the edit going from what it put in the box, as a
-  folder picked from a path is walked into, and the list follows that edit as any other.
-- Escape hides the list and keeps the edit. The next Escape cancels it.
-
-**The list opens with no current row.** Return then offers the typed text. Moving through
-the rows leaves that text in the box until the user picks a suggestion.
+**A pick inserts replacementText(itemIndex).** By default, the editor hides the list and
+submits the replacement for validation. Return false from submitOnPick to continue editing.
+For example, a folder provider can append a separator and suggest subfolders of that path.
 
 ## WithInPlaceEdit editorSuggestions
 
@@ -584,50 +587,52 @@ a key already handled.
   restores focus to the target before the move.
 
 **Handle a special key before passing it on.** For example, a CodeBox uses Tab to take a
-completion. The target can also call moveCurrent, moveCurrentByPage or pickCurrent directly.
+completion. To handle navigation directly, use moveHighlight, moveHighlightByPage and
+pickHighlightedItem.
 
 ## DropList show
 
-BottomLeft drops the list from the anchor's left edge, BottomRight from its right edge. The list is
-at least as wide as the anchor and DropListOptions::minWidth. An empty set of lines hides it.
+**Pass the items and an optional highlighted index.** An empty list clears the items and hides
+the popup. BottomLeft aligns the list to the anchor's left edge and BottomRight to its right.
+The list is at least as wide as both the anchor and DropListOptions::minWidth.
 
-**The list follows its anchor**, a control or a rect:
+- A control anchor must be the target or contain it. Otherwise show throws std::logic_error.
+  The list follows the anchor as it moves and resizes.
+- A rectangle uses coordinates in the target's form and moves with the target. A CodeBox uses
+  this overload to place the list beside the caret.
 
-- **A control** is followed as it moves and grows. It must hold the target or be it - show throws
-  std::logic_error otherwise - so it lives as long as the list does.
-- **A rect** is in the target's form and moves with the target - the way to drop under a spot
-  inside it, such as the caret a CodeBox's list drops under.
-
-**Pass a box as a control, not as its rect.** A rect would move with the box's field, and a field
-narrowed by a count coming up would pull the list's right edge in.
+**Use setPlacementCallback to track placement.** The callback runs after each layout pass.
+Read isAboveAnchor to find out which side of the anchor the list occupies.
 
 ## DropList pick
 
-With the default dismissal, a pick hides the list before the owner hears it. Holding every
-modifier in DropListOptions::keptBy keeps the current line visible for another pick.
-With `DropListDismissal::ByOwner`, every pick goes to the owner with the list still open.
+**The handler receives a DropListPick.** Its itemIndex is zero-based. With the default
+dismissal, the list closes before the handler runs unless the user holds every modifier in
+a nonempty keepOpenModifiers. With DropListDismissal::ByOwner, the owner closes the list.
 
-## DropListLine
+## DropListItem
 
-- **A flex space** in the text spans the list's width, so a word after it sits at the right edge.
-- **The tooltip** shows beside the list while the line is current, at its row's height - to the
-  right, or off the left edge where the right has no room, never over the rows.
-- **A divider** parts the line from the lines after. The keys pass over it, and the shownLines cap
-  makes room for it.
+- A flex space in the text pushes the following text to the right edge.
+- The tooltip appears beside the highlighted row, on the left if the right has too little room.
+- Set dividerBelow to separate groups of items. A divider takes space within the height limit
+  and has no item index.
 
 ## DropListOptions
 
-Stated once, when the list is built.
+**Set the options when constructing the list.**
 
-- `shownLines` counts rows at the height they measure, which their text and padding set.
-- `UpFromFirst::Stays` suits a list the keys stay in, as a CodeBox's does. `Leaves` hands the keys
-  back to the target's text, as a SearchBox's and an in-place editor's lists do.
+- maxVisibleRows limits the height using the measured row height, spacing and dividers.
+  Set it to zero to let the available screen space determine the limit.
+- UpFromFirst::KeepHighlight leaves the first item highlighted on Up. With no highlight,
+  Up starts at the last item.
+- UpFromFirst::ClearHighlight clears the highlight on Up from the first item. Another Up
+  leaves the highlight empty.
 
-## HexSelectionSetEvent
+## HexView SelectionChangeEvent
 
-**Read the selection from the view.** Use HexView::selection for the range and anchorOffset
-and caretOffset for its direction. Subscribe with onSelectionSet to update a status line after
-a key press, a click, a drag, Select All, setSelection, setCaretOffset or setBytes.
+**Read the selection from event.sender().** Use HexView::selection for the range and anchorOffset
+and caretOffset for its direction. An onSelectionChange handler receives a
+HexView::SelectionChangeEvent even when the view sets the same endpoints again.
 
 ## HexView
 

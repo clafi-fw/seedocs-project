@@ -19,7 +19,7 @@ takes nothing from it.
 
 A declaration whose comment carries no reference takes the section headed by its name in its
 folder's note. A member's heading is its owner and its name, one space apart -
-`## SearchBox listKeptBy` - so one heading reaches one declaration. A constructor takes no section
+`## SearchBox listKeepOpenModifiers` - so one heading reaches one declaration. A constructor takes no section
 by name, since its name heads its type's. Two headings whose slugs match collide, and a reference
 reaches only the first.
 
