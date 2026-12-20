@@ -7,10 +7,48 @@ The words that do not fit above a declaration.
 A standalone button accepts `ButtonViewMode` and exposes `setViewMode`, `setIconSize` and
 `setIndicatorPlacement`.
 
-`bindChoice` connects selection and activation. Its default refresh policy leaves updates to
-the caller. Choose `ChoiceRefresh::Self` for a toggle or `ChoiceRefresh::Siblings` for a group.
-`RadioButton::bindChoice` refreshes the group and skips a repeated choice by default.
-Use `bindChoiceState` for a button whose selection is read independently of activation.
+Use `bindChoiceState` to read selection independently of activation. See StatePropagation
+for the order of state listeners.
+
+## ButtonBase bindChoice
+
+**The first callback reads the selection and the second applies the choice.** The second callback
+can take a `ClickEventBase&`. Use ChoiceBindingOptions to control activation and refresh.
+
+## ChoiceBindingOptions
+
+**The binding checks `enabled` when reading state and again on activation.** The predicate is
+optional. Set `pickOnContextClick` to include mouse context clicks. A keyboard context request
+leaves the choice alone.
+
+`ButtonBase::bindChoice` calls the callback for a selected choice by default. Set `repeat` to
+`RepeatChoice::Skip` to ignore a repeated choice. `RadioButton::bindChoice` skips it by default.
+
+## ChoiceRefresh
+
+- `Manual` leaves updates to the caller. This is the default for `ButtonBase::bindChoice`.
+- `Self` refreshes only the button.
+- `SelfAndSiblings` refreshes every child of the button's parent, including the button itself.
+  `RadioButton::bindChoice` uses this setting.
+
+## StatePropagation
+
+**This setting applies to listeners on the same control.** `Continue` lets later state listeners
+run. `Stop` skips them. A control with its own state listeners ends the query before it reaches
+the parent in either case.
+
+## CheckBox
+
+**Use `CheckBox` with `bindChoice` when the value belongs to the application.** For a value held
+by the control, see StatefulCheckBox.
+
+`leftAlignedChoicePadding(group)` returns the vertical padding of a list item with zero
+horizontal padding. It applies to both check boxes and radio buttons.
+
+## StatefulCheckBox
+
+**The initial value is `Checked::No` unless you pass `Checked::Yes`.** Read it with `checked()`
+and change it with `setChecked()`.
 
 ## ButtonSurface
 

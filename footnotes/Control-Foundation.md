@@ -197,7 +197,7 @@ rather than through a constructor.
 **An event costs a control no storage until it is connected.**
 
 `bindEnabled` reads the enabled flag from a predicate. During construction use
-`Control::enabledWhen`. Pass `ChoiceState::Stop` to skip later state listeners on the control.
+`Control::enabledWhen`. Pass `StatePropagation::Stop` to skip later state listeners on the control.
 The selection and other state flags stay as they were.
 
 ## Control animate
