@@ -398,17 +398,18 @@ declaring owner and any other groups that require the style.
 
 **The copy keeps the palette and the selected styles in document order.** Pass
 `elements.themeRequirements()` to select the required styles or `elements.styleNames()` for
-all bound styles. The copy includes each style reached through `base` or `standsOn` once.
+all bound styles. The copy includes each style reached through `baseStyle` or `backgroundStyle` once.
 Empty names, missing references and repeated visits add nothing.
 
 ## ControlStyle in a file
 
-A style is a section of the `Styles` list, whole: `Name`, then `Base`, `StandsOn` and `Seed`
-where stated, its own `Rules`, its `Dropped` selectors, and a `Metrics` block holding the sizes it
-states and nothing else - a size left out is left to the chain. A pair is two numbers a space
-apart, across then down (`Padding=8 4`), a border its weight's name (`Border=Thin`). A list in a
-file is the whole list, so a theme states every style it has, and a style a file leaves out is one
-the theme lacks.
+Each section in the `Styles` list names a style with `Name`. The file uses `Base` for
+`baseStyle`, `StandsOn` for `backgroundStyle`, `Seed` for `seedPigment` and `Dropped`
+for `ruleExclusions`. The `Rules` list contains the style's own rules.
+
+The `Metrics` block stores only explicit sizes. The style inherits omitted sizes.
+Write horizontal and vertical values in that order, as in `Padding=8 4`, and use a
+weight name for a border, as in `Border=Thin`. The file contains the full style list.
 
 ## WindowApplicationBase themes
 

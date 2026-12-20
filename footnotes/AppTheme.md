@@ -94,26 +94,18 @@ none.
 
 ## ControlStyle
 
-**The color rules and the sizes one element wears, named, standing over its base's.** A theme
-holds one for every element its controls wear, and as many more as it likes: a base the styles
-of a kind stand over, or an application's own.
+A style defines color rules and layout metrics for a named element.
 
-- `name` - what a control's handle is matched against, and what a file states the style under.
-- `base` - the style whose rules and sizes this one takes first, by name. Empty for a style
-  standing over none. In Themes, the element's parent is its base. Dropping an element on
-  another element changes its base. Dropping it on Elements makes it a root.
-- `standsOn` - what the element is painted on, for the editor's preview. Empty for a window root,
-  which stands on the bare color of the mode.
-- `seed` - the pigment the surface starts its hue from, where the hue of what it stands on is not
-  wanted: the callouts and the found-text band. A rule naming a hue overrides the seed.
-- `rules` - its own, applied over the base's as ThemeStyles resolvedRules says.
-- `dropped` - the selectors of inherited rules it leaves out: a rule of any style up its chain
-  whose inputs, and-inputs and channel match one of them is not applied to this style.
-- `metrics` - the sizes it states, each over the base's - see ThemeStyles resolvedMetrics.
-
-**One chain carries both.** A control takes its paint rules and its layout sizes from the same
-style chain. A dropdown is a window with the surface of a section. Its Dropdown style inherits
-from Any Window and states the surface rule for a section.
+- `name` identifies the style in the theme and in the application.
+- `baseStyle` names the style that supplies inherited rules and sizes. An empty name
+  makes this style a root. In Themes, drag an element onto another to change its base.
+- `backgroundStyle` names the surface behind the element in the preview. An empty name
+  selects the mode's bare color.
+- `seedPigment` sets the initial surface hue. A rule can override that hue.
+- `rules` holds the style's own rules.
+- `ruleExclusions` holds selectors for inherited rules to omit. Each selector matches
+  the output channel and both input sets.
+- `metrics` overrides individual sizes inherited from the base.
 
 ## RuleSelector
 
@@ -122,29 +114,23 @@ with one selector are two steps on the same channel under the same conditions.
 
 ## ThemeStyles
 
-**The styles a theme states, found by name.** `of` answers a style or nullptr; `add` appends one,
-replacing a style of the same name; `chainOf` walks a style's bases up, stopping at a name the
-theme lacks or has walked already; `resolvedRules` is what the paint path applies, and
-`resolvedMetrics` what the layout reads.
+`styles.find(name)` returns a pointer to the named style or `nullptr`.
+`styles.add(style)` replaces any style of the same name and appends the new style.
 
-`styles.chainOf(name)` follows `base`. `styles.backgroundChainOf(name)` follows `standsOn`.
+`styles.inheritanceChain(name)` follows `baseStyle` to resolve rules and sizes.
+`styles.backgroundChain(name)` follows `backgroundStyle` to build the preview.
 Both start at the named style and stop before a missing or repeated style. Apply the
 background chain in reverse order to paint the lowest background first.
 
 ## ThemeStyles resolvedRules
 
-**A base's rules apply first, and a style's own adjust what they left** - within each channel, in
-two groups: the chain's resting rules, root first, then its state rules, root first. A surface is
-established before a state modifies it, so a style's own resting rule lands before a base's Hot,
-and a style's own Hot lands after a base's. A rule a style further down the chain has dropped is
-left out.
+Resting rules apply first, then state rules. Both groups start at the root and end at
+the named style. A derived style can exclude a base rule by adding a matching selector
+to `ruleExclusions`.
 
-Baked, the list stands flat: PaintEvent applies a control's own rules and then the one list its
-element resolved to.
-
-`ThemeStyles::dropLevel(chain, level, rule)` returns the first level whose selector drops
-the rule. The search starts with the requested style at zero and stops before the rule's own
-level. An empty optional means the rule applies.
+`ThemeStyles::ruleExclusionLevel(chain, ruleLevel, rule)` returns the index of the
+first style that excludes the rule. The search starts with the requested style at zero
+and stops before the style that defines the rule. An empty optional means the rule applies.
 
 ## ThemeStyles resolvedMetrics
 
