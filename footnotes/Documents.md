@@ -314,7 +314,7 @@ if its contents can exceed the available space.
 
 **The application can add tabs.** Derive a panel and return it from
 DocumentsBrowserBase::createDocumentPropertiesPanel. Add each page to pageControl() and its
-tab to strip(). Use generalPage() to append controls to General in readProperties.
+tab to tabStrip(). Use generalPage() to append controls to General in readProperties.
 
 **Use readProperties to fill the controls.** Return false to cancel opening. Use the owner
 control to report a read error.

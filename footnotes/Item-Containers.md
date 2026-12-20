@@ -293,13 +293,23 @@ deleted after.
 
 ## PageSizing
 
-- `CurrentPage` - hidden pages are never measured.
-- `WidestPage` - the largest page in both extents, so turning to another page does not resize what
-  holds the page control. The application menu is as big as its largest page.
+`CurrentPage` measures only the visible page. `AllPages` uses the maximum width and maximum
+height across all pages. A wide page and a tall page can each determine one dimension.
 
-**Under WidestPage the hidden pages are measured once**, and again when a page is added or removed
-or the form's scale changes. A hidden page that grows on its own at the same scale keeps the size
-it was measured at.
+With `AllPages`, the control measures hidden pages once and repeats the measurement when a page
+is added or removed, the scale changes or the text engine's layout generation changes.
+If a hidden page grows on its own, the control keeps the cached size until it measures the
+page again.
+
+## TabPlacement
+
+`TabbedBox` places its strip on the left by default. Pass `TabPlacement::Top` or
+`TabPlacement::Bottom` to put it above or below the page. A standalone `TabStrip` defaults to
+`TabPlacement::Top` and supports all four edges, including `TabPlacement::Right`.
+
+Use `tabStrip()` to access the strip. `TabStripPadding` and `TabStripSpacing` override the
+defaults for its view mode. Call `addTabFor(page, caption)` or pass `TabPageBinding{ page }` to
+`addTab()` to show that page when the tab is selected.
 
 ## Tab
 
@@ -326,9 +336,6 @@ inner edge, where the page starts, and a padding there would lift the line off t
 **The strip lays the outer padding out itself**: `padding()` is the stated value, while
 `scaledPadding()` is the layout's, zero across a Tab strip. The paint, the hit test and the tab
 line all find the inner edge.
-
-On a TabbedBox, StripPadding and StripSpacing replace the padding and spacing the box gives its
-strip for each mode.
 
 ## ScrollBox::isChildHeightGiven
 
