@@ -17,7 +17,7 @@ its `connectTo`. OnEvent and Events derive from it, and so may a thin named subc
 
 **The parameter type chooses the event**, so one property type connects any event on any emitter:
 
-    OnEvent{ [](ComboBoxChangeEvent& event) { ... } }
+    OnEvent{ [](ComboBox::SelectionChangeEvent& event) { ... } }
     OnEvent{ [this](ChangeEvent& event) { ... } }
     makeOnEvent(this, &Page::stateWanted)      // parameter read off the method
 

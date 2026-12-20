@@ -34,6 +34,23 @@ otherwise cut a face that grew.
 area. Its window then grows by the horizontal bar, so ten rows still show ten rows. A side too short
 for the list cuts the window as well, and the vertical bar comes up - see ScrollBars::Auto.
 
+**The initial selection is optional.** Pass `SelectedItemIndex{ 0 }` to select the first item.
+Without a selection, `selectedItemIndex()` returns `std::nullopt` and `selectedItem()` returns
+`nullptr`. Call `setSelectedItemIndex(index)` with a zero-based index.
+
+**The editor matches plain text.** `textWithoutInlineObjects(text)` removes inline object
+markers. `itemInputText(item)` uses the item's text, falling back to its placeholder when
+removing the markers leaves no characters.
+
+## ComboBox SelectionChangeEvent
+
+**The selected item index changed.** In an `onSelectionChange` handler, read the selection with
+`event.comboBox().selectedItemIndex()` or `event.comboBox().selectedItem()`. Setting the same
+index again or previewing an item leaves the selection unchanged.
+
+Choosing a dropdown item raises `onPick` even when the item was already selected. If the choice
+changes the selection, `ComboBox::SelectionChangeEvent` comes before `ComboBoxPickEvent`.
+
 ## EditableDropdown
 
 **Set the initial text through box().** Its TextEditEvent reports changes made by typing and
@@ -546,8 +563,8 @@ EditSuggestionProvider or supply a fixed list in EditTarget::suggestions. The pr
 precedence. Read-only editors show no suggestions.
 
 **The caret stays in the box.** The list opens with no highlight. Moving through the items
-leaves the typed text intact. For a fixed list, the editor compares each typedName with the
-trimmed prefix, ignoring case. Items with empty text show their placeholders.
+leaves the typed text intact. For a fixed list, the editor compares the trimmed prefix with
+`itemInputText(item)`, ignoring case. Items with empty text show their placeholders.
 
 - An edit filters the suggestions. Empty input or an empty result hides the list.
 - F4 or Alt+Down requests all items by passing empty text to suggest.

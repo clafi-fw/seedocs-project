@@ -92,7 +92,7 @@ menu opens, so every option is read where it lives.
 
 **The bar is always shown**, so a section opening or closing moves nothing across the page.
 
-- **Theme** - a ThemePick and a button for each color mode setting. A theme
+- **Theme** - a ThemePicker and a button for each color mode setting. A theme
   tried on goes when the menu closes.
 - **Scale** - a ScaleSlider, a percent per unit, writing AppContext::scale, and every window takes
   it. The readout after the slot shows the percent that was taken.
@@ -119,15 +119,15 @@ page to the constructor to register links to the available controls.
 **Clearing Max frame rate selects Auto.** The field shows the playback display's refresh rate.
 Enter a rate from 1 to 2000 FPS to keep a fixed cap when the playback display changes.
 
-## ThemePick
+## ThemePicker
 
-A ComboBox of the themes an application can wear, each item a picture of its theme beside the
-name. A lane of the list takes up to ten themes.
+The Settings combo box lists each theme with its name and icon. A lane holds up to ten themes.
+Read the selected path with `selectedThemePath()`. Call `setSelectedThemePath(path)` to select
+a theme in the list. An unknown path selects the default theme.
 
-**Looking tries a theme on, picking states it.** A theme the pointer or the keys reach is worn,
-and nothing is written. The list closing on another theme writes that one to the config; closing on
-the one it opened on puts the stated theme back on. The items are rebuilt when a theme folder
-changes.
+**Moving through the list previews each theme.** Closing the list on another theme saves its
+path. Closing it on the original theme restores that theme. The picker rebuilds the list when
+a theme folder changes.
 
 ## ScaleSlider
 
@@ -457,7 +457,7 @@ files in `Themes` beside the executable and in `Themes` inside the application's
 With `usePublisherThemes`, the manager also serves as the DocumentsFolder for the publisher's
 shared themes. `userThemes()` on the manager lists the publisher folder's files.
 
-ThemePick and themeByPath use these Settings paths.
+ThemePicker and themeByPath use these Settings paths.
 
 - `App/Default` selects the declared default. `App/<name>` selects an additional theme.
 - `AppExecutable/<stem>` selects a file in `Themes` beside the executable.
@@ -480,7 +480,7 @@ Checks a theme against the publisher filter. See ThemesOffered.
 ## ThemesManager offersTheme
 
 Checks that the file is readable and applies the publisher filter for the `User` root.
-ThemePick and themeByPath use this check.
+ThemePicker and themeByPath use this check.
 
 ## ThemesManager statedTheme
 
