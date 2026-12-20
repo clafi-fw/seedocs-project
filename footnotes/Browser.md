@@ -2,28 +2,44 @@
 
 The words that do not fit above a declaration.
 
-## FetchState
+## ChildPageState
 
-- `Unfetched` - the state a page is built in. Its sub-items are only those walked into on the way
-  somewhere.
-- `HasChildren` - the page is a list, even while empty. A fetch naming nothing keeps the mark, and
-  the crumb drops a list reading "No items".
-- `Fetched` - the sub-items are the whole set.
+- `Unknown` is the initial state. The breadcrumb shows a menu if the page already
+  has children, for example after a tab has opened a descendant by path.
+- `Expandable` shows a menu even for an empty list. A folder can display “No items”
+  now and list newly added files the next time it opens.
+- `Cached` means the list is complete. The browser reuses it until the page is refreshed.
+  An empty cached list has no menu.
 
-## SelectBrowserDataEvent
+## PageData
 
-**The initiator is what was pressed** - a crumb, or a line of its list. A question the browser puts
-before moving, such as one about unsaved work, drops under it.
+`findChild(name)` looks for an existing direct child. `appendChild(name, initialize)`
+always creates a child. `appendChildPath(path, initialize)` creates a page for every
+segment of a relative path.
 
-## GetPageIconSizeEvent
+`findOrCreatePath(path, initialize)` expects the first segment to match the current
+page's name. It returns `nullptr` on a mismatch. Otherwise it follows existing children
+and creates only missing segments. The initializer runs once per new page.
+`BrowserControl::findOrCreatePageData(path)` first asks for the canonical path and
+starts the lookup at the home page.
 
-**A zero size means no icon**, and closes the slot.
+`depth()` counts links to the root. `topLevelPage()` returns the first page below
+the root, or the root itself when called on it.
 
-Only the root crumb asks, as it is given its page. A line of a crumb's list sizes its own slot
-and asks only for the paint.
+`moveChildTo(child, index)` reorders the owning pointers. A tab keeps the same page
+address. `pruneChildrenFrom(index, keepPage)` checks only direct children at or after
+the index and keeps them in order. Removing a child removes its whole subtree.
 
-The view mode comes from BrowserControl::rootCrumbViewMode - `LeftIcon` beside the title, or
-`IconOnly` with the title as the tooltip.
+## NavigateToPageEvent
+
+The initiator is the breadcrumb or menu item the user selected. The browser can anchor
+a prompt about unsaved work to that control before navigating.
+
+## GetRootCrumbIconEvent
+
+Only the root breadcrumb requests an icon size and view mode. A zero size hides the icon.
+`BrowserControl::rootCrumbViewMode` supplies `LeftIcon` for an icon beside the title or
+`IconOnly` for an icon with the title in a tooltip. Menu items set their own icon sizes.
 
 ## CanRenamePageEvent
 
@@ -35,10 +51,11 @@ answer is never kept. A page without a yes has no editor.
 **The name and the answer travel in the accept event.** To refuse, call AcceptEditEvent::refuse
 with the reason. The editor stays open with the reason over it and the value still in it.
 
-## FetchSubItemsEvent
+## RequestChildPagesEvent
 
-**Raised each time a crumb's list opens.** The crumb shows what the handler leaves in
-PageData::items. Whether to fetch again is the handler's call, recorded in PageData::fetchState.
+The breadcrumb raises this event before opening its menu. The browser checks
+`PageData::childPageState` and loads the children unless the list is cached.
+The menu reads `PageData::children` after the handler returns.
 
 ## CrumbHit
 
@@ -47,7 +64,9 @@ control with the page bound to it, including for a hit on the dropdown arrow. An
 hidden crumb, bare bar space and a hit outside the bar all give two null pointers. The bar
 reuses controls, so resolve the hit again after navigation.
 
-## BreadCrumbBar
+## BreadcrumbBar
+
+`setPagePath(page)` reuses existing breadcrumbs. Pass `nullptr` to clear the bar.
 
 **The root and current page stay visible.** On narrow bars the middle of the path folds
 into the root menu. The bar takes any remaining shortfall from the widest visible crumbs.
@@ -183,14 +202,27 @@ id with the config's extension.
 **Tab files are saved with the application config**, and files no entry names are removed then.
 Closing a tab changes nothing on disk until that save.
 
+## BrowserControl loadChildPages
+
+In `initializePageData`, set `page.childPageState` to `ChildPageState::Expandable` if
+the page should offer a menu before any children are known.
+
+In `loadChildPages`, call `ensureChildPage(parent, name)` for every child in menu order.
+An existing child keeps its address. If two sources list the same name, the first
+occurrence determines its position. The browser removes missing children unless a tab
+still uses the child or a descendant.
+
+Leave a directory expandable to read it each time the menu opens. For a stable list,
+set `page.childPageState` to `ChildPageState::Cached` after loading it.
+
 ## BrowserControl
 
 **Select Browser for an application with its own pages.** List `Browser` in
 `<target>.bricks.txt` and import `ClaFi.Browser`. The DocumentPages brick includes Browser.
 
-Use `refreshPageData(page)` in a derived browser to clear the title, reset the fetch state
-to `Unfetched` and call `initPageData`. Use `refreshPageSubtree(page)` to do this for the
-page and its existing descendants, parent first. Tabs and history keep their page pointers.
+Use `refreshPageData(page)` to clear the title, set the child page state to `Unknown`
+and call `initializePageData`. Use `refreshPageSubtree(page)` to do this for the page
+and its existing descendants, parent first. Tabs and history keep their page pointers.
 
 `openUrl(url, target)` follows the address in the selected tab for `OpenTarget::Current`.
 `CurrentLater` posts the navigation so the input handler finishes first. `Background` opens
