@@ -56,6 +56,16 @@ index again or previewing an item leaves the selection unchanged.
 Choosing a dropdown item raises `onPick` even when the item was already selected. If the choice
 changes the selection, `ComboBox::SelectionChangeEvent` comes before `ComboBoxPickEvent`.
 
+## ComboBox ItemPreviewEvent
+
+**Use `onItemPreview` to show the effect of a dropdown choice.** `event.item()` is the text item,
+`event.itemIndex()` is its zero-based index and `event.comboBox()` is the box. Moving the
+pointer or the current row can trigger a preview without changing the selection.
+
+Opening the dropdown can also trigger a preview of the initially selected row after the delay.
+When the dropdown closes, the box previews the selected item again if the last preview
+showed a different item. With no selection there is no item to restore.
+
 ## EditableDropdown
 
 **Set the initial text through box().** Its TextEditEvent reports changes made by typing and

@@ -236,22 +236,24 @@ its host.
 along the lanes and stands past the whole of the item before it across them. Hidden items are not
 read.
 
-## PreviewMode
+## ItemPreviewMode
 
-- `Focus` - the current item, whatever moved it. A pointer crossing the stack previews nothing.
-- `Hover` - the item under the pointer, and the current item whenever it moves. Leaving the stack
-  returns the preview to the current item.
+**Both modes follow the current item.** A click, a key press or a call to `setCurrentItem()`
+can change it. Set the mode when creating the stack or call `setItemPreviewMode()`.
 
-**Focus is the default**: a pointer passing over a list has not asked for a preview.
+- `CurrentItem` is the default. Moving the pointer alone leaves the preview unchanged.
+- `CurrentOrHoveredItem` also previews the item under the pointer. Crossing a gap keeps the
+  preview in place. Leaving the stack returns to the current item if there is one.
 
-## PreviewEvent
+## StackViewBase ItemPreviewEvent
 
-**A look, not a pick.** The event lets a container show something about the item being looked at
-before the user commits - the theme browser wears the theme of the tile in question. PreviewMode
-says which item that is.
+**Use `onItemPreview` to show an item before the user chooses it.** `event.itemsView` is the
+stack and `event.item` is the control to preview. The event leaves the selection unchanged.
 
-**Raised once the item settles**, a moment after it is reached. A held key or a pointer sweeping
-the stack raises one preview, for the item it stops on.
+`previewTarget()` returns the target as soon as it changes. The stack waits 110 ms before
+raising the event. A different target restarts the delay. While the form is scrolling, the
+stack waits another 110 ms at each tick. Removing the target cancels the pending preview
+and makes `previewTarget()` return `nullptr`.
 
 ## LaneSizing
 
