@@ -519,7 +519,7 @@ Read the highlighted index with highlightedListIndex and change it with highligh
 - Enter with no highlight raises `NextMatch`. Shift+Enter raises `PreviousMatch`.
 - Escape, Tab and loss of focus hide the list.
 
-**Hiding the list keeps its items.** Check `listShown()` for visibility and `hasListItems()`
+**Hiding the list keeps its items.** Check `isListOpen()` for visibility and `hasListItems()`
 for content. If the hidden list still has items, Down raises `RunQuery` so the owner can
 show it again. Passing an empty list to `showList` clears the items and hides the list.
 
@@ -616,10 +616,13 @@ The default answers none, and the editor lists nothing - see SuggestionList.
 
 ## DropList
 
-The list a SearchBox, a CodeBox and an in-place editor drop.
+`SearchBox`, `CodeBox` and in-place editors use `DropList` to show choices.
 
-**The target keeps keyboard focus.** It passes keys to DropList::handleKeyDown. The list
+**The target keeps keyboard focus.** It passes keys to `DropList::handleKeyDown`. The list
 receives pointer input directly.
+
+`isOpen()` returns true while the popup is visible. Calling `hide()` keeps the items.
+Pass an empty list to `show()` to close the popup and clear the items.
 
 ## DropList handleKeyDown
 
