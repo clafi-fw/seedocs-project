@@ -558,11 +558,15 @@ separately.
 
 ## String comparisons
 
-Use `equalFolded`, `startsWithFolded`, `endsWithFolded` and `lessFolded` from
-`ClaFi.Core.System.Utils` for comparisons using the current C locale. The separate
-`foldCase` operation converts a string in the user's locale. `foldWhitespace` trims the
-ends and replaces each run of spaces, tabs and line breaks with one space. Its optional
-second argument specifies which characters count as whitespace.
+Use `equalIgnoringCase`, `startsWithIgnoringCase`, `endsWithIgnoringCase` and `lessIgnoringCase`
+from `ClaFi.Core.System.Utils` for wide strings in the current C locale. For ASCII syntax,
+`equalIgnoringAsciiCase` compares byte or wide strings and ignores case only for A through Z.
+`foldCase` converts a string in place using the user's locale.
+
+`countLeadingBlanks` counts spaces and tabs at the start of a line.
+`trimAndCollapseWhitespace` trims both ends and replaces each run of spaces, tabs and line
+breaks with one space. Its optional second argument specifies which characters count as
+whitespace.
 
 ## spreadOverCores
 
