@@ -398,7 +398,7 @@ comments, strings and directives left out.
   leaves a bracket open. Where it closes an earlier line's bracket instead, the line goes back to
   that earlier line's column.
 - A line opening with a closing bracket takes the column of the line holding its opener.
-- A line whose last bracket is an open brace or square bracket states its closer in `closer`.
+- If the last bracket on the line is `{` or `[`, `blockClosingText` holds the closing bracket.
 
 **Only punctuation counts**, so a bracket inside a comment or a string is ignored. C++, JSON and
 ClaFi are placed this way. A text in no language keeps the column of the line above.
@@ -486,7 +486,8 @@ tags together and separates closing words with a space, as in `end; end.`. The o
 keeps its trailing punctuation. Commas between hidden items are omitted.
 
 **A fold can hide an expanded parent's closing line.** To collect the parents that close
-there, declare `ParentBlocks parents` and pass `&parents` as the third argument to sourceBlocks.
+there, declare `ParentBlocksByClosingLine parents` and pass `&parents` as the third argument
+to `sourceBlocks`.
 The call replaces the contents of `parents` and indexes the blocks by closing line.
 
 CodeBox calls `foldClosingTag(block, parents)` for each visible fold marker. It combines the
