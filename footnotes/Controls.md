@@ -696,6 +696,11 @@ two open on the same paragraph. Set `closingTag` to draw text after the
 ellipsis. Leave it empty for a heading with no closing text. Call collapseBlocks after
 setting the text and blocks to start with the blocks folded.
 
+For editable text, override `layoutTextChanged(const Text&, const TextEdit*) const`.
+When the edit pointer is null, rebuild the block list and call `resetFolds()`.
+For an incremental edit, call `adjustFoldsForEdit` with the first and last affected
+paragraph indices before the edit and the change in paragraph count.
+
 **Hover over the ellipsis to preview the hidden paragraphs.** The preview has room for six
 lines. Further lines continue on the last visible line at reduced opacity. Text running
 past the right edge fades.
