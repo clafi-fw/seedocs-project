@@ -413,14 +413,14 @@ style on their own, and its seed. The band resolvers raise a selection over a fo
 applying the found band's list and then the selection's own rules, so what the two chains share
 is applied once. An element the theme states no set for holds nothing and paints nothing.
 
-## ControlPaintContext foundTextRgb
+## ControlPaintContext matchBackgroundRgb
 
-**The band behind what a search has found**, seeded with Yellow - see ControlStyle.
-ControlPaintContext::foundTextRgb resolves it, raised by the inputs of the control drawing it, as
-the selection band is.
+**`ControlPaintContext::matchBackgroundRgb` returns the background color of a search match.**
+The built-in style starts with Yellow and applies the control's color rules. See ControlStyle.
 
-**Where a selection covers a match**, ControlPaintContext::selectedFoundRgb raises the selection
-over the found band. It applies FoundText's rules, then SelectedText's, then the shared ones once.
+**`ControlPaintContext::selectedMatchBackgroundRgb` returns the background color where the
+selection overlaps a match.** It applies the FoundText rules, then the SelectedText rules.
+It applies shared rules once.
 
 - A SelectedText rule naming a hue replaces the seed there. The built-in one names Palette 2.
 - The saturation and lift FoundText gave stay under the selection's offsets.

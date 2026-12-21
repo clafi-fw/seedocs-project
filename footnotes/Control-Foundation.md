@@ -354,10 +354,11 @@ after it, whatever order the properties arrive in, so a MinSize overrides the st
 
 ## Control reveal
 
-**Opened from the host down**, so an outer body is opened ahead of one inside it. A holder says
-through childSearch which of its children it hides and shows on request - an expander's body, a
-grid section's rows - and opens one through revealChild. The control itself and the host are left
-as they are. A search reveals a match this way; a page reveals a row a url names.
+**The control opens its enclosing containers from the host down.** Each parent uses
+`childSearchPolicy` to identify children it can reveal, such as an expander's body or a
+grid section's rows. For each hidden child marked `ChildSearchPolicy::RevealOnMatch`,
+the parent calls `revealChild`. A search uses this to show a match. A page can also use
+it to show the row named in a URL.
 
 ## LayoutPass
 
@@ -1132,14 +1133,17 @@ Pass the gathered text as a third argument to position that answer.
 holds a pointer to its result. Either object can be destroyed first.
 
 **The search follows reading order.** It visits a control's own texts first, then its children
-in order. See Control::searchTexts.
+in order. A nested container with its own result handles its own matches.
+See `Control::visitSearchTexts`.
 
-- A parent can include hidden children with ChildSearch::Revealed. Matches inside a collapsed
-  expander then count before it opens.
-- A nested container with its own result handles its own matches.
-- The search skips internal controls such as a scroll box's bars.
+**The parent chooses a `ChildSearchPolicy` for each child through `childSearchPolicy`.**
 
-**Call `Control::invalidateFound` when text changes without a new layout.** Layout requests
+- `VisibleOnly` searches the child while it is visible. This is the default.
+- `RevealOnMatch` includes hidden children. Matches inside a collapsed expander count
+  before it opens. Moving to a match opens the expander.
+- `Skip` excludes the entire subtree. A scroll box uses it for its scroll bars.
+
+**Call `Control::invalidateSearchMatches` when text changes without a new layout.** Layout requests
 and caret moves already do this. The control calls `invalidateMatches` on the nearest result.
 The result refreshes its matches on the next access. It also checks the searcher's revision
 and receives `controlDeleted` when a control is destroyed.
@@ -1178,10 +1182,10 @@ selection to the caret if the selection still covers the previous match.
 first match at or after that text's selection start. If the text has no selection, the search
 starts at its first character. A page opened at a member can start the search at that member.
 
-## Control searchTexts
+## Control visitSearchTexts
 
-**Hands the search each text the control shows**, by part, with the selection the control keeps in
-that text. A step is measured from that selection.
+**Call the visitor once for each text the control displays.** Pass the part number, text
+and selection. The search uses the selection as its starting position.
 
 - The control's own text is part 0.
 - A row numbers its cells by the cell walk, and reads a cell holding a control with that control.
