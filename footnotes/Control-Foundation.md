@@ -1168,10 +1168,10 @@ as inside it. Where two matches meet, the caret belongs to the second.
 and a backward step takes the last. A step returns false when there are no matches.
 
 **A step reveals the match.** It opens any collapsed parents from the outside in, then calls
-showFound. A text box selects the match. A row selects the cell. Scrolling waits for layout
-if the control has just opened or has yet to be laid out.
+`showSearchMatch`. A text box selects the match. A row selects the cell. Scrolling waits for
+layout if the control has just opened or has yet to be laid out.
 
-**Moving to another text calls hideFound on the previous one.** A text box collapses its
+**Moving to another text calls `hideSearchMatch` on the previous one.** A text box collapses its
 selection to the caret if the selection still covers the previous match.
 
 ## SearchResult stepFromControl

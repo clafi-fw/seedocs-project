@@ -140,11 +140,12 @@ cell back with `selectCell` raises it.
 `control` takes the focus - an expander's header. `rect` is what a key move is scored against. An
 expander gives its whole header, so the stop is met from any column.
 
-## MovingText
+## CellTextLayoutMode
 
-**Set `Yes` where a cell's value changes on every paint.** The TextEngine caches layouts by what a
-text says, so such values miss every time and evict the layouts every window draws from. The cells
-of a `Yes` column bypass the cache.
+**Use `CellTextLayoutMode::Uncached` for rapidly changing values** such as frame times.
+The grid creates temporary layouts for measurement, painting, trimming and link hit testing.
+This keeps short-lived values from evicting reusable layouts from the text engine's cache.
+The default is `CellTextLayoutMode::Cached`.
 
 ## MaxLines
 

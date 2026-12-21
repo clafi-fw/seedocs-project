@@ -77,12 +77,13 @@ move is told as any other - see Input focusDelegateChanged.
 ## SingleSelectionStackView
 
 **A choice can stay selected while the user moves the keyboard focus.** Set
-`FollowSelection::OnFocusLoss` to make the first selected child current when focus leaves the
-view. The default is `FollowSelection::No`.
+`CurrentItemSync::OnFocusLoss` to make the first selected child current when focus leaves the
+view. The default is `CurrentItemSync::Manual`.
 
-**Call syncCurrentItem after changing the selection from code.** It reads the direct children
-in order and clears the current item if none is selected. Pass `ScrollIntoView::Yes` to scroll
-the selected child into view on the next layout. The default is `ScrollIntoView::No`.
+**Call `syncCurrentItemToSelection()` after changing the selection from code.** The view
+checks its direct children in order and clears the current item if none is selected.
+Pass `ScrollIntoView::Yes` to scroll the selected child into view on the next layout.
+The default is `ScrollIntoView::No`.
 
 ## StackPanelBase
 

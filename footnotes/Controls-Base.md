@@ -264,8 +264,8 @@ keeps its position, and its arrows reach a history as one step when the mode is 
 SliderSettleEvent. A read-only box has nothing to put back: its mode is a caret mode - arrows to a
 link and Return to follow it, Return off a link or Escape to leave.
 
-**editModeEntered is told what turned the mode on** - see EditModeEntry. A text box opened by a
-key opens with its whole text selected; a press keeps the caret it placed.
+`editModeEntered` receives an EditModeTrigger. A text box selects all its text when the
+user enters edit mode with Return. A pointer press places the caret at the press.
 
 **A search showing a match in a box turns the mode on**, so the match stands selected, and takes
 it off again as the search moves on.
@@ -288,15 +288,10 @@ The mode as it stands. Under EditModeSwitching::No it is Yes from construction a
   keys, and every Slider unless the caller says No: a slider stands among other controls, and
   its arrows are the page's until Return.
 
-## EditModeEntry
+## EditModeTrigger
 
-What turned the mode on, handed to editModeEntered so the host opens on what suits it. A host
-whose own handler turns the mode on - a text box's menu, answered ahead of the base - names the
-entry through enterEditMode.
-
-- `Key` - Return on the control out of the mode. A text box selects its whole text, the key
-  naming no place in it.
-- `Press` - a press, or a menu asked on the control. A text box keeps the caret the press placed,
-  or the one the menu is about.
-- `Call` - setEditMode from code. The caller states what is selected, as a search showing a match
-  does.
+A host that enters edit mode in its own event handler passes the trigger to `enterEditMode`.
+For example, TextBox handles a context menu request before the base class and passes
+`EditModeTrigger::PressOrContextMenu` to preserve the caret position. When a search displays
+a match, `setEditMode` supplies `EditModeTrigger::Programmatic` and the search sets the
+selection.

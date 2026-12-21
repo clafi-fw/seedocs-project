@@ -296,11 +296,12 @@ refusal and leaves the text, selection and undo history intact.
 
 **Return PromptSuggestions from suggestions.** Fill items with the available choices. Set
 highlightedIndex to highlight one as the list opens. An edit that leaves the caret at the end
-requests SuggestionRequest::Typed. Down with the list closed and a call to dropSuggestions()
-both request SuggestionRequest::All.
+requests `SuggestionRequest::Typed`. Pressing Down with the list closed or calling
+`showAllSuggestions()` requests `SuggestionRequest::All`.
 
 **The prompt owns the list.** It hides the list on loss of focus and lets the list handle
-keys first. Down with no matches passes to the host unless `consumeEmptyDown()` returns true.
+keys first. When there are no matches, Down passes to the host unless
+`consumeDownWhenNoSuggestions()` returns true.
 Override `suggestionAnchor()` to place the list under another control.
 
 **A choice replaces the whole value in one undo step.** Return the replacement from
