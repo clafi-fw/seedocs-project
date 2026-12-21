@@ -234,7 +234,7 @@ a window states `EndIcon::OpensWindow`.
     connectAppCommand(L"New project", drawNewProjectIcon, EndIcon::OpensWindow,
         [&workspace](ClickEvent& event){
             event.closeForm();
-            workspace.createNew({}, event.stamp);
+            workspace.showNewProjectDialog({}, event.stamp);
         });
 
 ## openAppMenuPage
