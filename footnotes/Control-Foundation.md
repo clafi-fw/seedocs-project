@@ -493,34 +493,28 @@ keeps text, icons and children together.
 each control the hover entered or left it, and `FocusEnter` and `FocusLeave` that the focus did.
 `PressDown` and `PressUp` invalidate only a control that responds to the pointer.
 
-## DropPopupEvent
+## PopupOpeningEvent
 
-**Raised before a control drops a popup from its click**, through mayDropPopup or
-mayDropPopupImplicitly. It travels `nestedControlDroppingPopup` from that control up to the root,
-the control itself first.
+**A click can open a popup only if the container allows it.** `canOpenPopup` and
+`canOpenPopupImplicitly` send this event through `nestedControlOpeningPopup`, starting
+at the clicked control and continuing up to the root. Any control on the path can call
+`stopPropagation()` to refuse the popup. The query then returns false and the click
+can continue to the parent.
 
-**Any control on the way may refuse the popup** by stopping the event. The control then drops
-nothing, and the click goes on up.
+A grid row checks `implicit` when the click selects a cell. It allows a click on the
+dropdown arrow to open the list, but a click on the main face only selects the cell.
+A click that modifies the row selection blocks both kinds of popup. See RowContainer.
 
-**A container refuses to keep a popup off a step of its own gesture.** A grid row refuses an
-implicit drop on the press that picks a cell, and every drop on a press that changes the
-selection. See RowContainer.
+## Control canOpenPopup
 
-**A click that drops no popup asks nothing.** A check box toggling in place and a button running
-its command act on every click.
+Call `canOpenPopup(event)` when opening a popup is the only purpose of the clicked part,
+such as a dropdown arrow. It sends a `PopupOpeningEvent` with `implicit` set to false.
 
-## Control mayDropPopup
+## Control canOpenPopupImplicitly
 
-**Asked by a part whose one job is the popup**, such as a dropdown strip: the click asks for the
-drop.
-
-## Control mayDropPopupImplicitly
-
-**Asked by a control whose click has a popup assigned besides.** The click implies the drop, and
-the event carries `implicit`:
-
-- a combo box dropping its list from its main area;
-- a caption opening its in-place editor, which is a popup like a list.
+Call `canOpenPopupImplicitly(event)` when a click on the control can also select it.
+For example, the main face of a combo box can open its list, and a caption can open
+its in-place editor. The query sends a `PopupOpeningEvent` with `implicit` set to true.
 
 ## DropdownPlacement
 
@@ -865,7 +859,7 @@ dialog is a window of its own and no part of its owner's path.
 everything it stands in for as long as the focus is in the popup: a text box keeps its caret under
 its own menu and under one a tool button dropped, and a row whose cell holds the open list keeps its
 ring. A button that dropped a menu without taking the focus takes none of it, and reads selected
-while the popup is up - see Control::isDroppedDown.
+while the popup is up - see Control::isActivePopupTarget.
 
 **A popup gives the focus back where it found it.** As it closes, the focus goes to the control
 that held it when the popup came up, so a tool button pressed without taking the focus leaves it on

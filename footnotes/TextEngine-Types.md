@@ -472,6 +472,10 @@ history empties itself when another route changed it. A rewrite to the same leng
 joins no run and none joins it. A box moving several lines uses it, so the lines are selected
 again after a redo.
 
+`lastUndoRedoReplacedText()` reports whether any step in the last undo or redo
+inserted, deleted or replaced text. Changes to formatting or the selection alone
+leave it false. `TextBox` uses this result to decide when to clear its jump history.
+
 ### Step names
 
 The undo and redo lists display the `stepName` supplied to `TextHistory::apply`.

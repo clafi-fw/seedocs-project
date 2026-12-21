@@ -1163,7 +1163,7 @@ lands on the text and wraps the same way.
   after release. A double click cancels the pending edit. The click that picks a control leaves
   the editor closed.
   If a parent refuses the first click, the second can still request the editor.
-  See Control::mayDropPopupImplicitly.
+  See Control::canOpenPopupImplicitly.
 - **StdActions::rename** is answered, so any menu item or toolbar button presenting it renames the
   host.
 - **EditorAccess::ReadOnly** opens the full text for selection and copying. The control leaves
