@@ -212,8 +212,9 @@ opens the list the builder makes.
 
 ## HistoryButton
 
-The strip drops a StepsMenu of the IEditHistory the face's click would act on, and walks the run
-picked in one go. It grays with the face, and drops nothing where no history answers.
+The arrow opens a `StepsMenu` for the same edit history as the main button. Selecting a
+step undoes or redoes that step and all the steps above it. The arrow is disabled when
+the main button is disabled.
 
 ## TextSelection
 
@@ -236,15 +237,16 @@ it accepts.
 
 ## StepsMenu
 
-Build it on the stack like a Menu, fill it with add, and run it with executeUnder - 0 means Escape
-or a mouse click outside.
+Call `addStep()` for each step, starting with the next one to undo or redo.
+`executeUnder(control)` opens the list below the control and returns the number of
+steps selected. It returns zero for an empty list or if the user dismisses the menu.
 
-**A step stands for its run** - itself and every step above it - and the pointer or the arrows
-light the whole run. The foot says what a click takes, "Undo 3 steps", or reads Cancel off the
-steps. The list scrolls past 400 design units.
+Moving the pointer or pressing an arrow key highlights the current step and all steps
+above it. The footer shows the action and count, such as **Undo 3 steps**. With no
+highlighted steps, it shows **Cancel**.
 
-**The menu is the focus scope its steps stand in**, as a Menu is: Home and End go to the first and
-last step, and the page keys page through the list.
+The list scrolls above 400 design units in height. Home and End move to the first
+and last steps. Page Up and Page Down move through the list a page at a time.
 
 ## AcceptEditEvent
 
@@ -1113,9 +1115,12 @@ serializer - see ScalarSerializer<Color>.
 
 ## ColorEditEvent
 
-**Ask the dialog** - ColorEditDialog::color and edited. The event carries nothing of its own.
+Read `color()` on the dialog to get the current color. The event carries no color value.
 
 ## ColorEditDialog
+
+`originalColor()` returns the color supplied to the constructor. `hasColorEdits()`
+returns true while any slider differs from its initial value.
 
 - **Drag the title to move the dialog.** It opens under its owner and stays where the user moves it.
 - **The HSL sliders edit the RGB channels.** The three ColorSliders share one Hsl through a
@@ -1133,10 +1138,13 @@ serializer - see ScalarSerializer<Color>.
 
 ## ColorEditor
 
-**Set the original color with setColor.** A Color preserves its RGB and alpha bytes. An Hsl
-preserves the original slider values, including the hue of a gray. The embedded editor shares the
-sliders and Copy button with ColorEditDialog. Its swatch and sliders scroll together. Copy and the
-format selector occupy equal widths in the scroll box's lower-right corner.
+Call `setColor()` to set the starting color and reset the sliders. A `Color` preserves
+its RGB and alpha bytes. An `Hsl` preserves the slider values, including the hue of a gray.
+Read `originalColor()` for the starting color and `color()` for the current color.
+`hasColorEdits()` returns true while any slider differs from its starting value.
+
+The swatch and sliders scroll together. Copy and the format selector occupy equal widths
+in the lower-right corner of the scroll box.
 
 The combo box beside Copy shows the swatch and the text Copy writes. Click it to choose
 a format. Read the current format with `colorTextFormat()` and set it with
