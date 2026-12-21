@@ -150,21 +150,23 @@ Shortcuts align to the right edge of the trailing column, which also holds end i
 stay within their column on rows without shortcuts too. A page stands its lines in columns beside
 one another with addColumn - see Menu addColumn.
 
-**A command holding commands is a line with its list beside it** - a MenuGroupItem, which addActions
-adds for an Action whose items are set. The list opens when the pointer rests on the line, on its
-press, and on Right; it closes when the pointer rests on another line, on Escape, and on Left where
-the focus has nowhere to go that way. A command run in the list closes every menu it stands
-beside, and a list holds lines of its own the same way.
+Call `hasCommandBarAction(action)` to check whether the command bar already contains
+the action.
 
-**A group line can open a list of the caller's making** - addGroup with a MenuListBuilder, the line
-built from what it is given as a line from add is. The builder is handed the list each time it
-opens, and fills it with lines, groups and controls of its own - see Menu addControl.
+**The menu is the focus scope for its items.** Home and End go to the first and last
+focusable items. Page Up and Page Down move through the list.
 
-**A line wears its command's selection on its surface** - a picked option in a list of them - and
-a group's line wears it while its list is up.
+## Menu addSubmenu
 
-**The menu is the focus scope its lines stand in.** Home and End go to its first and last stop -
-the strip's first command where it has one - and the page keys page through the list.
+**Use a submenu for a command with child commands.** `addActions` creates a `SubmenuItem`
+for each action that has items. Call `addSubmenu(action)` to add one directly. To supply
+custom content, pass a `MenuContentBuilder` to `addSubmenu` and give the item its caption
+and icon as you would with `add`.
+
+Click the item, press Right or rest the pointer on it to open the submenu. The item stays
+highlighted while its submenu is open. Escape closes the submenu. Left closes it when
+focus cannot move farther left. Resting the pointer on another item closes the previous
+submenu. Running a command closes the submenu and its parent menus.
 
 ## Menu addControl
 
@@ -174,41 +176,35 @@ own. One that runs a command closes the menu with closeOnCommand, as a line's cl
 
 ## Menu addColumn
 
-**A column of lines stands beside the ones added before it**, and the columns share one row. The
-builder is handed the menu and fills its column with the same calls the menu takes: add, addGroup
-and addControl put their lines in the column being built. The row stands as a line does - a
-separator waiting lands above it, and it counts towards the menu having something to show.
+**Call `addColumn` once for each column.** The builder receives the menu. Calls to `add`,
+`addSubmenu` and `addControl` inside the builder place items in that column. The columns
+share one row. A pending separator appears above that row.
 
-**A column is as wide as its longest line**, and its lines share the menu's indicator, icon and
-caption columns, each measured from the column's own leading edge. A page of many short commands
-is therefore as wide as its columns together and as tall as its longest one.
+Each column is as wide as its widest item. All columns use the same widths for indicators,
+icons and captions. The tallest column determines the height of the row.
 
-**A pick that keeps the menu up must tell the lines** - see Menu invalidateLineStates. The body's
-children are the row of columns, so invalidating the body alone leaves every line in a column
-reading the state it had.
+## Menu invalidateItemStates
 
-## Menu invalidateLineStates
-
-**Every line reads its state again**, the lines standing in the menu's columns included. A pick
-that keeps a menu up calls it once the answer has changed, so the line picked and the line it left
-both redraw.
+**Call `invalidateItemStates` after a selection changes while the menu stays open.**
+The menu refreshes the states of its items, including those inside columns. Both the
+previous and the new selection redraw.
 
 ## Menu closeOnCommand
 
 **The menu closes, and every menu it stands beside closes after it**, as when a command runs from a
 line. The click stops there.
 
-## MenuListBuilder
+## MenuContentBuilder
 
-Called each time the group line opens its list, with the list to put the lines in. The list is
-built anew every time and goes when it closes, so whatever the builder keeps of it - a control's
-address - is good until then.
+**The builder receives the menu to fill.** `addColumn` calls it immediately for the new
+column. `addSubmenu` calls it each time the submenu opens. The submenu and its controls
+are destroyed when it closes.
 
-## MenuGroupItem
+## SubmenuItem
 
-**Shown the command and left to open it**: the action is attached in the Opener role, so the press
-opens the list and runs nothing. A line given a MenuListBuilder carries no action, and its press
-opens the list the builder makes.
+**Activating the item opens its submenu.** An item created from an action uses the
+`Opener` role and builds the submenu from the action's items. It does not execute the
+action. An item created with a `MenuContentBuilder` calls the builder to fill the submenu.
 
 ## HistoryButton
 
