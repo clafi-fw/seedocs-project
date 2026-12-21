@@ -37,9 +37,10 @@ a prompt about unsaved work to that control before navigating.
 
 ## GetRootCrumbIconEvent
 
-Only the root breadcrumb requests an icon size and view mode. A zero size hides the icon.
-`BrowserControl::rootCrumbViewMode` supplies `LeftIcon` for an icon beside the title or
-`IconOnly` for an icon with the title in a tooltip. Menu items set their own icon sizes.
+The root breadcrumb requests an icon size and a button layout. A zero size hides the icon.
+`BrowserControl::rootCrumbLayout()` supplies the event's `buttonLayout`. Use
+`ButtonLayout::IconLeft` for an icon beside the title or `ButtonLayout::IconOnly` for an icon
+with the title in a tooltip. Menu items set their own icon sizes.
 
 ## CanRenamePageEvent
 

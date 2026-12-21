@@ -2,9 +2,18 @@
 
 The words that do not fit above a declaration.
 
+## ButtonLayout
+
+`TextOnly` shows the caption. `IconOnly` centers the icon. `IconLeft` places it beside the
+caption. `IconTopLeft` and `IconTopCenter` place it above the caption. `IconBottomLeft` places
+it below. The last three layouts measure a wrapping caption at the icon's width.
+
+`IndicatorPlacement::TopLeft` reserves space beside the content for a selection indicator.
+`IndicatorPlacement::OverlayTopLeft` draws it over the content.
+
 ## ButtonBase
 
-A standalone button accepts `ButtonViewMode` and exposes `setViewMode`, `setIconSize` and
+A standalone button accepts `ButtonLayout` and exposes `setButtonLayout`, `setIconSize` and
 `setIndicatorPlacement`.
 
 Use `bindChoiceState` to read selection independently of activation. See StatePropagation
@@ -53,17 +62,12 @@ and change it with `setChecked()`.
 ## ButtonSurface
 
 Document items and ComboBox dropdown items share the drawing and input code here. Their
-containing controls choose the layout. The item exposes the effective `viewMode`, `iconSize`
+containing controls choose the layout. The item exposes the effective `buttonLayout`, `iconSize`
 and `indicatorPlacement` for reading.
 
-**A wrapping caption is measured in the box it is drawn in.** measureText takes off the selection
-indicator, a `LeftIcon` and a SplitButtonBase side part, as adjustTextRect does. contentAroundText
-adds the icon and the indicator back. So a check box or radio button laid out at its own width
-keeps its caption whole.
-
-**In `TopLeftIcon`, `TopCenterIcon` and `BottomIcon` the picture sets the width** - a wrapping
-caption breaks at the icon's width. Set `WordWrap::No` to keep the caption on one line at its own
-width, as MenuCommand does. At the icon's width, a long word would be cut.
+When measuring a wrapping caption, the button accounts for the space taken by a side icon,
+the selection indicator and the secondary part of a split button. Use `WordWrap::No` to
+measure the caption on one line at its own width.
 
 `showsCaption()` reports whether a button lays out its caption. A caption on a visible dropdown
 strip counts. A hidden caption can supply a caption-only tooltip.

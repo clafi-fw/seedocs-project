@@ -138,12 +138,12 @@ count - "2 scripts".
 
 ## DocumentListViewMode
 
-| Mode | Item layout | Item button mode |
+| List mode | Item layout | Button layout |
 | --- | --- | --- |
-| Large icons (`LargeIcons`) | A preview above a centered name that can wrap | TopCenterIcon |
-| List | Single-line names beside small icons, filling columns from top to bottom | LeftIcon |
-| Details | One item per row with aligned fields | LeftIcon |
-| Tiles | A name and description beside a larger icon, in as many equal columns as fit | LeftIcon |
+| Large icons (`LargeIcons`) | A preview above a centered name that can wrap | IconTopCenter |
+| List | Single-line names beside small icons, filling columns from top to bottom | IconLeft |
+| Details | One item per row with aligned fields | IconLeft |
+| Tiles | A name and description beside a larger icon, in as many equal columns as fit | IconLeft |
 
 In List each column fits its longest name. The next column starts on the right.
 For a standalone list in a `ScrollBox`, use `ScrollBars::Horizontal` in List and
@@ -170,9 +170,9 @@ appears as **No description** in that field. All modes share the results until t
 A file's caption is its stem. List adds the extension for display. A subfolder keeps its
 full name, including any dots.
 Use `isSubfolder()` to distinguish a subfolder from a file and `storage()` for a storage tile.
-Rename edits the caption in every view. The containing list
-sets the layout. Read `viewMode()` to get the icon placement. The item accepts no mode
-argument and has no public `setViewMode`.
+Rename edits the caption in every view. The containing list sets the button layout.
+Read `buttonLayout()` on the item to get the icon placement. Change the layout through
+`setListViewMode()` on the list.
 
 ## DocumentsListBase
 

@@ -21,10 +21,15 @@ dropdownAction runs that action instead, and raises no event.
 
 ## ComboBox
 
-`ButtonViewMode` controls the face. `ItemsViewMode` controls all dropdown items together.
-Both default to `TextLabel`. For example, `setItemsViewMode(ItemsViewMode{ ButtonViewMode::LeftIcon })`
-puts icons beside dropdown captions, including in an open dropdown. It leaves the face and the
-selection unchanged. A `TextItem` accepts neither mode argument.
+Use `ButtonLayout` for the face and `DropdownItemLayout` for the dropdown items.
+Both default to `ButtonLayout::TextOnly`.
+
+Calling `setDropdownItemLayout(DropdownItemLayout{ ButtonLayout::IconLeft })` puts an icon
+beside each caption, including in an open dropdown. The face and selection stay unchanged.
+Set the layout on the combo box. It applies to all rows.
+
+`DropdownItemIconSize` sets the size of the icons in the list. `DropdownLaneSize` sets
+the number of items per column. Use `LaneSizing::UpTo` for an upper limit.
 
 **A pick never changes the size.** The face is as wide as the widest text it would show for any
 item, so nothing beside the combo box moves. A window sized once - the application menu - would
