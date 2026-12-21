@@ -285,12 +285,14 @@ Pass an empty string to `setErrorMessage` to clear it explicitly.
 Return and Shift+Return leave the text on one line. A carriage return, line feed or null
 character prevents a paste or a replacement.
 
-Use `accepts(value)` for a silent check. `checkValue(value)` shows the refusal on failure.
-Pass a second argument to supply the message. `refuseMultiline()` displays the refusal after
-a separate check, for example when the field's tab must be selected first.
+Use `isValidSingleLine(value)` for a silent check. Call `validateAndShowError(value)`
+to display an error if the check fails. Pass a second argument to supply the message.
 
-`replaceValue(value)` checks the value and replaces the text in one edit. It returns false on
-refusal and leaves the text, selection and undo history intact.
+To display the error after a separate check, call `showSingleLineError()`. For example,
+select the tab containing the field before showing the error.
+
+`tryReplaceValue(value)` checks the value and replaces the text in one edit. If the check
+fails, it returns false and leaves the text, selection and undo history intact.
 
 ## SuggestionPrompt
 
@@ -305,7 +307,7 @@ keys first. When there are no matches, Down passes to the host unless
 Override `suggestionAnchor()` to place the list under another control.
 
 **A choice replaces the whole value in one undo step.** Return the replacement from
-`suggestionValue(itemIndex)`, or `std::nullopt` to leave the value alone.
+`suggestionReplacementText(itemIndex)`, or `std::nullopt` to leave the value alone.
 
 ## InPlaceEditForm
 
