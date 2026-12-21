@@ -462,15 +462,17 @@ their kind. A run ends where white space and a word meet.
 
 ## TextHistory
 
-**A step is a delta**: what it took out, what it put in, and where the caret was. A long text costs
-no more to edit than a short one.
+A text replacement stores the removed and inserted text and the selection before the edit.
+Use `replaceText()` to replace a range, `applyFormatting()` to change its formatting and
+`recordSelectionChange()` to record a selection or typing style change.
 
-**Every edit goes through apply().** Each apply, undo and redo checks the text's length, and the
-history empties itself when another route changed it. A rewrite to the same length goes unnoticed.
+`replaceText()`, `undo()` and `redo()` check the length of the plain text. If it differs
+from the recorded length, the history is cleared. This check misses changes that preserve
+the length.
 
-**A step may state where it lands** - `after` on apply. A redo selects that range, and the step
-joins no run and none joins it. A box moving several lines uses it, so the lines are selected
-again after a redo.
+Pass `after` to `replaceText()` to set the selection that redo restores. This prevents
+a typing or deletion step from merging with adjacent steps. Call `endEditRun()` to keep
+subsequent edits out of the current step without changing the text.
 
 `lastUndoRedoReplacedText()` reports whether any step in the last undo or redo
 inserted, deleted or replaced text. Changes to formatting or the selection alone
@@ -478,7 +480,7 @@ leave it false. `TextBox` uses this result to decide when to clear its jump hist
 
 ### Step names
 
-The undo and redo lists display the `stepName` supplied to `TextHistory::apply`.
+The undo and redo lists display the `stepName` supplied to `TextHistory::replaceText`.
 If the name is empty, the history uses Type or Delete followed by the inserted or
 removed text in the accent ink. Formatting and typing style changes have their own
 default names.
