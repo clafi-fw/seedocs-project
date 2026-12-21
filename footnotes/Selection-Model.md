@@ -24,11 +24,11 @@ Ranges and rubber bands reach items in nested panels too.
 
 A plain press outside the selection selects at once.
 
-**A view standing in a focus scope keeps no set of its own.** Built with FocusScope::No, it is
-given no SelectionMode: the scope above holds the set, as it holds the current item, and the view
-reads it through Control hold - the set a drag from one of its items carries, in the order the items
-stand, and the held look of a grid's row. A page holding a Multi StackView over several grids is
-one selection over all of them, and CanSelectItemEvent on the page says which items it lets in.
+**A view with `FocusScope::No` uses the enclosing scope's selection.** Omit SelectionMode
+when building the view. Grid rows read `Control::multiSelectionState()` to draw their
+selection. A drag from a selected item carries the selected items in that view in display
+order. A page can share one selection across several grids by putting them in a StackView
+with `SelectionMode::Multi` and handling CanSelectItemEvent there.
 
 ## StackView SelectionChangeEvent
 
@@ -98,4 +98,5 @@ answers for controls it never makes current.
 canSelect arrives as the view's own answer - yes in a Multi view for an item that answers
 NavigationReach::Yes and MouseFocus::Self and is no focus scope itself.
 
-**It is also what Control hold reads**, so an item refused here stands under no set - see ItemHold.
+When the handler excludes an item, `Control::multiSelectionState()` returns
+`MultiSelectionState::NotApplicable` for that item.

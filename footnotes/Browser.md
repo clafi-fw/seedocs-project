@@ -158,19 +158,20 @@ selected tab's page is built again at the url and the position - an ordinary Sho
 the position carried. Nothing is recorded. A tab not selected only loses its page, and gets it
 back, at that position, as it is selected.
 
-## HistoryEntry
+## HistoryAction
 
-A tab keeps a back stack of 50 visits at most, and a forward stack - see Visit.
+**Use `Push` for a new visit.** This is the default for `goTo`. The tab adds the previous
+visit to its back history, keeps up to 50 visits there and clears its forward history.
 
-`Replace` suits a page stepping through its anchors a key at a time, so the walk leaves one entry.
-An entry a replace leaves naming the url on screen is dropped. `Push`, the default, suits every
-other move.
+Use `Replace` when stepping through anchors should leave a single visit in the history.
+The tab keeps both stacks and removes the nearest visit on either side if its URL matches
+the new URL.
 
-**Only a move that changes the url is recorded.** Selecting a tab, a goTo to the current url and a
-refused move record nothing.
+Only a change of URL updates the history. Selecting a tab, navigating to the current URL
+or refusing a move leaves the history unchanged.
 
-**Back and Forward are ordinary moves** - they ask canLeavePage and raise ShowAnchorEvent. A travel
-of several steps moves the urls passed over to the other stack, in visiting order.
+Back and Forward ask `canLeavePage` and raise ShowAnchorEvent. Moving several steps
+transfers the intervening visits to the other stack in visiting order.
 
 - Alt+Left and Alt+Right run Browser::Actions::back and forward. A text box with a jump history
   answers Alt+Left first.
@@ -180,6 +181,13 @@ of several steps moves the urls passed over to the other stack, in visiting orde
 **Entries are visits**, a url each, so traveling to a page a fetch dropped builds it again. A
 rename rewrites the entries at or under the page, in every tab. The stacks live in the tab's own
 file, read when the tab is first selected.
+
+## OpenTarget
+
+Use `OpenTarget::CurrentTabDeferred` with `openUrl` when navigation could destroy the
+control handling the input. The browser waits for the handler to return before navigating
+in the current tab. `Current` navigates immediately. `Background` opens a new tab and
+keeps the current tab selected.
 
 ## resetToHome
 
@@ -224,10 +232,6 @@ set `page.childPageState` to `ChildPageState::Cached` after loading it.
 Use `refreshPageData(page)` to clear the title, set the child page state to `Unknown`
 and call `initializePageData`. Use `refreshPageSubtree(page)` to do this for the page
 and its existing descendants, parent first. Tabs and history keep their page pointers.
-
-`openUrl(url, target)` follows the address in the selected tab for `OpenTarget::Current`.
-`CurrentLater` posts the navigation so the input handler finishes first. `Background` opens
-a new tab and keeps the existing selection.
 
 **Closing the window asks about unsaved work when it would be lost.** A page's work waits in its
 tab's view state for the next run, and that reaches the disk only where the config folder exists.

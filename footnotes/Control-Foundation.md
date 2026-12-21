@@ -306,17 +306,17 @@ up.
 that was current up to the first one still holding the new item hears it, the item itself first. A
 grid standing in a container drops its selected cell on it - see Grid.
 
-## Control hold
+## Control multiSelectionState
 
-**The focus scope this control stands in answers**, and nothing above it - see Control itemHold.
-The set a control may be held in is the scope's, where its current item is kept too. A control
-under no scope answers ItemHold::NoSet.
+**Ask the item about its membership in the multi-selection.** The control calls
+`multiSelectionStateFor(*this)` on the nearest enclosing focus scope. If there is no
+enclosing scope, the result is `MultiSelectionState::NotApplicable`.
 
-## Control itemHold
+## Control multiSelectionStateFor
 
-Asked by Control hold of the focus scope the control stands in. A view keeping a set answers for
-every control in its scope - see StackView. Every other control answers NoSet, which is the
-default.
+A focus scope overrides this method to report an item's selection state. The default is
+`MultiSelectionState::NotApplicable`. StackView checks its selection and calls
+`canSelectItem` for an item outside the selection. See MultiSelectionState.
 
 ## Control inputContextChanged
 
