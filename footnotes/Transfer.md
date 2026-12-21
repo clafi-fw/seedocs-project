@@ -14,7 +14,7 @@ reads each as it is.
 
 `Transfer::findFormat(formats, format)` returns the first exact match, or null. Passing a
 name instead searches custom formats with that spelling and case. The pointer is valid
-while the list remains alive and unchanged. Use `Offer::match` to include conversions.
+while the list remains alive and unchanged. Use `Offer::findFormatMatch` to include conversions.
 
 Use `Format::Of` for standard formats and `Format::Custom` for named formats.
 `ByteCodecTable` maps formats to their encoders and decoders. `ConversionTable` lists
@@ -23,6 +23,18 @@ the conversions between formats.
 - A registered format keeps the name it was declared with, and each platform spells it from that.
 - Any other format goes by its platform name, CF_UNICODETEXT and the like, so a viewer can list
   and read it.
+
+## FormatMatch
+
+**List accepted formats in preference order.** `Offer::findFormatMatch` checks the offer.
+`Clipboard::findFormatMatch` checks the current clipboard offer. Both return the first match
+or `std::nullopt` without reading the content.
+
+For each requested format, a direct match takes priority over a single registered conversion.
+A conversion to an earlier choice takes priority over a direct match for a later choice.
+
+Pass the match to `Offer::take`. It reads `sourceFormat` and converts the payload to
+`targetFormat` if the formats differ.
 
 ## ConversionTable
 
@@ -75,9 +87,9 @@ back later. Conversion waits for the first paste that asks for it.
 ## Offer
 
 **A read blocks** while the content is fetched from whoever owns the selection. To learn what is
-available, ask match or Clipboard::accepts, which read the advertised names alone.
+available, call `Offer::findFormatMatch` or `Clipboard::findFormatMatch`.
 
-For a custom format, `readCustomBytes(format)` calls `readBytes` once. It passes nonempty
+For a custom format, `readCustomPayload(format)` calls `readBytes` once. It passes nonempty
 data to `fromBytes` and returns an empty payload for an empty read. The platform handles
 native formats separately.
 
