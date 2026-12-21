@@ -478,7 +478,10 @@ Each version reads as major.minor.patch, and a tag that reads otherwise is skipp
 - `Failed` - no connection, a redirect, a status other than 200, or a body that is not a JSON
   array. GitHub answers 403 past sixty unauthenticated requests an hour from one address.
 
-**A failure keeps the last `answeredAt`**, so it still says when an answer last arrived.
+**A failed check leaves the last successful result intact.** `failureMessage()` describes
+the failure. `lastSuccessfulCheckAt()` returns the time of the last successful check, or an
+empty optional if none has succeeded. If a newer release is known, `newerReleaseUrl()` still
+links to its release page.
 
 ## UpdateCheck::createConfigSchema
 
@@ -489,22 +492,24 @@ Each version reads as major.minor.patch, and a tag that reads otherwise is skipp
 
 The first two are text. AppContext keeps the section under `UpdateCheck`.
 
-## UpdateCheck automatic
+## UpdateCheck automaticChecksEnabled
 
-**Kept in the config beside the answer**, so it lasts past the run only where the user allowed
-storing. False until keepIn has a section to read it from.
+`automaticChecksEnabled()` returns false until `bindConfig()` supplies a section.
+`setAutomaticChecksEnabled()` writes the setting to that section. It persists across runs
+when the user allows settings storage.
 
-## UpdateCheck::keepIn
+## UpdateCheck bindConfig
 
-**A stored answer is compared with the running version**, so an update installed since the answer
-arrived reads as `Latest`.
+`bindConfig()` reads the saved result and watches for changes to the section.
+If a history file is specified, the most recent valid result from either source takes
+precedence. A missing or invalid timestamp causes the check to ignore that result.
 
-**A value that does not read is no answer** - a time spelled otherwise than the check writes it, or
-a date that does not exist. The state stays `Unchecked`.
+**The check compares the stored version with the running version.** If the running version
+matches or exceeds the recorded version, the state is `Latest`.
 
 ## UpdateCheck::start
 
-**Asks only where `available()` is true.**
+The request starts only when `isConfigured()` returns true and no check is in progress.
 
 **Call it from outside an OnChange handler** - start replaces the fetch whose done event may be
 raising that handler.

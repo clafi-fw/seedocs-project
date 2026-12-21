@@ -139,9 +139,8 @@ buttons take no hold: each is a step, so the form grows a percent at a time.
 
 The Information page of the application menu, top down:
 
-- the name, with the version beside it;
-- the update rows, where AppContext::updateCheck is available - a major.minor.patch version and a
-  repository in AppParams::updates;
+- the name, with the version beside it,
+- the update rows when `updateCheck().isConfigured()` returns true,
 - the publisher, AppParams::site, AppParams::description, the paragraphs from
   AppContext::addInformation, the application's required theme elements, and the framework.
 
@@ -169,7 +168,7 @@ from https:// to the next blank in one becomes a link.
 **The second row shows the last-check age on the left** and Check automatically on the right.
 It reads "Last checked: Never" until a check returns a result, then "Last checked: Just now".
 The age is worked out when the page is built and when the check moves.
-The answer is kept in the config, so a new run shows an earlier run's - see UpdateCheck::keepIn.
+The page can show a saved result from an earlier run. See UpdateCheck::bindConfig.
 
 **Check automatically allows a check at startup**, at most once in 24 hours. An application can
 defer that check with ApplicationProperties::checkForUpdatesAtStartup - see UpdateCheck::startIfDue.
