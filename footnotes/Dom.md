@@ -19,7 +19,7 @@ partial sequence. Read into a temporary sequence to keep the previous data on fa
 Upper case is written and either case is read. Any other string leaves the color as it was.
 
 **This is the spelling between ClaFi consumers** - an `Ink=#...` among a text's styles.
-The presenter chooses the text format for display and copying. See ColorTextFormat.
+The presenter chooses the notation for display and copying. See ColorNotation.
 
 ## WriteDefaults
 

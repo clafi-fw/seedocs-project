@@ -1109,16 +1109,16 @@ again. A release past the reach keeps the position the drag began on, and raises
 - A press on the slot is called off the same way, back to where the position stood before it.
 - A finer slider called off puts the slider it came from back on the very value it was taken at.
 
-## ColorTextFormat
+## ColorNotation
 
-`formatColor` writes a color as plain text in the selected format. `parseColor` reads that
-format. `nameOf` returns the label shown in the format picker.
+`formatColor` writes a color as plain text in the selected notation. `parseColor` reads that
+notation. `nameOf` returns the label shown in the notation picker.
 
 `appendFormattedColor` adds the digits to a Text, with each channel in its own color.
 `styledColorText` returns that value in the readout's code style. `colorReadoutText`
 also includes a swatch.
 
-**The format fixes the channel order.** HexRgba and HexBgra put alpha last. HexArgb puts it first.
+**The notation sets the channel order.** HexRgba and HexBgra put alpha last. HexArgb puts it first.
 DecimalRgba writes four bytes separated by spaces. CssHexRgba writes #RRGGBBAA, including the
 alpha digits for fully transparent and fully opaque colors.
 
@@ -1127,8 +1127,7 @@ alpha digits for fully transparent and fully opaque colors.
 **Delphi literals start with $.** DelphiTColor writes $BBGGRR and DelphiTAlphaColor writes
 $AARRGGBB.
 
-**It is for people.** A color passed from one ClaFi consumer to another is written by its
-serializer - see ScalarSerializer<Color>.
+ClaFi uses ScalarSerializer<Color> to write colors to a document.
 
 ## ColorEditEvent
 
@@ -1149,7 +1148,7 @@ returns true while any slider differs from its initial value.
   reads against both ends.
 - **Original** and a swatch of the given color appear on the bar once the color has moved, and
   go when it is back.
-- **Copy** supplies ClaFiHsl, plain text in the selected ColorTextFormat and a 32 by 32 pixel PNG
+- **Copy** supplies ClaFiHsl, plain text in the selected ColorNotation and a 32 by 32 pixel PNG
   of the displayed color.
 - **Close** dismisses the dialog.
 
@@ -1160,19 +1159,19 @@ its RGB and alpha bytes. An `Hsl` preserves the slider values, including the hue
 Read `originalColor()` for the starting color and `color()` for the current color.
 `hasColorEdits()` returns true while any slider differs from its starting value.
 
-The swatch and sliders scroll together. Copy and the format selector occupy equal widths
+The swatch and sliders scroll together. Copy and the notation selector occupy equal widths
 in the lower-right corner of the scroll box.
 
 The combo box beside Copy shows the swatch and the text Copy writes. Click it to choose
-a format. Read the current format with `colorTextFormat()` and set it with
-`setColorTextFormat(format)`. A change raises `ColorTextFormatChangeEvent`. Use
-`onColorTextFormatChange` to subscribe on the editor or the dialog.
+a notation. Read the current notation with `colorNotation()` and set it with
+`setColorNotation(notation)`. A change raises `ColorNotationChangeEvent`. Use
+`onColorNotationChange` to subscribe on the editor or the dialog.
 
-## ColorTextFormatPicker
+## ColorNotationPicker
 
-The control shows the supplied color in the selected format. Click it to choose a format.
-Its callback receives the new format. Call `setReadout` to update the sample and format.
-`pickColorTextFormat` opens the same menu and returns the selection or an empty optional
+The control shows the supplied color in the selected notation. Click it to choose a notation.
+Its callback receives the new notation. Call `setReadout` to update the sample and notation.
+`pickColorNotation` opens the same menu and returns the selection or an empty optional
 if the user dismisses the menu.
 
 WhatsClip uses this control beside Copy in Color preview and with a fixed sample in Settings.

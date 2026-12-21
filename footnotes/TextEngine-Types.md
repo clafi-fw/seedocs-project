@@ -168,6 +168,10 @@ and is over none:
 **The application's sheet is the one AppParams::styleSheet states**, or the framework's where it
 states none. A text built with no sheet given is over it.
 
+`namedStyles()` lists this sheet's named styles in display order. `storedStyleCount()` also
+counts unnamed and removed styles. `ownsStyle(style)` checks whether the sheet stores the style.
+`isStyleListedInChain(style)` checks whether this sheet or a parent lists the style.
+
 **Each style keeps its address for the life of the sheet.** The sheet must outlive any text
 that uses it or its styles. A copy of a sheet has its own styles in the same order.
 `StyleSheet` disables assignment. Use `replaceNamedStylesFrom` to reload a sheet in place.
@@ -204,8 +208,8 @@ style and raises UnknownStyleEvent - see StyledText. The application logs each s
 ## StyleSheet cache
 
 The cache stores unnamed styles by value. It ignores the supplied name and returns the position
-of the matching entry. Use `at` to read the style at that position. Cached styles stay off the
-list of named styles. Adding one leaves the revision unchanged.
+of the matching entry. Use `storedStyleAt` to read the style at that position.
+Cached styles stay off the list of named styles. Adding one leaves the revision unchanged.
 
 **Positions can change when the sheet is reordered.** Look up the position again after
 `replaceNamedStylesFrom` or `moveTo`.
