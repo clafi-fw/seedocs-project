@@ -41,17 +41,14 @@ put. IPlatformWindow::standsAbove says which side of its anchor the window took.
 
 ## ThemeSwitchEvent
 
-Raised on `AppContext::events()` - once for a set taken outright, and once per frame while a
-crossing runs. `kind()` says which.
+Raised on `AppContext::events()` when the application applies colors immediately or displays
+a frame of a theme transition. `kind()` identifies which occurred.
 
 ## ThemeSwitchKind
 
-**The kind decides when a window paints.**
-
-- `Taken` - an edit to the set worn, or a set with nothing to cross. A window waits for the
-  scheduled paint, since the event is raised inside `AppContext::takeTheme`, part way through
-  whatever took the theme.
-- `CrossingFrame` - a window paints it at once, so every frame of the crossing is seen.
+- `Taken` means `AppContext::applyResolvedTheme()` applied the colors immediately. The window
+  displays them at its next scheduled paint.
+- `CrossingFrame` means a transition advanced. The window paints immediately to show the frame.
 
 ## StyleMetricsSwitchEvent
 
@@ -245,6 +242,17 @@ scopes nest, and a drag keeps its arrow.
 
 **One controller steps every animation** - control state fades, glides, a tooltip's alpha, the theme
 crossing - on one UiTimer. A control runs its own through Control::animate.
+
+## AppContext applyResolvedTheme
+
+Pass the theme, its baked colors and its resolved style metrics. Both the colors and the metrics
+must use this application's element table. The context copies them, so the caller can continue
+editing the theme.
+
+**Style metrics take effect immediately.** Colors and lightness can change independently.
+A new transition starts from the colors currently on screen. Editing the same theme at the
+same lightness updates the destination of a running transition. With no transition in progress,
+the edit takes effect immediately.
 
 ## AppContext createBackend
 
