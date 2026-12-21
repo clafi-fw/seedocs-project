@@ -270,15 +270,15 @@ editor closes. A refused Enter leaves the editor open and sends no event yet.
 
 ## PromptBox
 
-The box of an in-place editor and of every MessageBoxBase dialog. It answers four things the window
-around it cannot:
+In-place editors and `MessageBoxBase` dialogs use a `PromptBox` for text input.
+`textOriginInForm()` returns the position of its first glyph in form coordinates.
 
-- where its first glyph is drawn - textOriginInForm;
-- which characters belong - none before a key press reaches it, so the press that opened its window
-  types nothing;
-- which line breaks belong - Shift+Return's, while a plain Return is the window's;
-- why a value was refused - setRefusal and showRefusal, led by the error icon and cleared by the
-  next key or mouse press.
+The box ignores characters queued before its first key press. Shift+Return inserts
+a line break. Return goes to the form.
+
+Call `setErrorMessage(message)` to store a message for the tooltip. Call `showErrorMessage()`
+to display it immediately below the box. The next key or mouse press clears it.
+Pass an empty string to `setErrorMessage` to clear it explicitly.
 
 ## SingleLinePrompt
 
@@ -569,8 +569,8 @@ nothing jumps as it opens. `textRect` is in the coordinates of the form the cont
   centered or right-anchored run away from the covered one.
 - **`typed` replaces the value**, which opens selected whole. A combo box opened by typing a
   character starts its value with it, and the old value stays in the undo history.
-- **`offerUnchanged`** lets the user accept a generated value without typing. In a
-  `WithInPlaceEdit` control, return true from `offerUnchangedText()` to enable it. Escape still
+- **`submitUnchanged`** lets the user accept a generated value without typing. In a
+  `WithInPlaceEdit` control, return true from `shouldSubmitUnchangedText()` to enable it. Escape still
   cancels the edit.
 - **`suggestions` points into the caller's list**, which is safe because the editor runs its loop
   inside the call that opened it - see SuggestionList.

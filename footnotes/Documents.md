@@ -71,7 +71,7 @@ child directory already exists.
 
 `createSubfolder(error)` chooses a free name and returns it, or an empty string on failure.
 
-## portableFilenameRefusal
+## portableFilenameError
 
 Check one proposed component, including any extension. An empty result means the name passes.
 The check rejects empty names, dot entries, separators, forbidden characters, control characters,
@@ -110,7 +110,7 @@ Returns the new file's name, or an empty string where nothing was written.
 ## DocumentsFolder validateFileStem
 
 Rename and Save As pass the proposed filename without the extension. The default implementation
-rejects an empty stem and checks the name with its extension using `portableFilenameRefusal`.
+rejects an empty stem and checks the name with its extension using `portableFilenameError`.
 An override can call `event.refuse(message)` to reject a name. The caller checks for conflicts.
 
 ## DocumentsFolder matchesTemplate
