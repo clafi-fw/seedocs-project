@@ -90,8 +90,8 @@ the selected child into view on the next layout. The default is `ScrollIntoView:
 lane is a column. With wrapping enabled, the stack starts a new lane when the next item
 would exceed the available length or the item count determined by LaneSize.
 
-ItemSizing controls how the items share the lane. ItemsOrder controls whether the user can
-reorder them. Use StackPanel to add child controls directly.
+ItemSizing controls how the items share the lane. DragReordering controls whether the user
+can reorder them by dragging. Use StackPanel to add child controls directly.
 
 ## Expander
 
@@ -129,35 +129,33 @@ handler that knows more can change it.
 **Selection is a separate question** - see CanSelectItemEvent. A rubber band asks only that one,
 and a container with no selection asks only this one.
 
-## ItemsOrder
+## DragReordering
 
-Under `Rearrangeable` a drag from an item carries it along the lane, and the other items make
-room as it passes: the order shown is the order the release leaves. Escape puts the run back.
+**Drag reordering is disabled by default.** Pass `DragReordering::Enabled` to allow users to
+move visible items. In a StackView, choose `ItemDragMode::ReorderSiblings` to move siblings
+within a single horizontal or vertical lane. The other items make room as the pointer moves.
+Escape restores the original order.
 
-**The item is the stack's own child** the press landed in. In a stack following the user it has
-to be the item the press names, so an item inside a group moves nothing. A drag some control
-inside the item has taken for its own - a text box selecting - is no carry.
+A fixed sibling limits how far the dragged items can move. A wrapping stack does not reorder
+siblings during the drag. For drops onto a particular row or group, see ItemDragMode.
 
-- A `Horizontal` or `Vertical` stack only. A wrapping stack carries nothing.
-- An item lands among the movable items around it. One the stack or a handler keeps in place -
-  a grid's header, its new-item row - bounds the run.
-- A StackView under SelectionMode::Multi and DragMode::LiveShuffle carries the selection, as one
-  block - see DragMode.
+## CanDragItemEvent
 
-## CanMoveItemEvent
+**A fixed row stops its siblings from crossing it.** The `stack` asks about the pressed `item`
+and the siblings around it. Set `canDrag` to false to keep an item in place.
 
-Asked of the pressed item and of every sibling around it, so a handler that keeps one item in
-place also bounds where the others may go. `canMove` starts as the stack's answer.
+## ItemReorderEvent
 
-## ItemsMoveEvent
+**The destination index refers to the resulting order.** The `stack` reports the moved `items`
+in order. The zero-based `destinationIndex` identifies the first one. A drag raises this event
+on release if the order changed. Defer any work that deletes the controls until the release
+handler returns.
 
-**The stack has moved its children**; whoever keeps the order they show is told where the items
-stand now, and reads the rest off the children. Raised as the press ends, inside the release, so
-a handler that would delete the items defers that.
+## StackPanelBase moveItemsToIndex
 
-## StackPanelBase::moveItems
-
-The items go in the order given, as one block from `to` on. ItemsMoveEvent follows.
+**This method works even when drag reordering is disabled.** The stack moves the items together
+in the order supplied and raises ItemReorderEvent. Moving B and C to index 2 in A, B, C, D
+produces A, D, B, C.
 
 ## Stack
 

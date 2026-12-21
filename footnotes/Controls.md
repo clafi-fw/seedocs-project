@@ -1198,11 +1198,10 @@ instead, as a grid does - see Grid: its rows are that container's items, and Up,
 and the page keys travel out of it.
 A node shut over the current row makes its header the row either way - see Expander.
 
-**A node's rows take the ItemsOrder the node is made with** - `addNode(ItemsOrder::Rearrangeable,
-...)` - so the rows under it can be carried among themselves, and the node's `rows()` raises the
-carry's events - see ItemsMoveEvent. A row or a header of a kind of the caller's own, standing on
-TreeItem or on TreeNodeHeader, is added with `std::type_identity<Kind>{}` ahead of its arguments,
-the way an Expander takes its header.
+Pass `DragReordering::Enabled` to `addNode` to let users reorder the node's child rows.
+Use `rows().onItemReorder` on the node to receive ItemReorderEvent.
+For a custom row derived from TreeItem or a custom header derived from TreeNodeHeader,
+pass `std::type_identity<Kind>{}` before the constructor arguments.
 
 ## Callout
 

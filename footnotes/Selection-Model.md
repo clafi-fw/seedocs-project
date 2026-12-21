@@ -52,18 +52,20 @@ mouse press on a current item outside the set picks it.
 Tracking a current item at all is what `FocusScope::Yes` means, and a StackView is one unless it
 is built otherwise.
 
-## DragMode
+## ItemDragMode
 
-A drag from the surface of a multi-selection view sweeps a selection rectangle.
+**Dragging from the background of a multi-selection view draws a selection rectangle.**
+`ItemDragMode` controls what happens when the drag starts on an item.
 
-- `EasySelect` starts a selection rectangle from an item.
-- `LiveShuffle` moves items among their siblings as the pointer crosses them. See ItemsOrder.
+- `SelectByRectangle` starts a selection rectangle from an item. This is the default.
+- `ReorderSiblings` moves items within a single row or column as the pointer moves.
 - `ZoneDrop` offers Before in the top 30% of a row and Inside below it. At the end of a
   group, the bottom 15% offers Before on the following outer row, or After on the last row
   when there is no following row. An open header with visible children keeps its Inside zone.
 
-**The view asks CanMoveItemEvent about the source.** ItemsOrder::Rearrangeable enables moving
-visible items. A multi-selection view carries the selected siblings when the press lands on one.
+Pass `DragReordering::Enabled` to allow visible items to move. The view raises
+`CanDragItemEvent` to check which items the user can drag. In a multi-selection view, dragging
+a selected item moves the selected siblings together.
 
 **CanDropItemsEvent asks the application about a destination.** Set allowed to accept the zone.
 Set hint to the text describing the drop. The pointer holds a translucent snapshot of the pressed
