@@ -149,8 +149,10 @@ indicator stays where ButtonBase puts it.
 
 ## MessageBoxBase
 
-A title across the top, an icon and the text in the middle, answers across the bottom. A derived
-dialog adds the answers and what it does with the text.
+A derived dialog can use `promptBox()` to access the message or input text and
+`messageScrollBox()` to access the scroll box around it. The icon and the scroll box
+share the panel returned by `messagePanel()`. Call `addAnswer()` to add a button and
+its click handler to the bottom row.
 
 To use the same layout in another dialog, import `ClaFi.Controls.DialogTitle` and add buttons
 to `createBottomBar<DialogAnswerBar>().buttons()`. Use `DialogAnswers` on its own for an

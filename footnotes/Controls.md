@@ -123,11 +123,13 @@ when measuring its text. Call `setPlaceholderText` to replace it.
 
 ## DialogAnswerEvent
 
-**keepOpen leaves the question up**, with its answers where they were. A handler calls it when it
-cannot act on the answer yet - a Save that asks where the work goes and is told no there.
+The dialog raises `onAnswer` before it closes. `answer` identifies the selected answer and
+`button` is the button the user clicked. Use `button` as the owner of a second dialog to
+open it above the first.
 
-A dialog raised on `button`, the answer pressed, stacks on top of this one, which stays on screen
-behind it.
+`shouldCloseDialog()` returns true until a handler calls `keepOpen()`. For example, if
+the user chooses Save and then cancels the file picker, call `keepOpen()` to let them
+choose another answer.
 
 ## Menu
 
@@ -531,8 +533,11 @@ top. Told no there, it refuses with no reason, and the dialog stays as the user 
 
 ## MessageDialog
 
-**The message is read-only**, and still takes the focus, selects and copies - an error message can
-be copied into a search.
+The message is read-only. Users can select and copy its text.
+
+Call `addAnswerButton()` for each answer in left-to-right order, then call `execute()`.
+The first button has focus by default. To choose another button, call `makeCurrentItem()`
+on the button returned by `addAnswerButton()` before calling `execute()`.
 
 ## MessageDialog OnLinkClick
 
