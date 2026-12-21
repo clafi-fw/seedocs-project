@@ -186,11 +186,14 @@ taller than the window.
 
 ## DropdownControlBase
 
-The strip is the SplitButtonBase part. **The derived class supplies the popup** in showDropdown.
-dropOnPrimaryPress says whether a click outside the strip opens it too.
+**The derived class supplies the popup** in `showDropdown`. Override
+`openDropdownOnPrimaryClick` to open it from the main face as well as the strip.
+Override `hasIndependentDropdownAction` when the strip has a separate command.
 
-- F4 and Alt+Down open the popup while there is something to drop.
-- A second mouse click on the control or its strip closes it.
+- `canOpenDropdown()` reports whether the strip is visible.
+- `openDropdown()` opens the popup if the strip is visible. F4 and Alt+Down do the same.
+- `isDropdownOpen()` reports whether the popup is open. A second click closes it.
+- `dropdownOpenFactor()` gives the animated position of the mark, from 0 (closed) to 1 (open).
 
 ## EndIcon
 

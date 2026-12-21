@@ -348,8 +348,9 @@ Raised for an arrow key, a mouse click, an edit, and a focus change. **Ask the b
 is** - TextBox::caretLineColumn.
 
 **Reading the current position can trigger layout.** `TextBox::bindCaretReadout` passes the
-formatted line and column to a callback on each caret move. Pass `InitialCaretReadout::Current`
-to read the position when connecting.
+formatted line and column to a callback on each caret move. The default,
+`InitialCaretReadout::OnFirstMove`, waits for the first move. Pass
+`InitialCaretReadout::Immediately` to receive the current position when connecting.
 
 ## TextBox SelectionChangeEvent
 
@@ -445,9 +446,8 @@ A one-line box a search is typed into, with a count of what was found at its rig
 CR, LF or NUL leave the previous query in place. `setSearchText(text)` leaves focus alone
 and rejects the same three characters. An empty value clears the query.
 
-**The owner does the searching.** The box raises OnSearch with what the user asked, and the owner
-answers with setResult, which sets the count. showList drops lines under the box - suggestions or
-history.
+**The owner does the searching.** Handle `onSearch` and call `setMatchStatus` with
+the selected match and the total count. Use `showList` for suggestions or search history.
 
 - Enter and Shift+Enter raise Next and Previous.
 - Escape hides the list, or with none shown raises End - the owner hands the focus back to what
@@ -464,7 +464,7 @@ both the search box and the searched text. Find calls `start()`. The two step ac
 `canStep()` for availability and pass FindTarget::Next or FindTarget::Previous to `step`.
 Rebinding replaces both listeners. Destroying the box disconnects them.
 
-A bound box refreshes both step actions on every call to setResult. Two pages can show
+A bound box refreshes both step actions on every call to `setMatchStatus`. Two pages can show
 the same count while only one of them can step through the current query.
 
 ## SearchBox handlePhraseSearch
@@ -485,12 +485,15 @@ SearchRequest::Pick.
 before an ordinary pick. Use DropListDismissal::ByOwner to keep results open while the user
 types or steps through matches. The owner calls hideList when the user opens a result.
 
-## SearchBox setResult
+## SearchBox setMatchStatus
+
+Pass a `SearchResult` pointer or a zero-based match index and a count.
+Use `nullptr` to clear the status or `std::nullopt` to show a count without a selection.
 
 A selected match shows its one-based position and the total, such as `2 of 7`.
 With no selected match, the box shows `? of 7` or `No results`.
 
-Call `setMatchCountSuffix(L"on page")` before `setResult` to label a count that covers
+Call `setMatchCountSuffix(L"on page")` before `setMatchStatus` to label a count that covers
 only part of the search. With no selected match, the box then shows `7 on page` or
 `0 on page`. Pass an empty suffix to restore the default labels.
 
