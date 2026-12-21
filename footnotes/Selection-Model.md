@@ -54,18 +54,22 @@ is built otherwise.
 
 ## ItemDragMode
 
-**Dragging from the background of a multi-selection view draws a selection rectangle.**
-`ItemDragMode` controls what happens when the drag starts on an item.
+**The mode applies to drags that start on an item.** A multi-selection view defaults to
+`SelectByRectangle`. Other stacks default to `None`. Dragging from the background of a
+multi-selection view always draws a selection rectangle, even with `ItemDragMode::None`.
 
-- `SelectByRectangle` starts a selection rectangle from an item. This is the default.
-- `ReorderSiblings` moves items within a single row or column as the pointer moves.
-- `ZoneDrop` offers Before in the top 30% of a row and Inside below it. At the end of a
-  group, the bottom 15% offers Before on the following outer row, or After on the last row
-  when there is no following row. An open header with visible children keeps its Inside zone.
+**Drag reordering requires a single row or column.** Use `Orientation::Horizontal` or
+`Orientation::Vertical`. A fixed sibling limits how far the items can move. Escape restores
+the original order.
 
-Pass `DragReordering::Enabled` to allow visible items to move. The view raises
-`CanDragItemEvent` to check which items the user can drag. In a multi-selection view, dragging
-a selected item moves the selected siblings together.
+For reordering and zone drops, `CanDragItemEvent` determines which items the user can drag.
+By default the stack allows visible items. Dragging a selected item also moves the selected
+siblings that the stack allows.
+
+**The pointer position determines the drop zone.** The top 30% of a row offers Before and
+the rest offers Inside. At the end of a group, the bottom 15% offers Before on the following
+outer row, or After on the last row when there is no following row. An open header with
+visible children keeps its Inside zone.
 
 **CanDropItemsEvent asks the application about a destination.** Set allowed to accept the zone.
 Set hint to the text describing the drop. The pointer holds a translucent snapshot of the pressed

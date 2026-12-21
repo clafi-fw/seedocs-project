@@ -1208,7 +1208,7 @@ instead, as a grid does - see Grid: its rows are that container's items, and Up,
 and the page keys travel out of it.
 A node shut over the current row makes its header the row either way - see Expander.
 
-Pass `DragReordering::Enabled` to `addNode` to let users reorder the node's child rows.
+Pass `ItemDragMode::ReorderSiblings` to `addNode` to let users reorder the node's child rows.
 Use `rows().onItemReorder` on the node to receive ItemReorderEvent.
 For a custom row derived from TreeItem or a custom header derived from TreeNodeHeader,
 pass `std::type_identity<Kind>{}` before the constructor arguments.
