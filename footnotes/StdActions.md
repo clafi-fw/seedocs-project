@@ -29,7 +29,7 @@ where that is beyond the framework's too.
 **The format is ClaFiTextFormat**, where one is given and states anything. TextBox gives its own.
 Plain text is advertised out of the conversion table.
 
-## takeText
+## readStyledText
 
 **The text an offer holds, over the sheet stated** - the application's where none is stated.
 
@@ -40,6 +40,6 @@ it is.
 A text pasted into a TextBox is taken over the sheet the box's text is over.
 
 If you already read the carried style sheet, pass that optional result as the third
-argument to `takeText`. An empty optional uses the destination sheet for decoding.
+argument to `readStyledText`. An empty optional uses the destination sheet for decoding.
 The two-argument call reads the carried sheet once. Both calls copy the decoded text
 to the destination sheet.

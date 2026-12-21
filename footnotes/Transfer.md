@@ -33,13 +33,13 @@ or `std::nullopt` without reading the content.
 For each requested format, a direct match takes priority over a single registered conversion.
 A conversion to an earlier choice takes priority over a direct match for a later choice.
 
-Pass the match to `Offer::take`. It reads `sourceFormat` and converts the payload to
+Pass the match to `Offer::readMatchedPayload`. It reads `sourceFormat` and converts the payload to
 `targetFormat` if the formats differ.
 
 ## ConversionTable
 
-**One step only.** A path of two steps is a conversion of its own, registered by whoever chose
-what it loses.
+`ConversionTable::instance().directTargetFormats(sourceFormat)` lists the targets of direct
+conversions in registration order. Register a separate converter for a multi-step conversion.
 
 Read outward, it says what a Source advertises beyond what it holds. Read inward, it says what an
 Offer can satisfy.
@@ -70,6 +70,7 @@ Call `registerByteCodec<F>()` during application setup. The format must satisfy
 returns `F::Content` or `std::optional<F::Content>`. An empty optional rejects the input
 and produces an empty payload.
 
+`ByteCodecTable::instance().registeredFormats()` lists formats in registration order.
 `ByteCodecTable::instance().find(format)` returns a pointer to the registered `ByteCodec`
 or null. For an unregistered custom format, `toBytes` and `fromBytes` pass the raw bytes
 through as a `std::string`. The platform handles standard formats.
@@ -113,7 +114,8 @@ The content is a wide string with LF line endings. Rich text has its own registe
 ## FileList
 
 **Use absolute paths to local files or folders.** Source::add takes a FileSelection. Read it
-with Transfer::take. The receiving application checks access and handles name conflicts.
+with `Transfer::readContent<Transfer::FileList>(offer)`. The receiving application checks
+access and handles name conflicts.
 
 - Windows uses Unicode CF_HDROP and Preferred DropEffect.
 - Wayland uses text/uri-list with x-special/gnome-copied-files and application/x-kde-cutselection.
