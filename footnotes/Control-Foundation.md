@@ -1110,10 +1110,9 @@ composes nothing is drawn in place, with no copy.
 
 ## WithTextLayout syncedLayout
 
-**Every measurement, the paint and every question put to the layout come through here**, so a
-position is never read off one build and drawn on another. The control's text is written freely
-between two paints; the stamp says when it moved, and takeText tells the layout before anything is
-read off it.
+Measurement, painting and hit testing use the same layout. When the control's text changes,
+`syncedLayout()` calls `syncLayoutText()` before using the layout. The default implementation
+supplies the entire text. `TextBox` can apply a pending edit instead.
 
 ## WithTextLayout positionedLayout
 
