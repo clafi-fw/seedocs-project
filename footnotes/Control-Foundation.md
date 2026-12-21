@@ -1139,15 +1139,19 @@ in order. See Control::searchTexts.
 - A nested container with its own result handles its own matches.
 - The search skips internal controls such as a scroll box's bars.
 
-**Call invalidateFound when text changes without a new layout.** Layout requests and caret
-moves already do this. The result also checks the searcher's revision and receives
-controlDeleted when a control is destroyed.
+**Call `Control::invalidateFound` when text changes without a new layout.** Layout requests
+and caret moves already do this. The control calls `invalidateMatches` on the nearest result.
+The result refreshes its matches on the next access. It also checks the searcher's revision
+and receives `controlDeleted` when a control is destroyed.
 
-**Read the current match with currentMatchControl and currentRangeIn.** The control pointer is
-null when there is no current match. Pass the control and text part to currentRangeIn to get
-the range to highlight. The result is empty for every other text.
+**Read the total with `matchCount` and the zero-based index with `currentMatchIndex`.**
+The index is empty when there is no current match.
 
-## SearchResult step
+**Use `currentMatchControl` and `currentMatchRangeIn` to locate the match.** The control
+pointer is null when there is no current match. Pass the control and text part to
+`currentMatchRangeIn` to get the range to highlight. The range is empty for every other text.
+
+## SearchResult moveToMatch
 
 **A step starts from the current match or the selection in its text.** If the text disappears,
 the search uses the first selection in reading order. A caret on either end of a match counts
@@ -1168,7 +1172,7 @@ layout if the control has just opened or has yet to be laid out.
 **Moving to another text calls `hideSearchMatch` on the previous one.** A text box collapses its
 selection to the caret if the selection still covers the previous match.
 
-## SearchResult stepFromControl
+## SearchResult moveToMatchFrom
 
 **Start at the first searchable text in the control or its children.** The search takes the
 first match at or after that text's selection start. If the text has no selection, the search
