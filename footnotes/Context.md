@@ -46,9 +46,9 @@ a frame of a theme transition. `kind()` identifies which occurred.
 
 ## ThemeSwitchKind
 
-- `Taken` means `AppContext::applyResolvedTheme()` applied the colors immediately. The window
-  displays them at its next scheduled paint.
-- `CrossingFrame` means a transition advanced. The window paints immediately to show the frame.
+- `AppliedImmediately` means the new colors took effect when the application called
+  `AppContext::applyResolvedTheme()`. The window shows them at its next scheduled paint.
+- `TransitionFrame` means a transition advanced. Visible windows paint the frame immediately.
 
 ## StyleMetricsSwitchEvent
 

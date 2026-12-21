@@ -15,6 +15,12 @@ alone to use the chart and benchmark.
 Set individual options in `Options::Stated`. When diagnostics are off, the option functions
 return false or `ApiErrors::Ignore`.
 
+## logThemeTransitions
+
+Enable `Options::Stated::LogThemeTransitions` in a diagnostic build to log theme transition
+frames. Each pair gives the interval between frames and the time spent painting the visible
+forms, both in milliseconds.
+
 ## diagnosticLog
 
 Writes a numbered line to the Output page of the diagnostic window and to the debugger's output.

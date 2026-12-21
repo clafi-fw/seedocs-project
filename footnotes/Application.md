@@ -10,6 +10,18 @@ The words that do not fit above a declaration.
 - `Application<Win32Platform, Direct2DBackend>` carries both, and starts on the one the config
   holds - see AppContext::backendChoice.
 
+## CommandLine
+
+**The command line owns the argument text.** Keep it alive while using the string views from
+`positionalArguments()` or `optionValue()`. An option given several times keeps its last value.
+Use `hasOption()` to check a flag because a flag has no value.
+
+## handleStandardOptionsAndErrors
+
+**Return the exit code when the function supplies one.** It handles `--help` and `--version`
+before reporting the first parse error. An empty result means the application can process its
+own options and positional arguments.
+
 ## reportCommandLineMisuse
 
 Return `reportCommandLineMisuse(commandLine, error)` for invalid command-line arguments.
