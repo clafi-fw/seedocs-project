@@ -476,7 +476,7 @@ the language's reader or by bracketBlocks and returns the folds in opening line 
 The `openingTag` spans the first through the last opening marker.
 
 **A closing line with trailing text stays visible.** This includes comments, statements
-and other blocks. The fold's `closer` still names that line.
+and other blocks. The fold's `closingLineIndex` still refers to that line.
 With `keepClosingLine` set, `hiddenLines()` ends just before it.
 Only closing text from hidden lines appears beside the ellipsis. If both lines of a
 two-line block stay visible, sourceBlocks omits that fold.

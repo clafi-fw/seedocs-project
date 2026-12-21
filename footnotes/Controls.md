@@ -714,7 +714,7 @@ ellipsis. Leave it empty for a heading with no closing text. Call collapseBlocks
 setting the text and blocks to start with the blocks folded.
 
 For editable text, override `layoutTextChanged(const Text&, const TextEdit*) const`.
-When the edit pointer is null, rebuild the block list and call `resetFolds()`.
+When the edit pointer is null, rebuild the block list and call `clearCollapsedBlocks()`.
 For an incremental edit, call `adjustFoldsForEdit` with the first and last affected
 paragraph indices before the edit and the change in paragraph count.
 
