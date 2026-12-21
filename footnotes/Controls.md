@@ -68,23 +68,25 @@ showed a different item. With no selection there is no item to restore.
 
 ## EditableDropdown
 
-**Set the initial text through box().** Its TextEditEvent reports changes made by typing and
-by choosing a value. The field stays on screen when the popup closes.
+**Set the initial text through `inputField()`.** Its `TextEditEvent` reports changes made by
+typing and by choosing a value. The field stays on screen when the popup closes.
 
 - F4, Alt+Down and the arrow button open the choices.
-- A single choice replaces the text and closes the popup. An empty TextItem with placeholder
+- A single choice replaces the text and closes the popup. An empty `TextItem` with placeholder
   text offers a way to clear the field.
-- With a DropdownListFormat, each checkbox updates the text and keeps the popup open.
+- With `multiValueFormat` set, each checkbox updates the text and keeps the popup open.
 - In read-only mode the user can inspect the choices and copy the text.
 
-## DropdownListFormat
+Set `EditableDropdownOptions::fieldTooltip` for the text field's tooltip and `maxMenuSize`
+to limit the size of the popup. Set `valuesEqual` to compare values using the application's
+rules. The default compares strings exactly.
 
-**Supply both functions.** The popup calls parse on the current text when it opens. Values
-outside the supplied items appear as additional choices. Each change calls format with the
-remaining values in order and any new choice at the end. Return one line of text.
+## DropdownMultiValueFormat
 
-Set EditableDropdownOptions::equal to compare names using the application's rules. The
-default compares the strings exactly.
+**Supply both functions in `EditableDropdownOptions::multiValueFormat`.** The popup calls
+`parse` on the current text when it opens. Values outside the supplied items appear as
+additional choices. Each change calls `format` with the remaining values in order and any
+new choice at the end. Return one line of text.
 
 ## ComboBox measureText
 
