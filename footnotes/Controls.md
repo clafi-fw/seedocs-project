@@ -1049,6 +1049,13 @@ shows just the lenses. This setting only applies to `SliderButtonMark::Magnifier
 color, call `syncFromChannel()` to update the thumb and the reference notch. The default keeps
 change notifications off. Pass `true` to notify listeners if the thumb position changes.
 
+Call `invalidateColorRamps()` to redraw the full range and the fine adjustment range
+on their next paint. The slider keeps a separate bitmap for each range.
+
+`appendValueText(text, phase)` appends the hue in degrees or the saturation or lightness
+as a percentage. During `EventPhase::Calculate`, it uses the maximum value so the label
+has room for the full range.
+
 ## ColorSliderGroup
 
 **The group connects sliders that edit the same color.** A change on one slider invalidates
