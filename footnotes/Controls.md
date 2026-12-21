@@ -444,23 +444,29 @@ to, Alt+Left and Alt+Right go on to whatever is above the box.
 
 ## SearchBox
 
-A one-line box a search is typed into, with a count of what was found at its right end.
+`startSearch(text)` focuses the field and selects the query. `startSearchFromSelection(source)`
+uses the selection in a focused text box. A null or unfocused source, empty text or text
+containing CR, LF or NUL leaves the previous query in place.
 
-`startSearch(text)` focuses the field and selects the query. Empty text and text containing
-CR, LF or NUL leave the previous query in place. `setSearchText(text)` leaves focus alone
-and rejects the same three characters. An empty value clears the query.
+`setSearchText(text)` leaves focus alone and rejects the same three characters. An empty
+value clears the query. Undo restores the previous text after a clear.
 
-**The owner does the searching.** Handle `onSearch` and call `setMatchStatus` with
-the selected match and the total count. Use `showList` for suggestions or search history.
+**The owner does the searching.** Handle `onSearch` and read `SearchEvent::request`.
+Call `setMatchStatus` with the selected match and the total count. Use `showList` for
+suggestions or search history.
 
-- Enter and Shift+Enter raise Next and Previous.
-- Escape hides the list, or with none shown raises End - the owner hands the focus back to what
-  was searched.
-- Previous, Next and Clear appear after the count while the box holds text. They answer mouse
-  clicks only, and Previous and Next are dimmed while the count is zero.
+- `SearchRequest::RunQuery` requests a search when the text changes, including when it
+  becomes empty. Down also requests the query again if a hidden list still has items.
+- `SearchRequest::NextMatch` and `SearchRequest::PreviousMatch` move through matches.
+  With no list item highlighted, Enter requests the next match and Shift+Enter the previous one.
+- `SearchRequest::PickListItem` identifies a choice from the list. Read the zero-based
+  index in `SearchEvent::itemIndex`.
+- `SearchRequest::RestoreFocus` asks the owner to return focus to the searched content.
+  Escape hides an open list first. With the list closed, Escape requests focus restoration
+  and keeps the query.
 
-**Escape keeps the text**, so the search stays while the user reads what it found. Typing and
-Clear empty the box as edits, and Undo brings the words back.
+The Previous, Next and Clear buttons appear when the query contains text. Previous and Next
+are disabled when the match count is zero.
 
 **Ctrl+F, F3 and Shift+F3** are StdActions::find, findNext and findPrevious.
 Call `bindFindActions(host, start, canStep, step)` with a host that receives actions from
@@ -473,21 +479,22 @@ the same count while only one of them can step through the current query.
 
 ## SearchBox handlePhraseSearch
 
-Pass the active result for Next and Previous, or null when there is no page. The optional last
-argument is the control to focus on End. The box uses it only for this request, so the owner can
-supply the current page after a tab switch. The owner handles Pick.
+Pass the active `SearchResult` for `RunQuery`, `NextMatch` and `PreviousMatch`, or
+`nullptr` when there is no page. For `RestoreFocus`, the optional last argument specifies
+which control to focus. The box uses it only for this request, so the owner can supply the
+current page after a tab switch. The owner handles `PickListItem`.
 
 ## SearchBox listKeepOpenModifiers
 
 **Hold all configured modifiers to keep the list open after a pick.** For example, set Alt to
 let the user open several results in background tabs with Alt+Enter. Each pick still raises
-SearchRequest::Pick.
+`SearchRequest::PickListItem`.
 
 ## SearchBox listDismissal
 
-**Choose who closes the list.** DropListDismissal::OnPick closes it on Previous or Next and
-before an ordinary pick. Use DropListDismissal::ByOwner to keep results open while the user
-types or steps through matches. The owner calls hideList when the user opens a result.
+`DropListDismissal::OnPick` closes the list on `PreviousMatch` or `NextMatch` and before
+an ordinary pick. Use `DropListDismissal::ByOwner` to keep results open while the user
+types or steps through matches. The owner calls `hideList()` when the user opens a result.
 
 ## SearchBox setMatchStatus
 
@@ -507,14 +514,14 @@ only part of the search. With no selected match, the box then shows `7 on page` 
 Read the highlighted index with highlightedListIndex and change it with highlightListItem.
 
 - Down highlights the first item. Up on the first item clears the highlight.
-- Enter on the highlighted item or a click on any item raises SearchRequest::Pick.
-  SearchEvent::itemIndex identifies the chosen item.
-- Enter with no highlight raises Next. Shift+Enter raises Previous.
+- Enter on the highlighted item or a click on any item raises `SearchRequest::PickListItem`.
+  `SearchEvent::itemIndex` identifies the chosen item.
+- Enter with no highlight raises `NextMatch`. Shift+Enter raises `PreviousMatch`.
 - Escape, Tab and loss of focus hide the list.
 
-**Hiding the list keeps its items.** Check listShown for visibility and hasListItems for
-content. If the hidden list still has items, Down raises Search so the owner can show it again.
-Passing an empty list to showList clears the items and hides the list.
+**Hiding the list keeps its items.** Check `listShown()` for visibility and `hasListItems()`
+for content. If the hidden list still has items, Down raises `RunQuery` so the owner can
+show it again. Passing an empty list to `showList` clears the items and hides the list.
 
 ## ScrollBars::Auto
 
