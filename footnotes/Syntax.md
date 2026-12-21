@@ -166,7 +166,7 @@ properties, and those carry no members of their own.
 
 **The list is the host's.** A box refers to it and copies nothing, so the host keeps it alive.
 
-## completionPlace
+## completionContextAt
 
 The word runs back from the caret over the language's name characters. It includes a leading
 name escape, so completing `obj.&be` replaces `&be` and keeps `obj` as the subject.
@@ -175,7 +175,7 @@ name escape, so completing `obj.&be` replaces `&be` and keeps `obj` as the subje
 - **A dot means a member** after a name that is not a number, or after a call's or an index's
   closing bracket. A range's second dot and a decimal point mean none.
 
-## completionMatches
+## matchesCompletionPrefix
 
 **The case rule is the language's** - any case with `ignoreCase`, the exact case without it.
 completionNameLess sorts by the same rule, so an exact match lists ahead of the longer names it
@@ -280,7 +280,7 @@ Check the argument index against the number of ranges before indexing the list.
 the start of that line. `argumentIndex` identifies the argument at the caret. All three values
 start at zero.
 
-## completionCall
+## enclosingCallAt
 
 The walk goes back from the caret, over the lines above, to the bracket left open. On the way it
 counts the brackets closed and the commas at the caret's depth. A bracket, a comma or a semicolon
@@ -300,7 +300,7 @@ What is before the open bracket decides:
 with no call. Until then it reads on above the caret's line, so a call may span lines. A caret
 inside a string still has the call around it.
 
-## completionCallee
+## resolveCallee
 
 - **A single name** is one the text declares, in force at the caret - the innermost of several, of
   any kind, so a variable of the routine's name shadows it. Failing that, it is one the host
@@ -339,20 +339,18 @@ ones, and the key may take others too - a category of the user's own.
 Set `allowsMultipleValues` for comma-separated values. Completion then matches the item at the
 caret and skips values already present in the other items.
 
-## TitlePlace
+## TitleCompletionContext
 
 `excludedNames` contains the keys on other lines when completing a key. When completing a list
 item it contains the other values on that line. These names are views into the source text.
 
-## completionTitlePlace
+## titleCompletionContextAt
 
-**A line has a place** when it opens with the block's prefix, and the caret is at or past the
-prefix's end.
+A title line starts with the block's prefix. Completion starts at the end of that prefix.
 
-- **Up to the end of the name after the prefix**, the place is the key. The keys the block's other
-  lines state are left out - a key is stated once.
-- **Past the key, its blanks and an equals sign**, the place is a value of that key - a key the
-  block knows, and one that lists its values. Any other sign, `:=` among them, gives no place.
+- **Key completion** applies through the end of the key name. It excludes keys on other lines.
+- **Value completion** applies after the key, optional blanks and an equals sign. The key must
+  declare a list of values. Other separators, including `:=`, disable completion.
 - **In a list**, the value is the text between the commas around the caret. The values of the
   line's other items are left out.
 - **For a key taking one value**, the value is the whole text after the sign, so a value holding
