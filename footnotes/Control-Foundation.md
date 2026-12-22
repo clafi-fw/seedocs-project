@@ -221,36 +221,51 @@ already current leaves the selection as it is.
 **The call reads nothing of the user's input.** The keys held and the device that acted last play
 no part. A container takes the control as a key with no modifier held would bring the focus to it.
 
-**A control that cannot take the focus throws** `std::logic_error`: one that is hidden or stands in
-something hidden, one whose window is not up, one disabled, and one that answers neither
-NavigationReach::Yes nor MouseFocus::Self. Where any of that can happen by the time of the call,
-call trySetFocus.
+**The control asks its parents to reveal it.** A page control selects the page and an
+expander opens its body. If you hid the control or an ancestor, the request stops before
+opening any container.
 
-**The focus is only ever on something on screen.** A window that is built but not yet shown opens
-where its root's current item says - see Control makeCurrentItem.
-
-Scrolling the control into view is the caller's - see scrollIntoView.
+The form must be visible. The control must be enabled and accept focus through
+`NavigationReach::Yes` or `MouseFocus::Self`. If it cannot take focus, `setFocus()`
+throws `std::logic_error`. To select the initial item before showing a window, call
+`makeCurrentItem()`.
 
 ## Control trySetFocus
 
-**setFocus where the control can take the focus, and nothing where it cannot.** It answers which.
-It suits a control named some time before the call, which may have been hidden or disabled since -
-a focus handed back to where it came from, a match in a section shut since it was found.
+**The same reveal and focus rules apply as for `setFocus()`.** The call returns false
+if the control cannot take focus. Pass `ScrollIntoView::Yes` to scroll on success.
+Scrolling waits for layout if the control has just been revealed. The default leaves
+scrolling to the caller.
 
-Pass `ScrollIntoView::Yes` to scroll immediately after the control takes focus. The default
-leaves scrolling to the caller. A failed attempt leaves the scroll position unchanged.
+## Control visible
 
-## Control visibleInTree
+**The caller sets visibility.** `visible()` reports the setting made with `setVisible()`,
+`show()`, `hide()` or `toggleVisible()`. Switching pages and folding sections preserve it.
 
-**The check starts with the control itself.** It stops before the supplied ancestor or at the
-top of the tree. Check the form separately when deciding whether a control can take focus.
+## Control shown
+
+**The parent also decides what participates in layout.** An inactive page or the body
+of a folded section returns false from `shown()`. Opening a section keeps a body you
+hid out of the layout. A required part, such as the dropdown strip of an editable
+combo box, stays shown.
+
+A container can call `suppressChild(child, true)` to leave the child out of layout,
+painting and navigation. Pass false to use the child's own visibility again.
+`adjustChildVisibility(child, true)` keeps a required part shown. Pass `std::nullopt`
+to remove the override. `shownChanged()` runs when the local result changes.
+
+## Control shownInTree
+
+**Start at the control itself.** `shownInTree()` checks `shown()` up to the root.
+Pass an ancestor to stop before it. A child of a folded body can return true from
+`shown()` and false from `shownInTree()`. A walk from the root can test just
+`shown()` at each step. The form has its own visibility setting.
 
 ## Control directChildContaining
 
 `container.directChildContaining(hit)` returns the immediate child containing the hit.
 The result is null for the container itself, an outside control or a null hit.
-`Control::isNotNullAndVisible(child)` checks the pointer and the child's own visibility
-flag. Use `visibleInTree` to include ancestor visibility.
+`Control::isNotNullAndShown(child)` checks the pointer and the child's `shown()` state.
 
 ## Control findAncestor
 
@@ -354,11 +369,11 @@ after it, whatever order the properties arrive in, so a MinSize overrides the st
 
 ## Control reveal
 
-**The control opens its enclosing containers from the host down.** Each parent uses
-`childSearchPolicy` to identify children it can reveal, such as an expander's body or a
-grid section's rows. For each hidden child marked `ChildSearchPolicy::RevealOnMatch`,
-the parent calls `revealChild`. A search uses this to show a match. A page can also use
-it to show the row named in a URL.
+**The control opens its enclosing containers from the host down.** Each parent can
+implement `revealChild` to select a page or open a folded section. The call returns
+true if it revealed anything. It leaves the host and the caller's visibility settings
+unchanged. A search uses this to show a match. A page can use it to show a row named
+in a URL.
 
 ## LayoutPass
 
@@ -1146,12 +1161,12 @@ holds a pointer to its result. Either object can be destroyed first.
 in order. A nested container with its own result handles its own matches.
 See `Control::visitSearchTexts`.
 
-**The parent chooses a `ChildSearchPolicy` for each child through `childSearchPolicy`.**
+**Search skips children the caller has hidden.** The parent can exclude other subtrees
+by overriding `isChildSearchable`. The default returns true. A page control searches
+only its current page. A scroll box excludes its scroll bars.
 
-- `VisibleOnly` searches the child while it is visible. This is the default.
-- `RevealOnMatch` includes hidden children. Matches inside a collapsed expander count
-  before it opens. Moving to a match opens the expander.
-- `Skip` excludes the entire subtree. A scroll box uses it for its scroll bars.
+Matches inside a folded expander or grid section count before it opens. Moving to a
+match reveals the enclosing sections.
 
 **Call `Control::invalidateSearchMatches` when text changes without a new layout.** Layout requests
 and caret moves already do this. The control calls `invalidateMatches` on the nearest result.

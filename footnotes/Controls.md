@@ -44,8 +44,9 @@ Without a selection, `selectedItemIndex()` returns `std::nullopt` and `selectedI
 `nullptr`. These results also apply while the index lies outside a shared list.
 Call `setSelectedItemIndex(index)` with a zero-based index.
 
-**An editable combo box keeps its dropdown strip visible.** Press the face to edit the value
-or the strip to open the list. An empty list shows “No items”. The face shows the same
+**An editable combo box always shows its dropdown strip.** The strip's `shown()`
+stays true even if you call `hide()` on it. Press the face to edit the value or the
+strip to open the list. An empty list shows “No items”. The face shows the same
 message unless you supply `PlaceholderText`. The placeholder is never a selectable item.
 
 **The editor matches plain text.** `textWithoutInlineObjects(text)` removes inline object

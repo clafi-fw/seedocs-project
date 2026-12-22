@@ -4,8 +4,8 @@ The words that do not fit above a declaration.
 
 ## ContainerBase
 
-`hasVisibleChild()` checks the visibility of each direct child. It stops at the first
-visible one, even if the viewport clips that child.
+`hasShownChild()` returns true when any direct child returns true from `shown()`,
+even if the viewport clips that child.
 
 **Overlay entries change paint order and clipping only.** addOverlayControl lists a control at
 any depth below this container, to paint in a second pass over the other children. Listing one
@@ -59,8 +59,7 @@ VisualStateIndex::Current, is not gated on the keyboard.
 **A focus scope moves the current item itself**, following whatever the user acts on - a click,
 or the focus arriving from the keyboard - holds the focus for it, and answers for which of its
 items is selected - see FocusScope. A container whose current item is settled elsewhere is no
-scope: PageControl's is whichever page was made visible, and the tab strip is what makes one
-visible.
+scope. A page control keeps the selected page as its current item.
 
 **A container standing in a focus scope is no scope of its own.** A grid on a page that keeps the
 current item is built with FocusScope::No, NavigationReach::No and MouseFocus::Parent: its rows are
@@ -272,6 +271,10 @@ edge or centered keeps its own size inside it. Filled items all come out the sam
 
 ## PageControl
 
+**Select a page with `setCurrentItem(page)`.** Each page keeps its own `visible()`
+setting. Calling `show()` on an inactive page leaves the selection unchanged. Focusing
+a control on another page selects that page and its bound tab.
+
 **The focus goes with the switch.** A page control holding the focus - a container holds what its
 child holds, so this is a focus in the page that shows - enters the page it turns to as a show
 enters it: at the page's current item, else at its first stop - see ContainerBase currentItem. A
@@ -284,13 +287,14 @@ deleted after.
 
 ## PageSizing
 
-`CurrentPage` measures only the visible page. `AllPages` uses the maximum width and maximum
-height across all pages. A wide page and a tall page can each determine one dimension.
+Both modes exclude pages hidden with `hide()`. `CurrentPage` measures the current page
+when shown. `AllPages` uses the maximum width and maximum height across eligible pages.
+A wide page and a tall page can each determine one dimension.
 
-With `AllPages`, the control measures hidden pages once and repeats the measurement when a page
-is added or removed, the scale changes or the text engine's layout generation changes.
-If a hidden page grows on its own, the control keeps the cached size until it measures the
-page again.
+With `AllPages`, the control measures inactive pages once and repeats the measurement
+when a page is added or removed, its visibility changes, the scale changes or the text
+engine's layout generation changes. If an inactive page grows on its own, the control
+keeps the cached size until it measures the page again.
 
 ## TabPlacement
 
@@ -300,7 +304,9 @@ page again.
 
 Use `tabStrip()` to access the strip. `TabStripPadding` and `TabStripSpacing` override the
 defaults for its view mode. Call `addTabFor(page, caption)` or pass `TabPageBinding{ page }` to
-`addTab()` to show that page when the tab is selected.
+`addTab()` to show that page when the tab is selected. Call `strip.bindPages(pages)`
+to connect a standalone strip to a `PageControl`. `TabbedBox` makes this connection
+when it creates the strip.
 
 ## Tab
 
