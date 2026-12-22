@@ -210,6 +210,16 @@ Rename is offered only where the list is given a DocumentEditHandler.
 and Cancel, and Save calls saveEdits with that question's Save button as the initiator. A question
 of the page's own then stands over the browser's.
 
+## DocumentsBasePage pageAs
+
+**A page answers for each type that identifies itself in its constructor.** DocumentsBasePage,
+DocumentsHomePageBase and DocumentPage do this already. To look up a derived type such as
+SearchPage, call `identifyPage(*this)` in the SearchPage constructor.
+
+`DocumentsBasePage::pageAs<SearchPage>(tab.page())` returns a pointer to that page or
+`nullptr` if the page is absent or does not identify itself as SearchPage. A const source
+gives a pointer to a const page. The application can use Tag independently.
+
 ## DocumentsHomePageBase
 
 **The derived page connects its tiles once**, from its constructor, through connectTiles. It builds
