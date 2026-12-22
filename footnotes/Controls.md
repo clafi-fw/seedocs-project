@@ -302,33 +302,37 @@ editor closes. A refused Enter leaves the editor open and sends no event yet.
 
 **Defer removal of the control until the event handler has returned.**
 
+## AllowLineBreaks
+
+**The default is `Yes`.** Set `AllowLineBreaks::No` to keep edits on one logical line.
+`WordWrap::Yes` can still display that line across several rows.
+
+**With `AllowLineBreaks::No`, the box rejects the whole paste or replacement** if it
+contains a carriage return, line feed or null character. `replaceSelectedText` and
+`replaceAllText` return false on refusal. The box displays an error and preserves
+the text, selection and undo history.
+
+**The host supplies the initial and saved values.** Use `TextBox::isValidSingleLine(value)`
+to check them before assignment. Call `showSingleLineError()` to report a failed check.
+Pass a message to explain the restriction for a specific field.
+
 ## EnterBehavior
 
 **Enter outside edit mode starts an edit.** This property controls Enter inside edit mode.
 
 - Automatic uses Submit in a switchable box and LineBreak in an always-editable box.
-- LineBreak inserts a line break. A switchable box still submits when focus leaves.
+- LineBreak requests a line break. A switchable box still submits when focus leaves.
 - Submit offers the value in a switchable box. An always-editable box passes Enter to
   the host, which can submit the value and close the form.
 
-Shift+Enter inserts a line break in a multiline box. A suggestion list can handle keys
-through onEditModeKeyDown before the caret moves.
-
-## SingleLinePrompt
-
-Return and Shift+Return leave the text on one line. A carriage return, line feed or null
-character prevents a paste or a replacement.
-
-Use `isValidSingleLine(value)` for a silent check. Call `validateAndShowError(value)`
-to display an error if the check fails. Pass a second argument to supply the message.
-
-To display the error after a separate check, call `showSingleLineError()`. For example,
-select the tab containing the field before showing the error.
-
-`tryReplaceValue(value)` checks the value and replaces the text in one edit. If the check
-fails, it returns false and leaves the text, selection and undo history intact.
+**Shift+Enter requests a line break with any EnterBehavior.** A box with
+`AllowLineBreaks::No` skips the insertion. The parent can still handle the key.
+For example, SearchBox uses Shift+Enter to select the previous match.
+A suggestion list can handle keys through onEditModeKeyDown before the caret moves.
 
 ## SuggestionPrompt
+
+The defaults are `AllowLineBreaks::No`, `WordWrap::No` and `EnterBehavior::Submit`.
 
 **Return PromptSuggestions from suggestions.** Fill items with the available choices. Set
 highlightedIndex to highlight one as the list opens. An edit that leaves the caret at the end

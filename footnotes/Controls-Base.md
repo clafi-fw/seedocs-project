@@ -274,9 +274,9 @@ it off again as the search moves on.
 
 ## WithEditMode takesLineBreaks
 
-The host receives the modifiers held with Return. Return contributes a character only
-when the host accepts a line break. TextBox uses EnterBehavior and the Shift key to
-decide. Word wrapping is independent of this setting.
+The host receives the modifiers held with Return. TextBox uses EnterBehavior and the
+Shift key to decide whether Return requests a line break. AllowLineBreaks determines
+whether the box accepts that request. WordWrap controls how the text fits the width.
 
 ## EditMode
 
