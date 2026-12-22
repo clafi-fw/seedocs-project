@@ -326,10 +326,29 @@ Pass a message to explain the restriction for a specific field.
   the host, which can submit the value and close the form.
 
 **Shift+Enter requests a line break with any EnterBehavior.** A box with
-`AllowLineBreaks::No` skips the insertion. The parent can still handle the key.
-For example, SearchBox uses Shift+Enter to select the previous match.
-A suggestion list handles its keys first. The box passes other keys to onEditModeKeyDown
-before moving the caret.
+`AllowLineBreaks::No` skips the insertion. A search box uses Shift+Enter to pick the
+highlighted result or, with no highlight, to move to the previous match.
+
+## TextBox setDropList
+
+**Call `box.setDropList(onPick, options)` to supply rows yourself.** The handler receives
+a DropListPick with the zero-based `itemIndex`, the key modifiers and the input stamp.
+Picking a row leaves the text, selection and undo history unchanged.
+
+**Call `box.showList(items, highlightedIndex, placement, anchor)` to show the rows.** Only
+`items` is required. The default is no highlight and BottomLeft placement under the box.
+Pass a pointer to a containing control to anchor the list to it.
+
+- Read the highlight with `highlightedListIndex()` and move it with `highlightListItem(index)`.
+- `hideList()` closes the popup and keeps the rows. Passing empty items to `showList` clears them.
+  Check `isListOpen()` for visibility and `hasListItems()` for content.
+- The list handles its keys first. The box passes remaining keys to `onEditModeKeyDown`
+  before moving the caret. Escape, Tab and loss of focus close the list.
+
+**A box has one list.** Calling `setDropList` replaces any EditSuggestionProvider.
+Call `setDropList({})` to detach the handler. Attaching a provider replaces the handler
+and the box ignores calls to `showList` while the provider supplies the rows.
+The box keeps the list closed while read-only or outside edit mode.
 
 ## EditSuggestionProvider
 
@@ -344,6 +363,8 @@ An empty list closes the popup.
 - `SuggestionRequest::Typed` asks for matches after an edit.
 - `SuggestionRequest::All` asks for all choices. Press F4 or Alt+Down, or call
   `showAllSuggestions()` from a button.
+
+Enter picks the highlighted suggestion. Shift+Enter keeps its usual line break behavior.
 
 **Return the replacement from `replacementText(itemIndex)`.** The index refers to the latest
 list. Return `std::nullopt` to leave the text alone. The box applies a replacement in one
@@ -363,7 +384,7 @@ replacement. Without a callback the user can continue editing.
 - `onlyAtEnd` limits automatic requests to edits that leave a bare caret at the end.
 - `afterLayout` waits for the layout to settle and combines pending edits into one request.
 
-**Call `hideSuggestions()` to close the list and cancel a pending refresh.** Leaving edit
+**Call `hideList()` to close the list and cancel a pending refresh.** Leaving edit
 mode, losing focus or detaching the provider also closes the list.
 
 ## InPlaceEditForm
@@ -569,9 +590,10 @@ only part of the search. With no selected match, the box then shows `7 on page` 
 Read the highlighted index with highlightedListIndex and change it with highlightListItem.
 
 - Down highlights the first item. Up on the first item clears the highlight.
-- Enter on the highlighted item or a click on any item raises `SearchRequest::PickListItem`.
-  `SearchEvent::itemIndex` identifies the chosen item.
-- Enter with no highlight raises `NextMatch`. Shift+Enter raises `PreviousMatch`.
+- Enter or Shift+Enter on the highlighted item, or a click on any item, raises
+  `SearchRequest::PickListItem`. Read `itemIndex`, `modifiers` and `stamp` from SearchEvent.
+  The query, selection and undo history stay unchanged.
+- With no highlight, Enter raises `NextMatch` and Shift+Enter raises `PreviousMatch`.
 - Escape, Tab and loss of focus hide the list.
 
 **Hiding the list keeps its items.** Check `isListOpen()` for visibility and `hasListItems()`
@@ -670,7 +692,7 @@ The default answers none, and the editor lists nothing - see SuggestionList.
 
 ## DropList
 
-`SearchBox`, `CodeBox` and in-place editors use `DropList` to show choices.
+`TextBox` uses `DropList` for search results and edit suggestions. `CodeBox` uses it for completions.
 
 **The target keeps keyboard focus.** It passes keys to `DropList::handleKeyDown`. The list
 receives pointer input directly.
