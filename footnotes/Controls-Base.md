@@ -261,7 +261,7 @@ window - the looks of a focused control, on the part the keys move.
 A host that takes line breaks can type Return as one. Other characters reach editModeCharPress
 only in edit mode. The Return used to enter or submit contributes no character.
 
-**Return, focus loss and EditMode::No call tryAcceptEdit.** Returning false keeps the mode
+**Submission calls tryAcceptEdit.** Returning false keeps the mode
 on. A text box does this on a refused Return. On focus loss it preserves a refused draft
 for correction at the next entry. Escape bypasses submission and restores the original
 text or slider position. The host receives editModeLeft when the mode turns off.
@@ -274,9 +274,9 @@ it off again as the search moves on.
 
 ## WithEditMode takesLineBreaks
 
-**Its own answer, not wrapping.** A box wraps the words it is given whether or not it lets the
-user type a line break, so the host says outright. The default is no: in every control the mode
-switches, Return accepts.
+The host receives the modifiers held with Return. Return contributes a character only
+when the host accepts a line break. TextBox uses EnterBehavior and the Shift key to
+decide. Word wrapping is independent of this setting.
 
 ## EditMode
 

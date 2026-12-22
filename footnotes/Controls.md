@@ -229,7 +229,7 @@ empty range both start at zero. Select-all ends at the current text length.
 
 ## TextBox
 
-**A switchable box starts an edit on entry.** Return, focus loss and
+**A switchable box starts an edit on entry.** By default, Return, focus loss and
 `setEditMode(EditMode::No)` submit it. Connect onAcceptEdit to write the changed value.
 Escape restores the original text, formatting and links in one undo step.
 
@@ -240,6 +240,9 @@ history that refers to the previous text.
 **A box with EditModeSwitching::No stays in edit mode.** A host that needs submission
 calls beginEdit after filling it and submitEdit when the user confirms. An in-place editor
 starts before it inserts the opening keystroke. A PromptDialog submits even unchanged text.
+
+The popup uses textOriginInForm to align the text with the value it covers. A newly
+opened form ignores the queued character from the key that opened it.
 
 ## TextBox history
 
@@ -299,13 +302,17 @@ editor closes. A refused Enter leaves the editor open and sends no event yet.
 
 **Defer removal of the control until the event handler has returned.**
 
-## PromptBox
+## EnterBehavior
 
-In-place editors and `MessageBoxBase` dialogs use a `PromptBox` for text input.
-`textOriginInForm()` returns the position of its first glyph in form coordinates.
+**Enter outside edit mode starts an edit.** This property controls Enter inside edit mode.
 
-The box ignores characters queued before its first key press. Shift+Return inserts
-a line break. Return submits a switchable box or passes to the form in an always-editable box.
+- Automatic uses Submit in a switchable box and LineBreak in an always-editable box.
+- LineBreak inserts a line break. A switchable box still submits when focus leaves.
+- Submit offers the value in a switchable box. An always-editable box passes Enter to
+  the host, which can submit the value and close the form.
+
+Shift+Enter inserts a line break in a multiline box. A suggestion list can handle keys
+through onEditModeKeyDown before the caret moves.
 
 ## SingleLinePrompt
 

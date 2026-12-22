@@ -932,7 +932,8 @@ a message about the whole window over that window.
 **It lasts as long as that window.** Moving the pointer to another control, or any user action,
 hides and forgets it, with no timer. A second message replaces the first.
 
-**What a control says every time it is asked belongs in its nestedAdjustTooltip** - see PromptBox.
+**Use nestedAdjustTooltip for a message that stays available on hover.** TextBox does this
+for a refused value.
 
 ## GetShortcutEvent
 
