@@ -204,10 +204,9 @@ are destroyed when it closes.
 
 ## SubmenuOpener
 
-**Activating the item opens its submenu.** An item created from an action uses
-`ActionPresenterRole::SubmenuOpener`. It builds the submenu from the action's items
-without invoking the action. An item created with a `MenuContentBuilder` calls the
-builder to fill the submenu.
+**Activating the item opens its submenu.** An item created from an action builds the
+submenu from the action's child commands without invoking the parent action. An item
+created with a `MenuContentBuilder` calls the builder to fill the submenu.
 
 ## HistoryButton
 

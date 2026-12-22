@@ -105,20 +105,6 @@ The root control's FocusScope and the other input answers are separate, for how 
 part in focus and selection. A popup list whose root tracks a current item is `WindowRole::Menu`
 with a `FocusScope::Yes` root.
 
-## ActionPresenterRole
-
-`Action::attach` takes a role as its second argument. The default is `Button`. When you
-pass an `Action` to a control's constructor, you can also pass an `ActionPresenterRole`.
-`RichControl::actionPresenterRole()` returns the control's role.
-
-- `Button` invokes the action on click. Its tooltip includes the caption and shortcut.
-- `MenuItem` invokes the action on click. It shows the name and shortcut in the menu.
-- `SecondaryButton` shows the action on a split button's dropdown strip. The split button
-  invokes the action when the strip is pressed. For example, the main button can run Save
-  and the strip can run Save As.
-- `SubmenuOpener` opens a submenu of the action's child commands. Opening the submenu
-  does not invoke the parent action.
-
 ## ActionState
 
 **Asked for, never stored.** Control::state walks up the parent chain for the answer.

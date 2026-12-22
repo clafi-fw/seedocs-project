@@ -453,9 +453,8 @@ does not count.
 **Only an interactive control lights up hot and pressed**, and only one lends its look to a child
 painted inside it. A label or a plain container has no state of its own.
 
-An action attached to a noninteractive control throws `std::logic_error` on the first
-state query unless the role is `ActionPresenterRole::SecondaryButton`. The split button
-handles presses on its dropdown strip.
+An action requires an interactive presenter. If `isInteractive()` returns false, the first
+state query reports a logic error before the control's first paint.
 
 ## DoubleClickEvent
 
@@ -567,21 +566,30 @@ When a control outside the editor claims the action, the editor first offers the
 A refusal cancels the command. After acceptance the action checks its state again and focuses
 the subject if it can take focus, then delivers the click.
 
-**A control given an action as a property presents it.** Its `ActionPresenterRole` property
-defaults to `Button`.
+**Pass an action to the control's constructor or call `action.attach(control)`.** The
+control handles clicks the same way in both cases. Call `action.detach(control)` to
+disconnect it.
 
 ## Action presenter words
 
-**The action writes its words into a presenter that has none**, when the presenter attaches and
-again at every invalidateText, and takes them back when the presenter is detached. A presenter
-with words of its own keeps them: the action's words are for a presenter that states nothing, and
-the decision is made as the two meet. A control given the action as a property attaches once its
-own text is bound, which is what makes that decision answerable.
+**The control keeps its own text.** If the control has no text when it attaches, the action
+supplies the caption, updates it on `invalidateText()` and clears it on detach. A control
+given an action in its constructor binds its own text before it attaches.
 
-**A command with child commands opens a submenu.** Use `setItems` to supply the commands.
-A null entry separates groups. The menu creates a `SubmenuOpener` for the parent action.
-Its `ActionPresenterRole::SubmenuOpener` role lets it open the submenu without invoking
-the parent action.
+**The control decides how to handle a click.** By default, `RichControl::invokeActionOnClick`
+invokes the action with the control as its presenter. A `SubmenuOpener` opens its submenu
+without invoking the parent action. A split button handles its dropdown strip's click
+and the dropdown keys through the same command.
+
+**Use `setItems` to supply child commands.** A null entry separates groups. The menu
+creates a `SubmenuOpener` for the parent action.
+
+## keepsInPlaceEditForAction
+
+For a presenter with `MouseFocus::Keep`, this method determines whether an outside
+press leaves the editor open for the command. An attached toolbar button keeps the
+editor open until the click. A `MenuItem` allows the popup to close on press. A press
+on a split button's strip follows the focus policy of the whole button.
 
 ## Action adjustTooltip
 
@@ -644,10 +652,11 @@ ends. An empty bitmap shows the action tooltip alone.
 runs it, in bold; the body is what the control or its action states. Either part stands on its own,
 and with neither there is no tooltip.
 
-**The presenter states the caption and the key**, for the role it takes and the face it draws:
+**The control supplies the tooltip header.**
 
-- A button shows its caption and the shortcut from GetShortcutEvent. A handler can supply a
-  caption for a tooltip without a body. The button appends the shortcut.
+- A button, including a `MenuCommand` on the command bar, shows its caption and the
+  shortcut from `GetShortcutEvent`. A handler can supply a caption for a tooltip without
+  a body. The button appends the shortcut.
 - `MenuItem` and `SubmenuOpener` show the command name and shortcut in the menu. Their
   tooltips contain only what the handler or action supplies.
 
