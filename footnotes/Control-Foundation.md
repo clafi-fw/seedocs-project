@@ -453,8 +453,9 @@ does not count.
 **Only an interactive control lights up hot and pressed**, and only one lends its look to a child
 painted inside it. A label or a plain container has no state of its own.
 
-An action attached to a noninteractive control requires `ActionPresenterRole::DisplayOnly`.
-With any other role, the first state query throws `std::logic_error`.
+An action attached to a noninteractive control throws `std::logic_error` on the first
+state query unless the role is `ActionPresenterRole::SecondaryButton`. The split button
+handles presses on its dropdown strip.
 
 ## DoubleClickEvent
 

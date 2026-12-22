@@ -113,8 +113,9 @@ pass an `Action` to a control's constructor, you can also pass an `ActionPresent
 
 - `Button` invokes the action on click. Its tooltip includes the caption and shortcut.
 - `MenuItem` invokes the action on click. It shows the name and shortcut in the menu.
-- `DisplayOnly` shows the action and leaves invocation to another control. A split button
-  uses this role for the dropdown strip and handles the press itself.
+- `SecondaryButton` shows the action on a split button's dropdown strip. The split button
+  invokes the action when the strip is pressed. For example, the main button can run Save
+  and the strip can run Save As.
 - `SubmenuOpener` opens a submenu of the action's child commands. Opening the submenu
   does not invoke the parent action.
 
