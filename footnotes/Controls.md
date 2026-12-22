@@ -41,7 +41,12 @@ for the list cuts the window as well, and the vertical bar comes up - see Scroll
 
 **The initial selection is optional.** Pass `SelectedItemIndex{ 0 }` to select the first item.
 Without a selection, `selectedItemIndex()` returns `std::nullopt` and `selectedItem()` returns
-`nullptr`. Call `setSelectedItemIndex(index)` with a zero-based index.
+`nullptr`. These results also apply while the index lies outside a shared list.
+Call `setSelectedItemIndex(index)` with a zero-based index.
+
+**An editable combo box keeps its dropdown strip visible.** Press the face to edit the value
+or the strip to open the list. An empty list shows “No items”. The face shows the same
+message unless you supply `PlaceholderText`. The placeholder is never a selectable item.
 
 **The editor matches plain text.** `textWithoutInlineObjects(text)` removes inline object
 markers. `itemInputText(item)` uses the item's text, falling back to its placeholder when
@@ -1192,7 +1197,7 @@ the spacer keeps the size it was given. See Control::fillsLane.
 **The host supplies only a sink.** The editor covers the rect the host lays its text out in, so it
 lands on the text and wraps the same way.
 
-- **F2** opens the editor immediately.
+- **F2** requests the editor directly. Enter and Space click the focused control.
 - **A mouse click on the text of the current control** opens the editor one double-click interval
   after release. A double click cancels the pending edit. The click that picks a control leaves
   the editor closed.
@@ -1204,19 +1209,15 @@ lands on the text and wraps the same way.
   the Rename action unclaimed.
 - **editorSuggestions** lists items under the box as the user types - see SuggestionList.
 
-## EditorStartKeys
+## WithInPlaceEdit editingIsPrimaryAction
 
-**F2 requests the editor in all three settings.** EditorAccess determines whether it opens.
+**The default is `false`.** On a document tile, Enter and Space open the document.
+F2 edits its name when the file can be renamed.
 
-- `F2Only` leaves Return and typing to the host.
-- `ValueEntry` also accepts Return and printable characters except Space when access is `Editable`.
-- `TextEntry` also accepts unmodified Return and all printable characters, including Space.
-
-## WithInPlaceEdit editorStartKeys
-
-**The default is `EditorStartKeys::F2Only`.** Override `editorStartKeys()` to allow Return
-and typing. The first typed character replaces the initial text, even when the editor opens
-after layout. The host receives any input the editor declines.
+Return `true` for a field that edits on the first click. Enter and Space then open the
+editor with the current value. With `EditorAccess::Editable`, typing a printable character
+other than Space replaces the initial text, even when the editor opens after layout.
+The host receives any input the editor declines.
 
 ## WithInPlaceEdit openEditor
 

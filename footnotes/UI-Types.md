@@ -202,6 +202,8 @@ then holds both the size and the place. A message box is built this way.
 
 ## DropdownWidth
 
+An editable combo box uses the default strip width when you specify zero or a negative width.
+
 **Under a top icon the strip sits below it** and carries the text, as tall as that text. This
 width does not apply there.
 
@@ -242,12 +244,12 @@ that can change while the control is visible. The Rename action requires `Editab
 
 ## ComboBox editorAccess
 
-**The default is `None`.** With `EditorAccess::Editable` and a visible dropdown strip, pressing
-the face opens the editor and pressing the strip opens the list. Without a strip, pressing the
-face opens the list. F4 and Alt+Down also open the list.
+**The default is `None`.** With `EditorAccess::Editable`, pressing the face opens the editor.
+The dropdown strip stays visible even when the list is empty. Click the strip or press F4
+or Alt+Down to open the list.
 
-Return and printable characters except Space open an editable box. The first typed character
-starts the edit. The box sends changed text to ComboBoxAcceptTextEvent.
+Enter and Space click the face. Typing any other printable character starts an edit with
+that character. The box sends changed text to ComboBoxAcceptTextEvent.
 
 ## DropdownMarkTurn
 

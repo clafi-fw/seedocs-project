@@ -263,6 +263,9 @@ answers: Return accepts and turns the mode off, Escape rejects and turns it off.
 takes line breaks - see WithEditMode takesLineBreaks - types Return as one, so the mode leaves it
 alone there. The character the Return that turned the mode on leaves behind is not typing.
 
+Override `returnSwitchesEditMode()` to return `false` when Enter should click the field
+to open a separate editor. The host still gets the first chance to follow a link at the caret.
+
 **Accepting and rejecting are the host's**, through editModeEntered and editModeLeft. A box typed
 into keeps the text the mode opened on and puts it back on Escape, as an edit of its own. A slider
 keeps its position, and its arrows reach a history as one step when the mode is accepted - see
