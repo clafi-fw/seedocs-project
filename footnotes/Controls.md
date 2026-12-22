@@ -328,24 +328,43 @@ Pass a message to explain the restriction for a specific field.
 **Shift+Enter requests a line break with any EnterBehavior.** A box with
 `AllowLineBreaks::No` skips the insertion. The parent can still handle the key.
 For example, SearchBox uses Shift+Enter to select the previous match.
-A suggestion list can handle keys through onEditModeKeyDown before the caret moves.
+A suggestion list handles its keys first. The box passes other keys to onEditModeKeyDown
+before moving the caret.
 
-## SuggestionPrompt
+## EditSuggestionProvider
 
-The defaults are `AllowLineBreaks::No`, `WordWrap::No` and `EnterBehavior::Submit`.
+**Attach the provider with `box.setSuggestionProvider(&provider, options)`.** Keep it alive
+while attached. Pass `nullptr` to detach it. A read-only box or a box outside edit mode
+keeps the list closed.
 
-**Return PromptSuggestions from suggestions.** Fill items with the available choices. Set
-highlightedIndex to highlight one as the list opens. An edit that leaves the caret at the end
-requests `SuggestionRequest::Typed`. Pressing Down with the list closed or calling
-`showAllSuggestions()` requests `SuggestionRequest::All`.
+**Return EditSuggestions from `suggest(text, request)`.** Both requests carry the current Text.
+Fill `items` with the rows to display. Set `highlightedIndex` to highlight an initial choice.
+An empty list closes the popup.
 
-**The prompt owns the list.** It hides the list on loss of focus and lets the list handle
-keys first. When there are no matches, Down passes to the host unless
-`consumeDownWhenNoSuggestions()` returns true.
-Override `suggestionAnchor()` to place the list under another control.
+- `SuggestionRequest::Typed` asks for matches after an edit.
+- `SuggestionRequest::All` asks for all choices. Press F4 or Alt+Down, or call
+  `showAllSuggestions()` from a button.
 
-**A choice replaces the whole value in one undo step.** Return the replacement from
-`suggestionReplacementText(itemIndex)`, or `std::nullopt` to leave the value alone.
+**Return the replacement from `replacementText(itemIndex)`.** The index refers to the latest
+list. Return `std::nullopt` to leave the text alone. The box applies a replacement in one
+undo step and checks it against AllowLineBreaks.
+
+## SuggestionOptions
+
+**The host chooses the popup's position.** The default anchor is the box itself. Set `anchor`
+to a containing control to include a button beside the field. Set `placement` for the side
+and alignment, and `list` for the DropListOptions.
+
+**The host decides what follows a pick.** Supply `onPick` to act after the box accepts the
+replacement. Without a callback the user can continue editing.
+
+- `openOnDown` opens the list with Down when closed. Set `consumeDownWhenEmpty` to claim
+  Down even when the provider returns no rows.
+- `onlyAtEnd` limits automatic requests to edits that leave a bare caret at the end.
+- `afterLayout` waits for the layout to settle and combines pending edits into one request.
+
+**Call `hideSuggestions()` to close the list and cancel a pending refresh.** Leaving edit
+mode, losing focus or detaching the provider also closes the list.
 
 ## InPlaceEditForm
 
@@ -627,24 +646,23 @@ nothing jumps as it opens. `textRect` is in the coordinates of the form the cont
 
 ## SuggestionList
 
-**Choose a source for the suggestions.** Set EditTarget::suggestionProvider to an
-EditSuggestionProvider or supply a fixed list in EditTarget::suggestions. The provider takes
-precedence. Read-only editors show no suggestions.
+**The in-place editor uses the text box's suggestions.** Set `EditTarget::suggestionProvider`
+to an EditSuggestionProvider or point `EditTarget::suggestions` at a fixed list of TextItems.
+The provider takes precedence. Keep the source alive while the editor is open.
 
-**The caret stays in the box.** The list opens with no highlight. Moving through the items
-leaves the typed text intact. For a fixed list, the editor compares the trimmed prefix with
-`itemInputText(item)`, ignoring case. Items with empty text show their placeholders.
+**A fixed list matches the trimmed prefix against `itemInputText(item)`, ignoring case.**
+An item with empty text shows its placeholder. Clearing the text hides the fixed list.
 
-- An edit filters the suggestions. Empty input or an empty result hides the list.
-- F4 or Alt+Down requests all items by passing empty text to suggest.
-- Down highlights the first item. Up on the first item clears the highlight. Page Up and Page
-  Down move a page at a time.
-- Enter with no highlight submits the typed text. Escape closes the list and keeps the edit.
+- Edits anywhere in the text request matches after layout.
+- F4 or Alt+Down requests all choices.
+- Down highlights the first item. Up on the first item clears the highlight.
+  Page Up and Page Down move a page at a time.
+- Enter with no highlight submits the typed value. Escape closes an open list.
   A second Escape cancels the edit.
 
-**A pick inserts replacementText(itemIndex).** By default, the editor hides the list and
-submits the replacement for validation. Return false from submitOnPick to continue editing.
-For example, a folder provider can append a separator and suggest subfolders of that path.
+**The editor submits a pick by default.** Set `EditTarget::submitOnPick` to false to
+continue editing. For a grid cell, set `GetCellEditorTextEvent::submitOnPick` to false.
+A folder provider can then append a separator and suggest subfolders of the chosen folder.
 
 ## WithInPlaceEdit editorSuggestions
 
