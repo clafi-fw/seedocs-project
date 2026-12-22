@@ -105,17 +105,18 @@ The root control's FocusScope and the other input answers are separate, for how 
 part in focus and selection. A popup list whose root tracks a current item is `WindowRole::Menu`
 with a `FocusScope::Yes` root.
 
-## PresenterRole
+## ActionPresenterRole
 
-Action::attach takes it, Button by default. A control built with an Action property reads the
-role from its properties too, and `RichControl::presenterRole` answers the role the control took.
+`Action::attach` takes a role as its second argument. The default is `Button`. When you
+pass an `Action` to a control's constructor, you can also pass an `ActionPresenterRole`.
+`RichControl::actionPresenterRole()` returns the control's role.
 
-- `Button` - a button or a toolbar item. Its tooltip states its own caption and the key over the
-  body, whether or not the face draws the caption.
-- `Line` - a menu line, which writes the name and key itself, so its tooltip is the body alone.
-- `Display` - a split button's strip. It shows the command, and the button it belongs to delivers
-  the click. Its tooltip is a Button's.
-- `Opener` - a line that opens the command's own list. Its tooltip is a Line's.
+- `Button` invokes the action on click. Its tooltip includes the caption and shortcut.
+- `MenuItem` invokes the action on click. It shows the name and shortcut in the menu.
+- `DisplayOnly` shows the action and leaves invocation to another control. A split button
+  uses this role for the dropdown strip and handles the press itself.
+- `SubmenuOpener` opens a submenu of the action's child commands. Opening the submenu
+  does not invoke the parent action.
 
 ## ActionState
 

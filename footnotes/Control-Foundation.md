@@ -23,11 +23,11 @@ a view or a literal is written after what the text holds, in the text's own shee
 measurement and paint also changes its revision each time. Use AdjustTextEvent for additions
 that depend on the current pass.
 
-`setDisplayText(value, TextRefresh::Paint)` assigns the text and requests a repaint. Use
-`TextRefresh::Layout` when the new text can change the size of the control. Each call writes
+`setDisplayText(value, InvalidationScope::Paint)` assigns the text and requests a repaint. Use
+`InvalidationScope::Layout` when the new text can change the size of the control. Each call writes
 once, so check for equality first when the same value can arrive repeatedly.
 
-Use `setPlainDisplayText(words, refresh)` for a string. It keeps the parent style sheet and
+Use `setPlainDisplayText(words, scope)` for a string. It keeps the parent style sheet and
 sends the control's text change notification. The string can come from the control's own text.
 
 ## AdjustTextEvent
@@ -453,8 +453,8 @@ does not count.
 **Only an interactive control lights up hot and pressed**, and only one lends its look to a child
 painted inside it. A label or a plain container has no state of its own.
 
-**An action needs one.** Attaching an action to a control that is not interactive throws, except
-in PresenterRole::Display.
+An action attached to a noninteractive control requires `ActionPresenterRole::DisplayOnly`.
+With any other role, the first state query throws `std::logic_error`.
 
 ## DoubleClickEvent
 
@@ -566,8 +566,8 @@ When a control outside the editor claims the action, the editor first offers the
 A refusal cancels the command. After acceptance the action checks its state again and focuses
 the subject if it can take focus, then delivers the click.
 
-**A control given an action as a property presents it**, in the role its `PresenterRole` property
-gives - `Button` unless it states another.
+**A control given an action as a property presents it.** Its `ActionPresenterRole` property
+defaults to `Button`.
 
 ## Action presenter words
 
@@ -577,9 +577,10 @@ with words of its own keeps them: the action's words are for a presenter that st
 the decision is made as the two meet. A control given the action as a property attaches once its
 own text is bound, which is what makes that decision answerable.
 
-**A command holding commands opens them as a list of its own.** `setItems` gives it the list - a
-null parts two groups - and a menu shows it as a line with the list beside it, by a presenter in
-the `Opener` role: the press opens the list, and the command's own click is never run.
+**A command with child commands opens a submenu.** Use `setItems` to supply the commands.
+A null entry separates groups. The menu creates a `SubmenuOpener` for the parent action.
+Its `ActionPresenterRole::SubmenuOpener` role lets it open the submenu without invoking
+the parent action.
 
 ## Action adjustTooltip
 
@@ -646,8 +647,8 @@ and with neither there is no tooltip.
 
 - A button shows its caption and the shortcut from GetShortcutEvent. A handler can supply a
   caption for a tooltip without a body. The button appends the shortcut.
-- A `Line` or an `Opener` shows the command name and shortcut in the menu. Its tooltip contains
-  only what the handler or action supplies.
+- `MenuItem` and `SubmenuOpener` show the command name and shortcut in the menu. Their
+  tooltips contain only what the handler or action supplies.
 
 **A clipped field appears in full only once.** A control supplies the clipped text through
 `overTextAnswer`. The framework displays it over the original field unless the rich tooltip

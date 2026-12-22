@@ -160,7 +160,7 @@ focusable items. Page Up and Page Down move through the list.
 
 ## Menu addSubmenu
 
-**Use a submenu for a command with child commands.** `addActions` creates a `SubmenuItem`
+**Use a submenu for a command with child commands.** `addActions` creates a `SubmenuOpener`
 for each action that has items. Call `addSubmenu(action)` to add one directly. To supply
 custom content, pass a `MenuContentBuilder` to `addSubmenu` and give the item its caption
 and icon as you would with `add`.
@@ -202,11 +202,12 @@ line. The click stops there.
 column. `addSubmenu` calls it each time the submenu opens. The submenu and its controls
 are destroyed when it closes.
 
-## SubmenuItem
+## SubmenuOpener
 
-**Activating the item opens its submenu.** An item created from an action uses the
-`Opener` role and builds the submenu from the action's items. It does not execute the
-action. An item created with a `MenuContentBuilder` calls the builder to fill the submenu.
+**Activating the item opens its submenu.** An item created from an action uses
+`ActionPresenterRole::SubmenuOpener`. It builds the submenu from the action's items
+without invoking the action. An item created with a `MenuContentBuilder` calls the
+builder to fill the submenu.
 
 ## HistoryButton
 
