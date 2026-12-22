@@ -337,13 +337,19 @@ Picking a row leaves the text, selection and undo history unchanged.
 
 **Call `box.showList(items, highlightedIndex, placement, anchor)` to show the rows.** Only
 `items` is required. The default is no highlight and BottomLeft placement under the box.
-Pass a pointer to a containing control to anchor the list to it.
+Pass a pointer to a containing control to anchor the list to it. For a list beside a word,
+pass a FloatRect in form coordinates as the fourth argument.
+
+**To track placement**, pass a callback as the third argument to `setDropList`. It runs
+after each layout pass of the list. Read `isListAboveAnchor()` there to see whether the
+popup opened above its anchor or moved there as its size changed. A hidden list returns false.
 
 - Read the highlight with `highlightedListIndex()` and move it with `highlightListItem(index)`.
 - `hideList()` closes the popup and keeps the rows. Passing empty items to `showList` clears them.
   Check `isListOpen()` for visibility and `hasListItems()` for content.
 - The list handles its keys first. The box passes remaining keys to `onEditModeKeyDown`
-  before moving the caret. Escape, Tab and loss of focus close the list.
+  before moving the caret. Escape and loss of focus close the list. By default Tab
+  closes the list and moves focus. See DropListOptions.
 
 **A box has one list.** Calling `setDropList` replaces any EditSuggestionProvider.
 Call `setDropList({})` to detach the handler. Attaching a provider replaces the handler
@@ -706,18 +712,18 @@ Pass an empty list to `show()` to close the popup and clear the items.
 the list sets event.handled. A closed list leaves every key to the target. An open list ignores
 a key already handled.
 
-- Up and Down move the current row. See UpFromFirst.
+- Up and Down move the current row. See UpFromFirst. Set `shouldNavigateWithModifiers`
+  to false to leave modified arrow and page keys to the target.
 - Page Up and Page Down count the current row and any dividers in the page height. They move
   at least one row when another row is available in that direction.
 - Enter picks the current row with the modifiers and input stamp from the key. With no current
   row, the target decides what Enter does. See DropList::pick.
 - Escape closes the list and takes the key.
-- Tab and Shift+Tab close the list and leave the key for focus navigation. Closing the list
-  restores focus to the target before the move.
+- By default Tab and Shift+Tab close the list and leave the key for focus navigation.
+  With `shouldPickOnTab` enabled, Tab picks a highlighted item with the key's modifiers
+  and input stamp. With no highlight it still closes the list and leaves the key to the target.
 
-**Handle a special key before passing it on.** For example, a CodeBox uses Tab to take a
-completion. To handle navigation directly, use moveHighlight, moveHighlightByPage and
-pickHighlightedItem.
+To handle navigation directly, use moveHighlight, moveHighlightByPage and pickHighlightedItem.
 
 ## DropList show
 
@@ -756,6 +762,9 @@ a nonempty keepOpenModifiers. With DropListDismissal::ByOwner, the owner closes 
   Up starts at the last item.
 - UpFromFirst::ClearHighlight clears the highlight on Up from the first item. Another Up
   leaves the highlight empty.
+- `shouldPickOnTab` defaults to false. Enable it to let Tab pick a highlighted row.
+- `shouldNavigateWithModifiers` defaults to true. Disable it to pass Up, Down, Page Up and
+  Page Down to the target when the user holds Shift, Ctrl or Alt.
 
 ## HexView SelectionChangeEvent
 
@@ -904,7 +913,8 @@ and so does a line the selection reaches only at its start. The selection moves 
 
 ## CompletionList
 
-A DropList under the caret. **The caret stays in the box**, and every key reaches the box first.
+**CodeBox uses the TextBox list.** It anchors the list to the word at the caret.
+Use `isListOpen()` to check visibility and `hideList()` to close it and cancel pending requests.
 
 **It opens** on the first character of a name typed and on a typed dot, and narrows with each
 character after. Ctrl+Space lists everything the place can take, a name typed or not. Only a typed
@@ -932,8 +942,8 @@ names, the declaration as written.
 **Taking a row.** The first row is current as the list opens. Return or Tab takes the current row,
 a mouse click any row. Its spelling replaces the name typed in one edit, with the caret after it -
 `str` becomes `StrToInt` in a language that ignores case. The character the taking press queued -
-Return's line break, Ctrl+Space's space - stays out of the text. The keys walk the rows, Page Up and
-Page Down a view at a time, and stop at the ends.
+Return's line break, Ctrl+Space's space - stays out of the text. Up and Down move one row.
+Page Up and Page Down move one view. Holding Shift, Ctrl or Alt leaves these keys to the editor.
 
 **On a title block's line** the rows are the block's alone:
 
