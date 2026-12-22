@@ -93,6 +93,17 @@ would exceed the available length or the item count determined by LaneSize.
 ItemSizing controls how the items share the lane. Pass `ItemDragMode::ReorderSiblings` to
 let users reorder items in a single row or column. Use StackPanel to add child controls directly.
 
+## StackPanelBase nextItem
+
+**The search leaves focus and the current item unchanged.** It starts after `from` when
+`forward` is true and before it otherwise. Pass `nullptr` to include the first child when
+searching forward or the last child when searching backward. The search returns `nullptr`
+when it reaches the end without a match.
+
+**The predicate decides which children qualify.** It receives each child by reference.
+Use `&Control::holdsNavigationStop` for keyboard navigation. To move a highlight, accept
+only the rows that can show it.
+
 ## Expander
 
 **Shut over the container's current item, its header stands for the item.** A section on a page
