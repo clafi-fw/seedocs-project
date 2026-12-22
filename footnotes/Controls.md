@@ -227,11 +227,28 @@ Use `anchor()` for the opposite end and `caretAtStart()` for the direction. A pl
 with no selection is at the start of its range. Before placement the caret and the
 empty range both start at zero. Select-all ends at the current text length.
 
+## TextBox
+
+**A switchable box starts an edit on entry.** Return, focus loss and
+`setEditMode(EditMode::No)` submit it. Connect onAcceptEdit to write the changed value.
+Escape restores the original text, formatting and links in one undo step.
+
+Call setSavedText when refreshing a field from its source. Repeating the original value
+preserves a draft awaiting correction. A different value replaces the text and clears
+history that refers to the previous text.
+
+**A box with EditModeSwitching::No stays in edit mode.** A host that needs submission
+calls beginEdit after filling it and submitEdit when the user confirms. An in-place editor
+starts before it inserts the opening keystroke. A PromptDialog submits even unchanged text.
+
 ## TextBox history
 
-**A text box is its own IEditHistory**, with no steps while it is read-only. A walk of several
-steps leaves the caret where the last one left it, and raises one edit. Steps are named as in
-TextHistory; a CodeBox names its commands and folds its own indents into the step that caused them.
+**Undo and Redo follow the mode.** In edit mode the box supplies its own IEditHistory.
+An empty history or a read-only box disables both actions. Outside edit mode the parent
+can answer them. Re-enter the box to undo a cancellation.
+
+A walk of several steps leaves the caret where the last one left it and raises one edit.
+A CodeBox names its commands and includes automatic indents in the step that caused them.
 
 ## TextBox acceptPaste
 
@@ -254,16 +271,22 @@ and last steps. Page Up and Page Down move through the list a page at a time.
 
 ## AcceptEditEvent
 
-**A sink that will not have the value calls refuse.** The editor stays open with the caret where the
-user left it.
+**Call refuse(reason) to keep the draft and explain why.** Call refuse() when the handler
+already showed a message. The box displays the reason while its form is visible and
+keeps it for its tooltip. A key or mouse press clears it.
 
-**A sink is asked only for a value that was edited.** Return or a click away on a box still holding
-the value it opened with ends the edit as Escape does, and the sink never hears of it - a value
-typed to open the editor counts as an edit, and an edit undone back to the start as none.
+Return leaves a refused value open for correction. An in-place editor can also refuse a click
+outside. A switchable box lets focus move and keeps the draft for the next entry. Escape
+still restores the original value.
 
-**A sink knows its target from how it was built.** The control the editor covers may be gone by the
-time the sink runs, so the event leaves it out. `askedBy` lives inside the editor, so a sink may
-hang a window on it.
+The event carries the text and the control that requested submission. Use askedBy as the
+owner of a question opened in the handler. It can be a dialog button or the box itself.
+
+## EditResult
+
+- Accepted ends the edit. A read-only box finishes without asking a handler.
+- Refused keeps the draft available for another attempt.
+- Canceled covers Escape and an unchanged value. Set submitUnchanged to offer it anyway.
 
 ## EditFinishedEvent
 
@@ -282,11 +305,7 @@ In-place editors and `MessageBoxBase` dialogs use a `PromptBox` for text input.
 `textOriginInForm()` returns the position of its first glyph in form coordinates.
 
 The box ignores characters queued before its first key press. Shift+Return inserts
-a line break. Return goes to the form.
-
-Call `setErrorMessage(message)` to store a message for the tooltip. Call `showErrorMessage()`
-to display it immediately below the box. The next key or mouse press clears it.
-Pass an empty string to `setErrorMessage` to clear it explicitly.
+a line break. Return submits a switchable box or passes to the form in an always-editable box.
 
 ## SingleLinePrompt
 

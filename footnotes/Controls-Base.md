@@ -257,17 +257,14 @@ in the mode throughout and wears its ring.
 **A slider's thumb is current while the mode is on**, and hot while the keys drive it in a focused
 window - the looks of a focused control, on the part the keys move.
 
-**In the mode the host's keys apply**, through editModeKeyDown, and they are asked first: Return
-on a link at the caret is the box's before it is the mode's. What the host leaves, the mode
-answers: Return accepts and turns the mode off, Escape rejects and turns it off. A host that
-takes line breaks - see WithEditMode takesLineBreaks - types Return as one, so the mode leaves it
-alone there. The character the Return that turned the mode on leaves behind is not typing.
+**The host handles keys first** through editModeKeyDown. Return on a link can follow it.
+A host that takes line breaks can type Return as one. Other characters reach editModeCharPress
+only in edit mode. The Return used to enter or submit contributes no character.
 
-**Accepting and rejecting are the host's**, through editModeEntered and editModeLeft. A box typed
-into keeps the text the mode opened on and puts it back on Escape, as an edit of its own. A slider
-keeps its position, and its arrows reach a history as one step when the mode is accepted - see
-SliderSettleEvent. A read-only box has nothing to put back: its mode is a caret mode - arrows to a
-link and Return to follow it, Return off a link or Escape to leave.
+**Return, focus loss and EditMode::No call tryAcceptEdit.** Returning false keeps the mode
+on. A text box does this on a refused Return. On focus loss it preserves a refused draft
+for correction at the next entry. Escape bypasses submission and restores the original
+text or slider position. The host receives editModeLeft when the mode turns off.
 
 `editModeEntered` receives an EditModeTrigger. A text box selects all its text when the
 user enters edit mode with Return. A pointer press places the caret at the press.

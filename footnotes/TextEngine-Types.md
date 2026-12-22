@@ -464,6 +464,9 @@ out: it belongs to a run of vertical keys, and an undo does not restore it.
 **A run is one step to take back.** Typing, or presses of one delete key, join the open run of
 their kind. A run ends where white space and a word meet.
 
+Restore puts saved text back with its own formatting, links and paragraph settings.
+The replacement is a single step. A text box uses it when Escape cancels an edit.
+
 ## TextHistory
 
 A text replacement stores the removed and inserted text and the selection before the edit.

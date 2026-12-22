@@ -1098,6 +1098,9 @@ lists the steps from the same history in its dropdown.
 **Each request uses the current editor.** Call `bindEditHistory(owner, provider)` with a
 provider that returns its `IEditHistory*` or `nullptr` if there is no history.
 
+A toolbar and its keyboard shortcuts use the focused editor's history, even if the page
+also has one. A switchable text box yields both actions to its parent outside edit mode.
+
 ## StepHistory
 
 **One list, split by a cursor** into steps in force and steps undone. A new step drops the undone
