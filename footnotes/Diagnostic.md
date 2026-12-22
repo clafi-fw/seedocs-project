@@ -87,30 +87,45 @@ readings are in the theme's ink. A chart over something with a palette of its ow
 full strength - ChartFieldColor, ChartSeriesColor and ChartAxisColor, or setColors. The chart sets
 the alpha of the field and the curve either way; the readings take the axis color as it is stated.
 
-## BenchmarkValue
+## SampleStatistics
 
-The mean is kept without holding the readings.
+`addSample()` updates the count, mean, minimum, maximum and last value. The individual samples
+are discarded. Call `reset()` to clear the statistics.
 
-**Before the first reading**, lastValue and minValue answer k_maxFloat and maxValue a negative.
-timesNum is zero until then, and whoever shows a reading decides what to show instead.
+**Check `sampleCount()` before displaying a reading.** Before the first sample, `lastValue()`
+and `minValue()` return `k_maxFloat`, `maxValue()` returns -1 and `averageValue()` returns zero.
 
 ## CpuUsage
 
-A percentage of one core: the CPU time the process used between two samples, over the wall time
-between them. The platform takes the reading - see Platform::processCpuTime.
+Call `start()` to establish a baseline. `sampleIfDue(now)` returns true when it adds a sample,
+at most once a second. Each sample measures process CPU time divided by elapsed time, expressed
+as a percentage of one core. Multiple threads can use more than 100%.
+
+`usageStatistics()` covers all samples since `start()`. `recentAveragePercent()` averages
+the last ten available samples and returns an empty optional before the first sample.
 
 ## FpsBucket
 
-A slice is 10 ms of FpsBenchmark's history. It holds totals, so it costs the same however many
-frames land in it.
+Each bucket spans 10 ms from its first frame. `averageFrameIntervalMs()` uses all measured
+frames. `averagePaintTimeMs()` uses only whole frames. Each average is zero when its count
+is zero.
 
 ## FpsBenchmark
 
-**The first frame of a run states nothing** - no interval and no paint time. It starts the clock
-the next interval is measured from.
+Use `measureFrame()` to time a callback that paints a whole frame. Use `recordFrame()` when
+the caller supplies the start and finish times. Pass `FrameExtent::Partial` for a partial
+repaint.
 
-`buckets()` holds the last two seconds as slices, which is what FpsChart draws.
+**The first frame establishes the timing baseline.** It contributes no interval or paint
+time. Call `breakFrameSequence()` before a pause to start a new sequence on the next frame.
 
-`recent(span, now).fps` counts the frames in the sampled history divided by the requested
-span in seconds. A nonpositive span gives zero. Only whole frames contribute to
-`wholePaintMs`. `reset()` retains the history and `restart()` clears it.
+- `reset()` clears the frame statistics and keeps the buckets and timing baseline.
+- `restart()` also clears the buckets and timing baseline.
+- `resetCpuUsage()` resets CPU sampling independently.
+
+## recentFrameSummary
+
+`FpsBenchmark::recentFrameSummary(span, now)` returns a `FrameSummary` for the buckets that
+started within the requested span. Its `fps` is `frameCount` divided by the span in seconds,
+or zero for a nonpositive span. Only the `wholeFrameCount` whole frames contribute to
+`averagePaintTimeMs`.
