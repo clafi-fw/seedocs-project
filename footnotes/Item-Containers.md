@@ -284,7 +284,8 @@ edge or centered keeps its own size inside it. Filled items all come out the sam
 
 **Select a page with `setCurrentItem(page)`.** Each page keeps its own `visible()`
 setting. Calling `show()` on an inactive page leaves the selection unchanged. Focusing
-a control on another page selects that page and its bound tab.
+a control on another page selects that page and its bound tab. Only the current page
+can be painted. Call `setCurrentItem(nullptr)` to clear the selection.
 
 **The focus goes with the switch.** A page control holding the focus - a container holds what its
 child holds, so this is a focus in the page that shows - enters the page it turns to as a show
@@ -314,10 +315,9 @@ keeps the cached size until it measures the page again.
 `TabPlacement::Top` and supports all four edges, including `TabPlacement::Right`.
 
 Use `tabStrip()` to access the strip. `TabStripPadding` and `TabStripSpacing` override the
-defaults for its view mode. Call `addTabFor(page, caption)` or pass `TabPageBinding{ page }` to
-`addTab()` to show that page when the tab is selected. Call `strip.bindPages(pages)`
-to connect a standalone strip to a `PageControl`. `TabbedBox` makes this connection
-when it creates the strip.
+defaults for its view mode. Call `addTabFor(page, caption)` or pass `Page{ page }` to
+`addTab()`. Use `tab.setPage(page)` to assign a page later. A standalone strip and a
+`TabbedBox` both follow the selection in the page's `PageControl` automatically.
 
 ## Tab
 
