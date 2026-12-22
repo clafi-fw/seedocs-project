@@ -47,9 +47,9 @@ and fades supplied by TextLayout.
 
 ## Direct2DBackend
 
-**The device is the window's.** Each paint brings the window's CompositionPresenter as its native
-context. The backend builds everything on that presenter's D3D device and draws into its frame
-texture, and the window presents it. When generation() changes, the backend builds again.
+The window supplies its `CompositionPresenter` as the native context for each paint. The backend
+draws into the presenter's frame texture. When `deviceGeneration()` changes, the backend recreates
+its Direct2D device and device context.
 
 ## Wayland::Window
 
@@ -110,9 +110,9 @@ the window and fills the back buffer with the form's frame:
 - present - from the bitmap a CPU backend paints.
 - presentSurface - from the frame texture a GPU backend draws into, taken from renderSurface.
 
-**The device can be lost** - a driver reset, a GPU switch, a remote session - and everything built
-on it goes too. generation() changes with each new device, and a backend that sees it change builds
-again. A present that finds the device gone returns false: repaint the whole window.
+A driver reset or GPU switch can invalidate the device. `deviceGeneration()` increments each
+time the presenter creates a device. Recreate resources tied to the previous device when this
+value changes. If a call to `present()` returns false after device loss, repaint the whole window.
 
 ## WaylandPlatform
 
