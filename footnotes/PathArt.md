@@ -535,6 +535,14 @@ takes one radius for all four corners.
 `fillEllipse` places the brush origin at the center of the ellipse. The optional angle in radians
 rotates both the ellipse and its brush about that center.
 
+Use `fillPath` to fill a path and `drawPath` to stroke it. The stroke takes a brush, a width and
+an optional cap. The default cap is round. To draw several layers on one path, pass them in
+drawing order, as in `frame.drawPath(path, { halo, fill })`. Both methods accept a final
+`local` transform. The frame applies it before its own transform.
+
+`drawGlow` draws a point glow. An `xRatio` below 1 widens it. `drawSparkle` draws a four-point
+star centered on the given point.
+
 ## ScatteredShapes
 
 Draws shapes in one brush - stars, rocks, rivets, blades of grass - the way the backend draws them
