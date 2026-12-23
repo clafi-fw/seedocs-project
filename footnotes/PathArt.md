@@ -129,8 +129,9 @@ the pointer over it, through animationTick().
 
 A scene can offer a theme of its own by name. wearLocalTheme() applies it immediately and returns
 true when the name is recognized. For High Wire, the tile dropdown and **Scene options** both
-offer Sunset and Night. Hover over either theme to preview it on both cameras. Click to save
-it. Passing its name with --theme applies it for that launch.
+offer Sunset and Night. Hover over either theme to preview it. Click to save it. The button at
+the upper left of the canvas selects the theme it shows. Passing a name with --theme applies
+that theme for the current launch.
 
 ## WeatherEffect
 
@@ -341,11 +342,9 @@ scrollView(), counted as MouseWheelEvent counts them, away from the user above 0
 and how it moves is the scene's own: the Earth scene turns its globe and climbs above it - see
 EarthScene. A scene that offers none leaves both as they are.
 
-**Each interactive pane has a stable index.** viewIndexAt() picks the pane at a point in the
-scene's drawing bounds. MillScene sends dragViewIn() to the pane where the press began and keeps
-that index through the glide. Each wheel event picks a pane for scrollViewAt(), which receives the
-wheel position in scene coordinates. The remaining notches use the latest wheel position in that
-pane. The default wheel handler calls scrollViewIn(), which forwards to scrollView().
+**The wheel position is in scene coordinates.** MillScene calls scrollViewAt(notches, point)
+with the latest wheel position for each eased step. The default handler passes the notches to
+scrollView().
 
 **The MillScene showcase hands them on from the panel the scene covers.** A press on the scene where
 a drag moves the view - see Scene dragMovesViewFrom - stops a glide and holds the view until it is
@@ -377,8 +376,8 @@ High Wire returns false so a turn stops when the pointer is released.
 ## Scene usesWheelEasing
 
 **Wheel easing follows usesViewInertia() by default.** High Wire enables it independently.
-MillScene applies each notch over successive frames to the pane under the pointer when the
-wheel turned. Switching scenes releases the previous view and ends any pending motion.
+MillScene applies each notch over successive frames. Switching scenes releases the previous
+view and ends any pending motion.
 
 ## Scene dragMovesViewFrom
 
@@ -388,11 +387,9 @@ The Earth scene names its globe, and leaves the space round it - see EarthScene.
 
 ## Scene holdView
 
-**A press holds the view until it is let go.** MillScene calls holdViewIn() with the index of the
-pane where the press began. Its default implementation forwards to holdView(). On release,
-MillScene calls letGoView() or clickView(). Earth holds its globe during a press. High Wire
-pauses sway in the held camera while the city and the other camera keep moving. On release,
-the camera resumes swaying from the pose it held.
+**A press holds the view until release.** MillScene calls holdView(true) on press and
+letGoView() or clickView() on release. Earth holds its globe during a press. High Wire pauses
+sway and tracking while the city keeps moving. The camera resumes swaying from the pose it held.
 
 ## Scene letGoView
 
@@ -431,14 +428,12 @@ The tooltip applies to all options. An entry in optionTooltips can
 give one option its own hint. Set showOnCanvas to offer the same options in the upper left of the
 canvas. A choice with two options can give each a drawing in optionIcons, in the same order as
 the names. MillScene then draws the other option on a single button with its name below the
-icon in the current scene's readout color. A press goes to the view in the tooltip. The button
-consumes a double click after the first press switches views. Other canvas choices use radio buttons.
-A scene can override drawCanvasChoiceIcon() to draw the button from its state and the scene time.
-For two stacked views, canvasChoicePanes() returns their readout colors in option order, top first.
-MillScene then puts each option's button in the upper-left corner of its own view.
-Set combinedViewSwitch to the index in switches() that shows both views. MillScene adds its name
-as the last tool button in the group. While that switch is on, only its button is highlighted.
-Selecting a single view in chooseOption() must turn the switch off.
+icon in the current scene's readout color. A double click selects the displayed option once.
+Other canvas choices use radio buttons. A scene can override drawCanvasChoiceIcon() to draw
+the button from its state and the scene time.
+
+Set checkboxSwitch to an index in switches() to place its checkbox beneath the choice's
+buttons in the menu.
 
 ## Scene choices
 
@@ -455,12 +450,8 @@ and calls setSwitch() on a click. The scene keeps its switches with its view - s
 - and an index past the switches it states is a mistake it may refuse.
 
 When showsSwitchOnCanvas() is true for a switch, MillScene also shows it as a checkbox beneath
-the camera button. High Wire also offers **Both** alongside **She** and **They** in the Camera
-menu. The street view slides up from below the rooftops. **Both** stops the slide halfway,
-with the walker on top and the crosswalk below. Each camera keeps its vertical view and shows
-more of the city on either side. As a pane expands, it zooms into the center of the wide image.
-Both cameras follow the same scene clock. The upper button shows **She** with the tightrope walker.
-The lower button shows **They** with the pedestrians on the crosswalk. Each opens its view full size.
+the canvas choices. In High Wire, **Follow her** appears beneath the theme button. Check it
+to pan with the tightrope walker. Clear it to keep the current framing.
 
 ## SceneGesture
 
@@ -617,14 +608,14 @@ as Bot Talent fills it in the wall's and the floor's colors when the stage shake
 
 ## LayerView
 
-**Share one LayerView across the layers and panes of a paint pass.** Start each pass with a
-fresh view. Set `sampledAt` to the frame's sample time. For each pane, set `pane` to its bounds
-on the canvas and `interacting` to indicate whether the user is moving or zooming the view.
+**Share one LayerView across the layers of a paint pass.** Start each pass with a fresh view.
+Set `sampledAt` to the frame's sample time and `pane` to the visible bounds on the canvas.
+Set `interacting` while the user is moving or zooming the view.
 
 - `deviceBuildAvailable` starts true. The first Direct2D layer that attempts to build detail
   sets it to false, limiting the pass to one such build.
 - `detailReady` starts true. A visible layer clears it when it still needs detail. Check it
-  after drawing all panes to decide whether to schedule another paint.
+  after drawing all layers to decide whether to schedule another paint.
 
 ## ProgressiveSceneLayer
 
