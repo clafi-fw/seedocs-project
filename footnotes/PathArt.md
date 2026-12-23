@@ -528,6 +528,13 @@ Rotation * Scale)` comes out whole.
 coordinates. A point above the line appears the same distance below it before the frame applies
 its transform to the canvas.
 
+Call `drawLine`, `fillCircle`, `fillEllipse`, `fillRectangle` and `fillRoundedRectangle` on the frame
+with coordinates local to that frame. `drawLine` uses round caps by default. `fillRoundedRectangle`
+takes one radius for all four corners.
+
+`fillEllipse` places the brush origin at the center of the ellipse. The optional angle in radians
+rotates both the ellipse and its brush about that center.
+
 ## ScatteredShapes
 
 Draws shapes in one brush - stars, rocks, rivets, blades of grass - the way the backend draws them
