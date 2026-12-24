@@ -227,7 +227,8 @@ set `page.childPageState` to `ChildPageState::Cached` after loading it.
 ## BrowserControl
 
 **Select Browser for an application with its own pages.** List `Browser` in
-`<target>.bricks.txt` and import `ClaFi.Browser`. The DocumentPages brick includes Browser.
+`<target>.bricks.txt` and import `ClaFi.Browser`. Browser selects AppMenu for the title bar
+button. The DocumentPages brick includes both.
 
 Use `refreshPageData(page)` to clear the title, set the child page state to `Unknown`
 and call `initializePageData`. Use `refreshPageSubtree(page)` to do this for the page

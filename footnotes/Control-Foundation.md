@@ -949,11 +949,6 @@ asks its action for the current key each time.
 **The commands that belong to the application** rather than to one form. A key is looked up here
 last. StdActions::registerAll puts the framework's own commands here.
 
-## appMenuAction
-
-**Every AppButton presents it from its constructor.** ApplicationBase::initialize connects its click
-to the application menu, through connectAppMenu.
-
 ## TraversalMode
 
 - `Manual` - the visitor calls `context.traverseChildren()` itself, from inside the visit. Use it

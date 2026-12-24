@@ -380,7 +380,7 @@ the storage allows writes.
 ## DocumentsApplication
 
 **Select DocumentPages in the application build.** List `DocumentPages` in `<target>.bricks.txt`
-and import `ClaFi.Documents`. The build includes Browser. The common library provides
+and import `ClaFi.Documents`. The build includes Browser and AppMenu. The common library provides
 `ClaFi.Documents.Folder`, `ClaFi.Documents.List` and `ClaFi.Documents.TextFile` independently.
 
 **The application hands its folder to run**, and the browser and every page take it from their

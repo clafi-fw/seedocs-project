@@ -425,8 +425,14 @@ The default ClickTarget::Self gives the button its own hover state and click tar
 
 ## AppButton
 
-**It needs no wiring** - it presents appMenuAction, so a click opens the AppMenu. Only the icon
-differs between applications.
+**Select AppMenu and import `ClaFi.Controls.AppButton`.** Browser and DocumentPages include
+AppMenu automatically. The button presents appMenuAction. Supply the application's icon through
+OnDrawIcon.
+
+## appMenuAction
+
+**Import `ClaFi.Controls.AppButton` from the AppMenu brick.** Each AppButton presents this
+action. The window application connects the action to the menu at startup.
 
 ## CaretMoveEvent
 

@@ -58,7 +58,11 @@ disconnected or the platform supplies no config root.
 
 ## AppMenu
 
-A popup holding a TabbedBox, under every AppButton. Its strip, top down:
+**Select AppMenu in the application build.** List `AppMenu` in `<target>.bricks.txt` and import
+`ClaFi.App.AppMenu`. Browser and DocumentPages include it automatically. AppMenu also supplies
+`ClaFi.App.Settings`, `ClaFi.App.Information`, `ClaFi.App.ThemePicker` and `ClaFi.Controls.AppButton`.
+
+Each AppButton opens a popup with a TabbedBox. The strip lists these items from top to bottom.
 
 - the application's pages - see connectAppPage;
 - the application's commands - see connectAppCommand - then Show diagnostic, where
@@ -76,9 +80,9 @@ under the pointer. Its floor fits the Settings page with every section open.
 
 ## connectAppMenu
 
-WindowApplicationBase calls it during initialization. It connects the menu action and registers
-the app's declared link scheme. Keep the returned connection for the lifetime of the menu action
-binding.
+With AppMenu, WindowApplicationBase calls this during initialization. It keeps the returned
+connection for the lifetime of the application. The connection opens the menu when the action
+runs. The menu also registers the application's link scheme.
 
 ## AppMenuPage
 
@@ -355,7 +359,8 @@ theme document. The icon holds samples for both modes. Pass it to drawThemeIcon 
 ## ApplicationProperties
 
 **The app may declare a link scheme.** Set `linkScheme` to a scheme name without its colon.
-The framework opens Settings for `scheme://settings`. A fragment names the control to focus,
+Without AppMenu, the application registers `linkHandler` directly for that scheme when supplied.
+With AppMenu, `scheme://settings` opens Settings. A fragment names the control to focus,
 for example `scheme://settings#graphics-backend`. Settings opens the control's containing
 sections and scrolls it into view. An unavailable target leaves Settings at its usual starting
 position. The optional `linkHandler` answers other destinations on that scheme.
