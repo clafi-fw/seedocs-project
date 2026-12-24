@@ -60,7 +60,10 @@ grade behind the text.
 
 **Select Syntax to use the lexer on its own.** List `Syntax` in `<target>.bricks.txt`. Import
 `ClaFi.Core.Syntax.Lexer` for Language and lexLine, and `ClaFi.Core.Syntax.Languages` for the
-language definitions. The CodeEditor brick includes Syntax.
+language definitions. Both CodeView and CodeEditor include Syntax.
+
+Use `Syntax::Languages::PascalPreview` for detection, coloring and folding in a viewer.
+`Syntax::Languages::Pascal` adds the declaration and parameter readers and the indent rule.
 
 **A Language is a few views over constants**, so it is passed by value and stays valid while the
 constants do. Syntax::Languages holds the framework's own.
@@ -69,8 +72,8 @@ constants do. Syntax::Languages holds the framework's own.
   operator and punctuation characters. A name no table lists may still be a type - see TypeRule.
 - **The hook** reads what a table cannot - a raw string, a preprocessor line, an XML tag. See Hook.
 - **The detector** says how sure the language is of a text. See Detector.
-- **The readers and the indent rule** serve a CodeBox - see DeclarationReader, ParameterReader,
-  IndentRule and BlockReader.
+- **BlockReader** identifies the blocks CodeView can fold. CodeEditor also uses
+  DeclarationReader, ParameterReader and IndentRule.
 - **`routineWords`** lists the words that open a routine's header, so a header's own brackets are
   not read as a call.
 - **`nameEscape`** is zero unless the language allows a prefix that turns a keyword into an
@@ -435,15 +438,15 @@ lowercase names for `isListedNoCase`. The reader decides where a directive can o
 ## IndentEdit
 
 **Each edit is one undo step.** breakEdit, realignEdit, shiftEdit, reindentEdit and pasteEdit
-each answer a single replacement. What each key does in a box is under CodeBox.
+each answer a single replacement. What each key does in a box is under CodeEditor.
 
 ## BlockReader
 
 A box draws its indent guides down the blocks a reader answers - see IndentGuides. **A reader
 covers the whole text**, and answers only blocks that span lines. Set
 `SourceBlock::openingTag` to the range of the opening bracket or keyword within its line.
-CodeBox includes that range in the hover area when it ends at the ellipsis.
-Set `SourceBlock::closingTag` to the text CodeBox draws after the ellipsis when folded.
+CodeView includes that range in the hover area when it ends at the ellipsis.
+Set `SourceBlock::closingTag` to the text CodeView draws after the ellipsis when folded.
 Include any closing punctuation that belongs with the bracket or keyword, as in `};` or `end;`.
 
 **Check the text after each closing marker.** Append multiline blocks in closing order.
@@ -479,7 +482,7 @@ With `keepClosingLine` set, `hiddenLines()` ends just before it.
 Only closing text from hidden lines appears beside the ellipsis. If both lines of a
 two-line block stay visible, sourceBlocks omits that fold.
 
-**The closing text runs from the innermost block out.** CodeBox shows adjacent brackets or XML
+**The closing text runs from the innermost block out.** CodeView shows adjacent brackets or XML
 tags together and separates closing words with a space, as in `end; end.`. The outermost block
 keeps its trailing punctuation. Commas between hidden items are omitted.
 
@@ -488,7 +491,7 @@ there, declare `ParentBlocksByClosingLine parents` and pass `&parents` as the th
 to `sourceBlocks`.
 The call replaces the contents of `parents` and indexes the blocks by closing line.
 
-CodeBox calls `foldClosingTag(block, parents)` for each visible fold marker. It combines the
+CodeView calls `foldClosingTag(block, parents)` for each visible fold marker. It combines the
 block's `closingTag` with the closing text of those parents. If a JSON array opens above an
 object and both close on the same line, folding the object shows `{ ... }]`. Folding the
 array shows `[ ... ]`.

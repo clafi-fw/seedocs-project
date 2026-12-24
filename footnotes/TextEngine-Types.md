@@ -503,7 +503,7 @@ one without shaping again - a repaint is the cost. A weight or a face would chan
 an overlay cannot state one.
 
 **Only drawn paragraphs are asked**, so a document taller than its viewport pays for what is on
-screen. CodeBox is the overlay the framework ships.
+screen. CodeView is the overlay the framework ships.
 
 ## Searcher
 

@@ -305,7 +305,7 @@ it - its view state holds unsaved edits. It reads through readSavedDocument.
 GetEditHistoryEvent for that history. Its Undo and Redo buttons act on it wherever the focus is,
 and a key inside a box still reaches the box.
 
-- A script page names its CodeBox, so keys and buttons walk the same steps.
+- A script page names its CodeEditor, so keys and buttons walk the same steps.
 - The theme page names the theme's own history, and its code boxes keep theirs.
 
 ## DocumentPropertiesTarget

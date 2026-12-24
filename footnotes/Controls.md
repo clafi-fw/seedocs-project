@@ -251,7 +251,7 @@ An empty history or a read-only box disables both actions. Outside edit mode the
 can answer them. Re-enter the box to undo a cancellation.
 
 A walk of several steps leaves the caret where the last one left it and raises one edit.
-A CodeBox names its commands and includes automatic indents in the step that caused them.
+A CodeEditor names its commands and includes automatic indents in the step that caused them.
 
 ## TextBox acceptPaste
 
@@ -704,7 +704,7 @@ The default answers none, and the editor lists nothing - see SuggestionList.
 
 ## DropList
 
-`TextBox` uses `DropList` for search results and edit suggestions. `CodeBox` uses it for completions.
+`TextBox` uses `DropList` for search results and edit suggestions. `CodeEditor` uses it for completions.
 
 **The target keeps keyboard focus.** It passes keys to `DropList::handleKeyDown`. The list
 receives pointer input directly.
@@ -739,7 +739,7 @@ The list is at least as wide as both the anchor and DropListOptions::minWidth.
 
 - A control anchor must be the target or contain it. Otherwise show throws std::logic_error.
   The list follows the anchor as it moves and resizes.
-- A rectangle uses coordinates in the target's form and moves with the target. A CodeBox uses
+- A rectangle uses coordinates in the target's form and moves with the target. A CodeEditor uses
   this overload to place the list beside the caret.
 
 **Use setPlacementCallback to track placement.** The callback runs after each layout pass.
@@ -816,29 +816,20 @@ The closing tag shows the same preview. Set `openingTag` to the tag's range with
 opening paragraph. The tag is part of the hover area when it stands immediately before
 the ellipsis.
 
-## CodeBox
+## CodeView
 
-**Select CodeEditor in the application build.** List `CodeEditor` in `<target>.bricks.txt` and
-import `ClaFi.Controls.CodeBox`. The build includes Syntax.
+List `CodeView` in `<target>.bricks.txt` and import `ClaFi.Controls.CodeView`.
+The build includes Syntax. CodeView starts read-only. It supports navigation, selection,
+copying, syntax coloring, IndentGuides and folding.
 
-**The text stays what was typed.** The colors are an overlay drawn paragraph by paragraph, so a key
-press re-shapes one paragraph, and a copy carries the user's own formatting.
+**Colors are an overlay.** Copying preserves the text's own formatting. The view draws
+colors one paragraph at a time.
 
-- `language` is a Syntax::Language by value - one of Syntax::Languages, or a caller's own.
-- `inks` holds one ink per kind of token. A kind left in the text's own ink costs nothing.
-- WordWrap::No and TextFormat{ TextStyles::Code } come ahead of the caller's arguments, which may
-  override them. A text needs no style of its own to be set in the monospace font - see TextFormat.
-
-**Completion** draws on the Syntax::CompletionEntries set through `completion`, the keywords, and
-the names the text declares - see CompletionList. The list is named, not copied, and the host keeps
-it alive. A box with no list, or a read-only box, completes nothing. The list also feeds the
-signature tooltip - see CodeBox::showParameterTooltip.
-
-**A title block** - the comment lines a text opens with to state its settings - completes out of the
-Syntax::TitleBlock set through `titleBlock`, named the same way.
-
-The box also indents lines as they are typed, draws IndentGuides, and scrolls past its end - see
-ScrollMetrics.
+- `language` is a Syntax::Language by value. Choose one from Syntax::Languages or supply
+  your own. Set `detectLanguage` to DetectLanguage::Yes to choose it in OnDetectLanguage.
+- `inks` holds one ink per token kind. A kind with the text's own ink needs no overlay.
+- The defaults are WordWrap::No and TextFormat{ TextStyles::Code }. Constructor arguments
+  can override either.
 
 ### Folding
 
@@ -848,7 +839,7 @@ blocks after the closing marker keep that line visible. Whitespace, attached pun
 and matching parent closers alone allow it to fold. Only blocks with lines to hide get
 a chevron.
 
-CodeBox reads the displayed text for folding by default. Override `foldingText()` to
+CodeView reads the displayed text for folding by default. Override `foldingText()` to
 return the original text when the box shows marks for control characters. Keep the
 character offsets and line breaks identical to those in the displayed text.
 
@@ -866,6 +857,21 @@ The full source is available to search, select, and copy while folded. A caret m
 fold opens it. Collapsing a block around the caret moves the caret to the end of the opening
 line. A nested fold keeps its state when its enclosing block opens again. An edit that touches
 a fold opens it. Replacing the source, including through undo and redo, clears the folds.
+
+## CodeEditor
+
+List `CodeEditor` in `<target>.bricks.txt` and import `ClaFi.Controls.CodeEditor`.
+The build includes CodeView and Syntax. CodeEditor derives from CodeView and starts
+writable. It adds indentation, comment commands, completion and parameter hints.
+A writable editor allows scrolling past the last line. See ScrollMetrics.
+
+**Completion** draws on the Syntax::CompletionEntries set through `completion`, the keywords, and
+the names the text declares - see CompletionList. The list is named, not copied, and the host keeps
+it alive. A box with no list, or a read-only box, completes nothing. The list also feeds the
+signature tooltip - see CodeEditor::showParameterTooltip.
+
+**A title block** - the comment lines a text opens with to state its settings - completes out of the
+Syntax::TitleBlock set through `titleBlock`, named the same way.
 
 ### Indents
 
@@ -888,7 +894,7 @@ completion row taken finishes the word. It happens once, so a line moved by hand
 
 - **Tab** with nothing selected, or a selection inside one line, puts in the blanks to the next
   stop. A selection past a line, or holding a whole line, moves its lines - see
-  CodeBox::indentLines. **Shift+Tab** moves them back a stop.
+  CodeEditor::indentLines. **Shift+Tab** moves them back a stop.
 - **With Ctrl or Alt held, or right after Escape**, Tab moves the focus on - the way out of a box
   that takes Tab. A read-only box never takes Tab.
 - **Backspace** in a line's indent, with nothing selected, goes back to the previous stop.
@@ -904,7 +910,7 @@ completion row taken finishes the word. It happens once, so a line moved by hand
 second what was typed. A step that moves lines lands the selection with them, and so does its
 redo - see TextHistory.
 
-**Toggle comment (Ctrl+/)** is available in an editable CodeBox whose language defines a line comment.
+**Toggle comment (Ctrl+/)** is available in an editable CodeEditor whose language defines a line comment.
 It adds a marker after the indentation of every nonblank selected line, or of the caret line
 when there is no selection. If all those lines already start with the marker, it removes one
 marker and up to one following space from each. The change is one undo step.
@@ -912,14 +918,14 @@ marker and up to one following space from each. The change is one undo step.
 **The unit** of one level is indentUnit, four spaces unless stated - or, with detectIndent on, what
 the text says. See DetectIndent.
 
-## CodeBox indentLines
+## CodeEditor indentLines
 
 Tab's move of lines, for a command to call; outdentLines is Shift+Tab's. A line of blanks stays,
 and so does a line the selection reaches only at its start. The selection moves with the text.
 
 ## CompletionList
 
-**CodeBox uses the TextBox list.** It anchors the list to the word at the caret.
+**CodeEditor uses the TextBox list.** It anchors the list to the word at the caret.
 Use `isListOpen()` to check visibility and `hideList()` to close it and cancel pending requests.
 
 **It opens** on the first character of a name typed and on a typed dot, and narrows with each
@@ -1014,7 +1020,7 @@ A ScrollBox reads these settings from its body through Control::scrollMetrics().
 in design units. It also sets the depth of the edge fade. A TextBox uses its last line's height
 for the vertical step.
 
-**allowScrollPastEnd** lets the last line scroll to the top of the viewport. A CodeBox enables
+**allowScrollPastEnd** lets the last line scroll to the top of the viewport. A CodeEditor enables
 this while editing and disables it in read-only mode.
 
 - The wheel, the bar, a drag and Page Down reach the room below the text. Page Down moves the view
@@ -1064,6 +1070,8 @@ The answer decides what the box draws in, and the language property keeps the st
 handler that answers nothing leaves the text plain.
 
 ## DetectLanguageEvent
+
+The sender is a const CodeView, including when a CodeEditor raises the event.
 
 **The box asks lazily**, when its layout takes the text - at the next measurement or paint, not
 when the text was set. A handler reads what it needs from the event and from state it holds itself.
@@ -1363,11 +1371,11 @@ callouts, and a theme the colors and sizes every shape is drawn in.
 
 ## CodeBlock
 
-**Select CodeEditor in the application build.** List `CodeEditor` in `<target>.bricks.txt` and
+**Select CodeView in the application build.** List `CodeView` in `<target>.bricks.txt` and
 import `ClaFi.Controls.CodeBlock`.
 
 **The block uses `ArticleElements::CodeBlock`.** The CodeBlockStyle brick provides the style.
-Its rules and sizes set the tint, frame and band down the left edge. The CodeBox returned by
+Its rules and sizes set the tint, frame and band down the left edge. The CodeView returned by
 `body()` has no surface of its own and starts read-only.
 
 ## DoDont

@@ -332,7 +332,7 @@ to omit those groups and the automatic diagnostic window.
 
 `applicationElements(properties.elements)` builds an ElementTable from the application's
 declarations and the selected bricks. Each element has one owner. A brick can require a style
-another brick provides. Article and CodeEditor both require CodeBlock from CodeBlockStyle.
+another brick provides. Article and CodeView both require CodeBlock from CodeBlockStyle.
 
 ## bake
 
