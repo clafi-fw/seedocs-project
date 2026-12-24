@@ -129,9 +129,9 @@ the pointer over it, through animationTick().
 
 A scene can offer a theme of its own by name. wearLocalTheme() applies it immediately and returns
 true when the name is recognized. For High Wire, the tile dropdown and **Scene options** both
-offer Sunset and Night. Hover over either theme to preview it. Click to save it. The button at
-the upper left of the canvas selects the theme it shows. Passing a name with --theme applies
-that theme for the current launch.
+offer Sunset and Night. Night is the default. Hover over either theme to preview it.
+Click to save it. The button at the upper left of the canvas selects the theme it shows.
+Passing a name with --theme applies that theme for the current launch.
 
 ## WeatherEffect
 
@@ -420,9 +420,9 @@ is what a scene that overrides nothing answers, hands it to the host - see Scene
 
 **A scene states what else it lets the viewer pick, beside its look**: each choice has a name and
 its options' names. MillScene groups the buttons under that name in the menu the scene's tile
-opens. Choices with optionIcons show the icons above the captions. Text choices have a row below
-the divider. The names are shown as they are written, and they are also what the
-scene keeps its pick under. Set isLocalTheme on the choice whose options name the themes
+opens. Choices with optionIcons show the icons above the captions. Text choices with a groupName
+appear under that heading beside the icon groups. Other text choices appear below the groups.
+Set isLocalTheme on the choice whose options name the themes
 accepted by wearLocalTheme(). MillScene includes it in the scene's options submenu.
 The tooltip applies to all options. An entry in optionTooltips can
 give one option its own hint. Set showOnCanvas to offer the same options in the upper left of the
@@ -432,8 +432,10 @@ icon in the current scene's readout color. A double click selects the displayed 
 Other canvas choices use radio buttons. A scene can override drawCanvasChoiceIcon() to draw
 the button from its state and the scene time.
 
-Set checkboxSwitch to an index in switches() to place its checkbox beneath the choice's
-buttons in the menu.
+Consecutive text choices with the same nonempty groupName share a heading. Set checkboxSwitch
+to an index in switches(). Its checkbox appears above the buttons for grouped text choices
+and below them for other choices. In High Wire, **Follow her** appears above **Sway** in the
+**Camera** group.
 
 ## Scene choices
 
@@ -450,8 +452,8 @@ and calls setSwitch() on a click. The scene keeps its switches with its view - s
 - and an index past the switches it states is a mistake it may refuse.
 
 When showsSwitchOnCanvas() is true for a switch, MillScene also shows it as a checkbox beneath
-the canvas choices. In High Wire, **Follow her** appears beneath the theme button. Check it
-to pan with the tightrope walker. Clear it to keep the current framing.
+the canvas choices. In High Wire, **Follow her** appears beneath the theme button on the canvas.
+It is on by default. Clear it to stop tracking the walker and keep the current framing.
 
 ## SceneGesture
 
