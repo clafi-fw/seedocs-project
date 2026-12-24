@@ -36,7 +36,7 @@ any size shows the figure with no margin. A part the square cuts - a wing tip, a
 below its waist - is clipped at bounds.
 
 **One picture in every theme and look.** The figure is one of the scene's sprites in the colors the
-scene draws it in. MillScene's mill wears Clear Day's colors whatever theme is picked, and
+scene draws it in. MillScene's mill wears Fresh Morning's colors whatever theme is picked, and
 ChaseScene's wolf and hare their own daylight coats.
 
 ## SceneReadoutColors
@@ -126,7 +126,8 @@ The --theme option applies a palette from the selected scene's set for the curre
 
 **Each set has one saved selection.** Mill and Chase use Themes::countryside and share the
 SceneTheme key. Their default is Fresh Morning. High Wire uses Themes::highWire and the
-HighWireTheme key. Its choices are Sunset and Night, with Night selected by default.
+HighWireTheme key. Its choices are Sunset, Night, Dawn, Midday, Twilight and Snowfall.
+Night is selected by default.
 
 **Save the palette name under key.** indexNamed() returns an index into palettes or std::nullopt
 for an unknown name. Use defaultIndex when the saved name is missing or unknown. Keep the key
@@ -147,7 +148,8 @@ falling leaves.
 ## Scene setWeather
 
 **Weather overrides stay in effect across theme picks.** The showcase shares the overrides
-across Mill, Chase and High Wire. Sunset and Night default to no particles and lightning off.
+across Mill, Chase and High Wire. In High Wire, Dawn defaults to falling petals and Snowfall
+to snow. The other four themes start without particles. All six start with lightning off.
 An empty SceneWeather::lightning follows the palette. A boolean sets lightning independently
 of the particle effect. wearTheme() applies both choices immediately for a still render.
 
@@ -155,8 +157,8 @@ of the particle effect. wearTheme() applies both choices immediately for a still
 
 **A palette supplies colors and default effects.** Mill and Chase share scenery colors.
 MillTheme and ChaseTheme hold the colors specific to each scene. High Wire uses the sky colors
-to choose a rain color, sunDisk for lightning, and petal1 and petal2 for falling petals.
-The nightLighting value controls the share of the night view during a city crossfade.
+for the skyline and rain contrast, sunDisk for the sun or moon and lightning, and petal1 and
+petal2 for falling petals. Night and Twilight have stars.
 
 **effectColor1 and effectColor2 color the weather, and their alpha is a strength.** Rain and snow
 wear effectColor1; leaves wear the two by turns, and petals petal1 and petal2; a streak of dust
@@ -178,12 +180,11 @@ from celestialGlowStrength. The moon shows three craters as the night falls by h
 rock where the most sunlight falls, at the top of the highest range, and mountainFoot the rock at
 the ground line - see hazed. Every theme starts them from one neutral rock, 8E8E8E at the
 top and 616161 at the foot, darkened and tinted as its sky lights it. It then lightens both alike by
-day, or darkens them at night, to set the near range, hazed, apart from the runners' heads. Clear
-Day's, High Noon's, Summer Sunset's, Vintage Noir's, Toxic Waste's and Magic Forest's are set by
-hand: Clear Day's darker and bluer, High Noon's and Summer Sunset's with their tops kept over a dark
-gray foot, Magic Forest's over a dark gray-violet one, Vintage Noir's near black under its dark air,
-Toxic Waste's a dark yellow-green top over a near black foot. Where the two ranges meet, rock darker
-than the air leaves the near range the darker one. The haze gives them the theme's air.
+day, or darkens them at night, to set the near range, hazed, apart from the runners' heads.
+Several palettes use hand-picked values. Fresh Morning has darker, bluer mountains. High Noon
+and Summer Sunset keep a light top above a dark gray foot. Vintage Noir has nearly black rock
+under dark air. Toxic Waste has a dark yellow-green top above a nearly black foot. Where the
+ranges meet, rock darker than the air leaves the near range darker.
 
 **Tree trunks and stumps use timber.** The branch tree shades from timber to darkTimber(timber).
 Its branch uses the same dark shade. Distant trees take their colors through the haze at their own
@@ -264,7 +265,8 @@ The Chase's own colors in a theme: the tree a branch run ends at, the pebbles, t
 coats, most of its props and the stars circling a dazed wolf's head. The scenery it shares with the
 Mill is SceneTheme's.
 
-**Figures and props are well lit, at night as by day.** They start from Clear Day's colors, tinted
+**Figures and props are well lit, at night as by day.** They start from Fresh Morning's colors,
+tinted
 a little toward the theme's sky, and keep their color - except in Paper Sketch, whose look is a
 lack of it. Each object then moves lighter, or at most 0.10 darker, only as far as its contrast
 needs. Midnight Fantasy, Toxic Waste and Steampunk keep their objects in the theme's own light, with
@@ -284,17 +286,14 @@ they are drawn from treeLeavesBase, crownLight and crownMiddle.
 - Yellow things - the banana peel, the rubber duck, the ball's yellow, the flowers' hearts, the daze
   stars - keep their color at night and stay light, as a dark yellow reads as olive. The ball, the
   flowers' petals and the whole apple stay lighter at night too.
-- Every theme's petals come in three colors. A white petal is joined by a blushed pink and a
-  lilac, or by cream or pale blue where one of those is lost on the meadow; a colored petal by its
-  hue turned a little either way. Some themes choose their own: Twilight's run from a light rose to
-  lavender, Magic Forest's lighter still, Cherry Blossom's are its falling petals' pinks, Lunar
-  Eclipse's dull purples, Cyberpunk Night's magenta, neon green and acid yellow, and Midnight's
-  are darker. On snow - Winter Frost, Winter Night and Arctic Dawn - every flower is white, the
-  butterfly white with an icy blue edge, and the trail an icy gray.
-- The toxic and neon themes and Underwater Realm give the toadstool caps and the apples toxic reds:
-  a lava red in Toxic Waste, a hot crimson in Cyberpunk Night and Underwater Realm, a neon red in
-  Neon Metropolis. Vintage Noir's apples, its toadstool's cap and its wolves' tongues share the one
-  deep red in its gray.
+- The flowers use three petal colors. A white petal usually goes with pink and lilac. Cream or
+  pale blue replaces a color that blends into the meadow. A colored petal usually goes with two
+  neighboring hues. Twilight ranges from light rose to lavender. Cherry Blossom uses the pinks
+  of its falling petals, Lunar Eclipse uses muted purples and Midnight uses darker shades.
+  Winter Frost, Winter Night and Arctic Dawn have white flowers, a white butterfly with an icy
+  blue edge, and an icy gray trail.
+- Toadstool caps and apples are lava red in Toxic Waste, crimson in Underwater Realm and neon red
+  in Neon Metropolis. In Vintage Noir, the apples, cap and wolves' tongues share the same deep red.
 - One green, grassBlade's light, serves the flowers' stems, the big daisy's leaves, the tufts on
   the lawn and the grass blades; every third blade, and every third tuft in the Mill's meadow,
   wears its dark, a shade darker. Midnight, Toxic Waste and Neon Metropolis use lighter greens
@@ -305,25 +304,26 @@ they are drawn from treeLeavesBase, crownLight and crownMiddle.
   back, its light shade at the front and an equal mix in the middle. The cow's tuft takes the haze
   of its meadow row.
 
-**The themes not of this world dress the plain things in their own colors** instead of daylight's:
-the stump, the signpost, the crow, the butterfly, the bird, the frog, the snail, the boulder, the
-reeds, the boot, the hedgehog, the rake and the leaves. Each keeps the steps of light and shade it
-has by day.
+**Some palettes give props their own colors.** The stump, signpost, crow, butterfly, bird, frog,
+snail, boulder, reeds, boot, hedgehog, rake and leaves retain their daylight differences in light
+and shade.
 
-- Cyberpunk Night: violet chrome, with magenta, cyan, neon green and acid yellow.
-- Neon Metropolis: asphalt, with cyan, hot pink, magenta and yellow. Its signpost is a neon sign,
-  dark with a bright outline and writing, and its rake's handle is light.
-- Toxic Waste: rotten olive and slime, with lime, a hazard yellow sign and a hazmat yellow boot.
-- Underwater Realm: driftwood and deep blue, with coral, gold and cyan; the hedgehog is a sea
+- Neon Metropolis uses asphalt, cyan, hot pink, magenta and yellow. Its signpost has a dark face,
+  bright outline and bright lettering. The rake handle is light.
+- Toxic Waste uses olive and lime with a yellow hazard sign and boot.
+- Underwater Realm uses driftwood and deep blue with coral, gold and cyan. The hedgehog is a sea
   urchin.
-- Magic Forest: plum wood and amethyst, with pink, lilac and fairy green.
-- Midnight Fantasy: moonlit blue-gray and indigo, with pale lilac, mint and pale gold.
-- Steampunk Adventure: limewash and aged oak, with brick, brass and verdigris.
+- Midnight Fantasy uses moonlit blue-gray and indigo with pale lilac, mint and pale gold.
+- Steampunk uses limewash and aged oak with brick, brass and verdigris.
 
 ## ThemeBlend
 
 **pick() takes an index in themes().palettes.** The colors and effects in worn() crossfade
 over 555 milliseconds. A pick during the fade starts from the current blend.
+
+**paletteShare(index) gives a palette's weight in the current blend.** High Wire uses it to
+blend cached city layers. Picking again during a crossfade can leave more than two palettes
+visible. A palette's share falls to zero when it no longer contributes to the drawing.
 
 **Different particle effects take turns during the transition.** The first fades out before the
 next fades in. Lightning blends independently of them.
@@ -429,9 +429,9 @@ Set selectsTheme for a shortcut to the theme picker. Supply names and icons in t
 as the scene's palettes. SceneOptions uses those icons for the theme buttons.
 The tooltip applies to all options. An entry in optionTooltips can
 give one option its own hint. Set showOnCanvas to offer the same options in the upper left of the
-canvas. A choice with two options can give each a drawing in optionIcons, in the same order as
-the names. MillScene then draws the other option on a single button with its name below the
-icon in the current scene's readout color. A double click selects the displayed option once.
+canvas. For two or more options, give each a drawing in optionIcons, in the same order as
+the names. MillScene then shows one button with the next option's icon and name. The first
+option follows the last. A double click selects the displayed option once.
 Other canvas choices use radio buttons. A scene can override drawCanvasChoiceIcon() to draw
 the button from its state and the scene time.
 
