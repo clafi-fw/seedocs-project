@@ -114,24 +114,29 @@ section of `SceneViews` keeps the choice under `GlobeLook`. The default is `Real
 
 ## Scene offersThemes
 
-**A scene that offers themes is drawn in the themes of Themes::allThemes**, and crossfades to the
-one setTheme() last named - see ThemeBlend. MillScene and ChaseScene offer them. A scene that offers
-none ignores the call.
+**A scene offers themes when themes().palettes has entries.** Pass an index from that set to
+setTheme() for a crossfade or wearTheme() for an immediate change. Call animationTick() to
+advance the crossfade between timer ticks.
 
-Mill and Chase share the theme chosen in **Scene options** or from either scene's tile dropdown.
-Hover or use the arrow keys to preview a theme. Choosing one saves its name under SceneTheme.
-The initial theme is Fresh Morning.
+**Preview a theme in Scene options or the tile dropdown.** Hover over a theme or use the arrow
+keys. Click to save it. High Wire also has a canvas button that selects the theme it shows.
+The --theme option applies a palette from the selected scene's set for the current launch.
 
-**Between the timer's ticks**, the showcase moves the shown scene's crossfade on at every move of
-the pointer over it, through animationTick().
+## ThemeSet
 
-## Scene wearLocalTheme
+**Each set has one saved selection.** Mill and Chase use Themes::countryside and share the
+SceneTheme key. Their default is Fresh Morning. High Wire uses Themes::highWire and the
+HighWireTheme key. Its choices are Sunset and Night, with Night selected by default.
 
-A scene can offer a theme of its own by name. wearLocalTheme() applies it immediately and returns
-true when the name is recognized. For High Wire, the tile dropdown and **Scene options** both
-offer Sunset and Night. Night is the default. Hover over either theme to preview it.
-Click to save it. The button at the upper left of the canvas selects the theme it shows.
-Passing a name with --theme applies that theme for the current launch.
+**Save the palette name under key.** indexNamed() returns an index into palettes or std::nullopt
+for an unknown name. Use defaultIndex when the saved name is missing or unknown. Keep the key
+and the palette storage alive for the scene and its controls.
+
+## ThemedScene
+
+**Pass the theme set to the base constructor.** The default set is Themes::countryside.
+Use m_themes.worn() for drawing and m_themes.picked() for the destination of a crossfade.
+Call m_themes.copyAppearanceTo() for a benchmark player with the same theme set.
 
 ## WeatherEffect
 
@@ -141,17 +146,17 @@ falling leaves.
 
 ## Scene setWeather
 
-**Weather overrides stay in effect across theme picks.** MillScene and ChaseScene use them.
+**Weather overrides stay in effect across theme picks.** The showcase shares the overrides
+across Mill, Chase and High Wire. Sunset and Night default to no particles and lightning off.
 An empty SceneWeather::lightning follows the palette. A boolean sets lightning independently
 of the particle effect. wearTheme() applies both choices immediately for a still render.
 
 ## SceneTheme
 
-**One table of colors for every scene that offers themes**, and the effects that come with them.
-Its own fields hold the scenery both scenes share - the sky, the sun, the mountains, the meadow and
-its grass, the trees, the reeds, the stones, the flowers - and what else the Mill draws: its river,
-its cow, its wolf, its birds, its ducks and its fish. MillTheme holds what only the mill wears, and
-ChaseTheme what only the Chase draws.
+**A palette supplies colors and default effects.** Mill and Chase share scenery colors.
+MillTheme and ChaseTheme hold the colors specific to each scene. High Wire uses the sky colors
+to choose a rain color, sunDisk for lightning, and petal1 and petal2 for falling petals.
+The nightLighting value controls the share of the night view during a city crossfade.
 
 **effectColor1 and effectColor2 color the weather, and their alpha is a strength.** Rain and snow
 wear effectColor1; leaves wear the two by turns, and petals petal1 and petal2; a streak of dust
@@ -317,9 +322,8 @@ has by day.
 
 ## ThemeBlend
 
-**What a scene that offers themes is drawn in.** pick() names a theme by its index in
-Themes::allThemes, and worn() crossfades to it over 555 milliseconds, eased in and out, colors and
-effects alike. A pick made during a crossfade starts the next one from where the blend stands.
+**pick() takes an index in themes().palettes.** The colors and effects in worn() crossfade
+over 555 milliseconds. A pick during the fade starts from the current blend.
 
 **Different particle effects take turns during the transition.** The first fades out before the
 next fades in. Lightning blends independently of them.
@@ -327,9 +331,8 @@ next fades in. Lightning blends independently of them.
 **worn() is for drawing, picked() for the rest** - the theme's name, and colors that are read once
 rather than every frame. worn() takes the picked theme's name at the pick.
 
-**Always a fade in.** worn() starts as a null theme - every color zero and every effect off - and
-the first theme fades in out of it. A pick made before the first frame, as a host restoring a config
-makes, fades in that theme instead.
+**The default palette fades in at construction.** wear() applies a palette and the weather
+overrides immediately. The showcase uses it to restore the saved appearance.
 
 **wornVersion() moves on with every step of the crossfade**, so a scene that keeps something drawn
 in the theme knows to draw it again - MillScene keeps its sky and its land in bitmaps.
@@ -422,8 +425,8 @@ is what a scene that overrides nothing answers, hands it to the host - see Scene
 its options' names. MillScene groups the buttons under that name in the menu the scene's tile
 opens. Choices with optionIcons show the icons above the captions. Text choices with a groupName
 appear under that heading beside the icon groups. Other text choices appear below the groups.
-Set isLocalTheme on the choice whose options name the themes
-accepted by wearLocalTheme(). MillScene includes it in the scene's options submenu.
+Set selectsTheme for a shortcut to the theme picker. Supply names and icons in the same order
+as the scene's palettes. SceneOptions uses those icons for the theme buttons.
 The tooltip applies to all options. An entry in optionTooltips can
 give one option its own hint. Set showOnCanvas to offer the same options in the upper left of the
 canvas. A choice with two options can give each a drawing in optionIcons, in the same order as
