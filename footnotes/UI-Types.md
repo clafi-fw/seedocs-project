@@ -560,9 +560,14 @@ whitespace.
 
 ## spreadOverCores
 
-Runs `job` once for every index from 0 up to `count`, on as many threads as the processor has
-cores, the calling thread among them, and returns once every index has run. The threads take the
-next index as they come free, so jobs of uneven length still finish close together.
+Runs `job` once for every index from 0 through `count - 1` and returns when all jobs finish.
+Each thread takes the next index as it comes free. The calling thread participates. By default
+the number of threads is limited by the processor's hardware concurrency and the number of jobs.
+
+Keep the guard returned by `limitSpreadOverCores(8)` in scope to use at most eight threads,
+including the caller, for each call to `spreadOverCores` from the current thread. A nested guard
+can lower the limit. Leaving its scope restores the previous limit. Other threads keep their
+own limits.
 
 **`job` must be safe to run on several threads at once.** Each index runs once, on one thread.
 
