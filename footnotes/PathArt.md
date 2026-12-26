@@ -437,8 +437,15 @@ the button from its state and the scene time.
 
 Consecutive text choices with the same nonempty groupName share a heading. Set checkboxSwitch
 to an index in switches(). Its checkbox appears above the buttons for grouped text choices
-and below them for other choices. In High Wire, **Follow her** appears above **Sway** in the
-**Camera** group.
+and below them for other choices. Set showsCameraReset on the camera's text choice to add
+**Reset camera** below the choice and on the MillScene canvas. The button appears only when
+canResetCamera() returns true. Clicking it calls resetCamera().
+
+## Scene canResetCamera
+
+Return true when a camera setting differs from its default. Emit CameraSettingsChangedEvent
+when the result changes. The options panel and MillScene canvas check the result when they
+create the button and when they receive the event.
 
 ## Scene choices
 
@@ -455,8 +462,11 @@ and calls setSwitch() on a click. The scene keeps its switches with its view - s
 - and an index past the switches it states is a mistake it may refuse.
 
 When showsSwitchOnCanvas() is true for a switch, MillScene also shows it as a checkbox beneath
-the canvas choices. In High Wire, **Follow her** appears beneath the theme button on the canvas.
-It is on by default. Clear it to stop tracking the walker and keep the current framing.
+the canvas choices. In High Wire, **Reset camera** appears when a camera setting differs from
+its default. It sits below **Follow her** on the canvas and below **Sway** in settings.
+Dragging or zooming clears **Follow her**. Check it to track the walker at the current zoom.
+**Reset camera** restores the default position, 1.0× zoom, tracking on and Medium sway.
+CameraSettingsChangedEvent tells the controls when the camera settings change.
 
 ## SceneGesture
 
@@ -481,6 +491,9 @@ host's config schema - see EarthScene. A scene with no section keeps no view and
 **A section never written holds its schema's defaults**, so a schema states the view the scene
 starts with, and restoring it changes nothing. The section holds the scene's choices as well, each
 under its own name, and its switches, under names of the scene's own.
+
+High Wire stores the camera framing set by a drag, zoom or reset. Automatic adjustments stay
+in memory. With **Follow her** on, the camera tracks the walker from the first frame at startup.
 
 ## Scene storePlayback
 
