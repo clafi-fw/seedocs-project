@@ -257,6 +257,13 @@ coordinates. Direct2D keeps the pixels on the recording device. Replay honors th
 current transform, clip and opacity. An empty handle means capture was unavailable. A false
 replay means the destination cannot use the drawing. Rebuild on that device or draw live.
 
+## IBackend tintCachedDrawing
+
+Call once at the end of the drawing callback. The matrix maps the brush to pixels on the
+recording target. The tint preserves the artwork's alpha, including partially covered edges.
+Direct2D applies the tint when it builds the bitmap. A CPU SceneLayer applies it as it keeps
+each band. A live canvas ignores the call.
+
 ## IBackend drawPixelViews
 
 **An override gives what drawPixelView gives view by view**, in the order the views come. The

@@ -601,6 +601,11 @@ mapping. Nearest sampling on Direct2D draws the shapes live.
 
 **CPU bands use the path clip's bounding rectangle.** Direct2D clips the cached bitmap to the path.
 
+To tint the artwork in scene coordinates, finish the drawing callback with
+`frame.canvas.backend()->tintCachedDrawing(brush, frame.canvas.transform() * frame.toCanvas)`.
+The tint preserves transparent gaps. It applies to cached previews and detail windows.
+A live drawing skips the tint.
+
 **The bands are laid in on all the cores at once** - see Canvas drawPixelViews.
 
 ## SceneLayer draw
@@ -943,6 +948,10 @@ keep them apart.
 
 **Each star grows and brightens through its own twinkle.** The star disappears at the low point.
 The field's seed selects the positions, relative brightness, and twinkle rates.
+
+Set `occluderCenter` and `occluderRadius` in field coordinates to leave a disk clear of stars.
+The field omits each star whose longest rays would touch the disk. A radius of zero disables
+the exclusion. High Wire uses the moon's disk when drawing stars over the cached night sky.
 
 ## StarField drift
 
