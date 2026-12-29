@@ -127,8 +127,8 @@ The --theme option applies a palette from the selected scene's set for the curre
 **Each set has one saved selection.** Mill and Chase use Themes::countryside and share the
 SceneTheme key. Their default is Fresh Morning. High Wire uses Themes::highWire and the
 HighWireTheme key. Its choices are Sunset, Ivory Night, Amber Night, Dawn, Midday, Twilight,
-Snowfall, Vintage Noir and Toxic Waste. Ivory Night is selected by default. Amber Night uses the
-same moonlight with amber and coral windows. Each lit room and its halo share one color.
+Snowfall, Vintage Noir and Toxic Waste. Amber Night is the default. It shares Ivory Night's
+moonlit sky and uses amber and coral windows. Each lit room and its halo share one color.
 
 **Save the palette name under key.** indexNamed() returns an index into palettes or std::nullopt
 for an unknown name. Use defaultIndex when the saved name is missing or unknown. Keep the key
