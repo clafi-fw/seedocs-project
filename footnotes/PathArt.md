@@ -127,8 +127,9 @@ The --theme option applies a palette from the selected scene's set for the curre
 **Each set has one saved selection.** Mill and Chase use Themes::countryside and share the
 SceneTheme key. Their default is Fresh Morning. High Wire uses Themes::highWire and the
 HighWireTheme key. Its choices are Sunset, Ivory Night, Amber Night, Dawn, Midday, Twilight,
-Snowfall, Vintage Noir and Toxic Waste. Amber Night is the default. It shares Ivory Night's
-moonlit sky and uses amber and coral windows. Each lit room and its halo share one color.
+Snowfall, Vintage Noir, Toxic Waste and Moonlit Avenue. Amber Night is the default. It shares
+Ivory Night's moonlit sky and uses amber and coral windows. Moonlit Avenue shows the walker in
+silhouette against a silver moon. Each lit room and its halo share one color.
 
 **Save the palette name under key.** indexNamed() returns an index into palettes or std::nullopt
 for an unknown name. Use defaultIndex when the saved name is missing or unknown. Keep the key
@@ -160,8 +161,8 @@ of the particle effect. wearTheme() applies both choices immediately for a still
 **A palette supplies colors and default effects.** Mill and Chase share scenery colors.
 MillTheme and ChaseTheme hold the colors specific to each scene. High Wire uses the sky colors
 for the skyline and rain contrast, sunDisk for the sun or moon and lightning, and petal1 and
-petal2 for falling petals. Ivory Night, Amber Night, Twilight, Vintage Noir and Toxic Waste have
-stars and a moon.
+petal2 for falling petals. Ivory Night, Amber Night, Twilight, Vintage Noir, Toxic Waste and
+Moonlit Avenue have stars and a moon.
 
 **effectColor1 and effectColor2 color the weather, and their alpha is a strength.** Rain and snow
 wear effectColor1; leaves wear the two by turns, and petals petal1 and petal2; a streak of dust
