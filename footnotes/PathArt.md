@@ -170,6 +170,29 @@ materials, windows, walker colors, readout and icon. High Wire takes the disk an
 from sunGlow. Its alpha sets the share of light added by the halo. The icon, highlights and
 lightning use sunDisk.
 
+**The city palette controls how quickly contrast falls with distance.** At a distance of
+halfContrastDistance, measured as 1 / depth, streetHaze() mixes equal parts of the surface
+color and streetAir. On street walls, wallLightOpacity sets the peak opacity of the gradient
+before the renderer accounts for the direction the wall faces.
+
+**lighting.storefrontTint tints the shop paint and display lighting.** The colors returned
+by shopAt() include this tint. Cars and buses use the hues of the display lights for their
+paint.
+
+**lighting.signTint tints neon tubes and road signs.** CityColors::sign() applies the
+material tint and then the sign tint. The sign, its reflections and the light it casts
+share the resulting color. shopSignEnamel sets the base color of wall-mounted sign boards
+before the renderer adds neon light and haze.
+
+**lighting.street.roadTint tints the road crew, road markings and green signals for
+pedestrians and vehicles.** The reflections use the same tint. Red and amber signals keep
+their original colors.
+
+**lighting.artificialLightScale sets the intensity of artificial lights in linear RGB.**
+It also scales their reflections and spill. AtmosphericHaze::glowing() takes the original
+color of a light, applies the scale and adds light scattered by the air. CityColors::emission()
+applies the scale alone.
+
 **High Wire uses asphaltFar at the tunnel and asphaltNear in the foreground.** The renderer
 applies ambient light to both colors, blends them along the road and adds haze according to depth.
 
