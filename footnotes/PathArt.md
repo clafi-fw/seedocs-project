@@ -161,9 +161,14 @@ of the particle effect. wearTheme() applies both choices immediately for a still
 
 **A palette supplies colors and default effects.** Mill and Chase share scenery colors.
 MillTheme and ChaseTheme hold the colors specific to each scene. High Wire uses the sky colors
-for the skyline and rain contrast, sunDisk for the sun or moon and lightning, and petal1 and
-petal2 for falling petals. Ivory Night, Amber Night, Twilight, Vintage Noir, Toxic Waste and
-Moonlit Avenue have stars and a moon.
+for the skyline and rain contrast, and petal1 and petal2 for falling petals. Ivory Night,
+Amber Night, Twilight, Vintage Noir, Toxic Waste and Moonlit Avenue have stars and a moon.
+
+**HighWire::cityTheme(theme) gives the full city palette.** Its scene member holds the
+SceneTheme. The city palette also supplies the sky gradient, ambient light, haze color,
+materials, windows, walker colors, readout and icon. High Wire takes the disk and halo color
+from sunGlow. Its alpha sets the share of light added by the halo. The icon, highlights and
+lightning use sunDisk.
 
 **High Wire uses asphaltFar at the tunnel and asphaltNear in the foreground.** The renderer
 applies ambient light to both colors, blends them along the road and adds haze according to depth.
@@ -180,9 +185,10 @@ duckLight, duckShade and duckBeak, as the Chase's rubber duck does.
 
 **fish is the fish leaping from the pond.**
 
-**The sun and the moon take sunDisk and sunGlow.** See drawCelestial for the disc and its rim, and
-drawCelestialGlow for the wide glow. The glow is twice as wide as it is tall and takes its strength
-from celestialGlowStrength. The moon shows three craters as the night falls by hasStars.
+**Mill and Chase take the sun and moon colors from sunDisk and sunGlow.** See drawCelestial for
+the disc and its rim, and drawCelestialGlow for the wide glow. The glow is twice as wide as it
+is tall and takes its strength from celestialGlowStrength. The moon shows three craters as the
+night falls by hasStars.
 
 **The mountains' clear colors are rock in the theme's light, before any haze.** mountainTop is the
 rock where the most sunlight falls, at the top of the highest range, and mountainFoot the rock at
