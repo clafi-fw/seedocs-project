@@ -165,6 +165,9 @@ for the skyline and rain contrast, sunDisk for the sun or moon and lightning, an
 petal2 for falling petals. Ivory Night, Amber Night, Twilight, Vintage Noir, Toxic Waste and
 Moonlit Avenue have stars and a moon.
 
+**High Wire uses asphaltFar at the tunnel and asphaltNear in the foreground.** The renderer
+applies ambient light to both colors, blends them along the road and adds haze according to depth.
+
 **effectColor1 and effectColor2 color the weather, and their alpha is a strength.** Rain and snow
 wear effectColor1; leaves wear the two by turns, and petals petal1 and petal2; a streak of dust
 takes a color at random between the two; a firefly is effectColor1 in a glow of effectColor2. Each
