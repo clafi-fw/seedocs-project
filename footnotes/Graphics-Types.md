@@ -264,6 +264,16 @@ recording target. The tint preserves the artwork's alpha, including partially co
 Direct2D applies the tint when it builds the bitmap. A CPU SceneLayer applies it as it keeps
 each band. A live canvas ignores the call.
 
+## IBackend withGradientPalette
+
+Keep an IBackend::GradientPalette with the artwork that reuses the stops. Pass it to the same
+backend that receives the drawing commands. The backend calls draw() immediately and restores
+the enclosing palette when the call ends. Use a palette on one drawing thread at a time.
+
+Direct2D matches the positions and colors of all stops, including alpha. The palette keeps a
+bounded set of collections separate from the shared cache. It rebuilds them on a new device.
+The CPU renderer draws the artwork without storing collections.
+
 ## IBackend drawPixelViews
 
 **An override gives what drawPixelView gives view by view**, in the order the views come. The
