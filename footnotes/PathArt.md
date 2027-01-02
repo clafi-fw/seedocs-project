@@ -589,6 +589,20 @@ drawing order, as in `frame.drawPath(path, { halo, fill })`. Both methods accept
 `drawGlow` draws a point glow. An `xRatio` below 1 widens it. `drawSparkle` draws a four-point
 star centered on the given point.
 
+## SceneFade
+
+Keeps the outgoing frame in a canvas image while a new scene or theme fades in. Give each
+independent fade its own image index. A scene switch can then capture a theme change in progress.
+
+Call `capture(canvas, progress, drawOutgoing)` during a paint, before switching. Pass the share
+of the live frame in the current blend, or 1 for a settled scene. The callback draws the live
+frame, including any background it leaves visible. A second capture during a fade combines
+that frame with the previous image at the supplied share.
+
+Call `draw(canvas, 0)` to show the captured frame. On later paints, draw the incoming scene
+and call `draw(canvas, progress)` with its share increasing to 1. The caller supplies the timing.
+A resize or a replacement of the image ends the fade. Call `reset()` to end it immediately.
+
 ## ScatteredShapes
 
 Draws shapes in one brush - stars, rocks, rivets, blades of grass - the way the backend draws them
