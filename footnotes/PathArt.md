@@ -631,7 +631,7 @@ covers are read, each from its first drawn column to its last. A part spread thi
 along two edges - keeps little more than its own pixels. A plain gradient costs about the same
 either way.
 
-**Direct2D caches bilinear layers on the device.** After prepare, the first draw captures the
+**Direct2D caches bilinear layers on the device.** After prepare, the first draw normally captures the
 whole layer, including scenery outside the window's dirty rectangle. Later frames sample the
 bitmap under the layer's transform. The layer rebuilds for a new device, size or prepared pixel
 mapping. Nearest sampling on Direct2D draws the shapes live.
@@ -644,6 +644,13 @@ The tint preserves transparent gaps. It applies to cached previews and detail wi
 A live drawing skips the tint.
 
 **The bands are laid in on all the cores at once** - see Canvas drawPixelViews.
+
+## SceneLayer cacheOnDevice
+
+Builds the prepared bitmap of a bilinear Direct2D layer without drawing it to the canvas.
+Call it during a paint after `prepare()` with the frame size, unit and canvas scale of the
+later draw. It returns true only when it builds a bitmap. A layer that already holds one
+returns false. The next `draw()` still checks that the bitmap belongs to the current device.
 
 ## SceneLayer draw
 
